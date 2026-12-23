@@ -67,28 +67,32 @@ const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + 
 const SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const ICON = {
   speak: `<svg ${SV}><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
-  gear: `<svg ${SV}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,
   back: `<svg ${SV}><path d="M15 18l-6-6 6-6"/></svg>`,
   next: `<svg ${SV}><path d="M9 18l6-6-6-6"/></svg>`,
+  close: `<svg ${SV}><path d="M6 6l12 12M18 6 6 18"/></svg>`,
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
   stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
-  flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.9 3.2 4.6 5.4 4.6 9.6a4.6 4.6 0 0 1-9.2 0c0-2.1 1-3.5 2.1-4.6.1 1.8.9 3 2.1 3.2C11 7.6 11.2 4.6 12 2zM5 14.5a7 7 0 0 0 14 0c0-1.6-.4-3-1.1-4.2.2 4-2.7 7.4-5.9 7.4s-5.6-2.6-5.9-6c-.7 1-1.1 1.8-1.1 2.8z"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2c.6 3.4 5.9 6 5.9 11.6A6.5 6.5 0 0 1 12 20.5a6.5 6.5 0 0 1-6.5-6.7c0-2.7 1.4-4.6 2.9-6 .1 2 .9 3.2 2.2 3.5C10 8.200 10.600 4.600 12.600 2z"/></svg>',
   check: `<svg ${SV}><path d="M20 6 9 17l-5-5"/></svg>`,
-  sheet: `<svg ${SV}><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="8" r="1.3"/><circle cx="15" cy="8" r="1.3"/><circle cx="9" cy="13" r="1.3"/><circle cx="15" cy="13" r="1.3"/><path d="M8 18h8"/></svg>`,
-  replay: `<svg ${SV}><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`
+  sheet: `<svg ${SV}><rect x="4" y="3" width="16" height="18" rx="1"/><circle cx="9" cy="8" r="1.3"/><circle cx="15" cy="8" r="1.3"/><circle cx="9" cy="13" r="1.3"/><circle cx="15" cy="13" r="1.3"/><path d="M8 18h8"/></svg>`,
+  replay: `<svg ${SV}><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+  mic: `<svg ${SV}><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>`,
+  pen: `<svg ${SV}><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.500.500a2.100 2.100 0 0 1 0 3L8.500 19 4 20z"/></svg>`,
+  send: `<svg ${SV}><path d="M5 12h13M12.500 5.500 19 12l-6.500 6.500"/></svg>`,
+  search: `<svg ${SV}><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.300-4.300"/></svg>`
 };
 const ico = name => h('span', { class: 'ico', html: ICON[name], 'aria-hidden': 'true' });
 
 /* ---------- storage: this browser first, Claude account sync when the viewer allows it ---------- */
 const KEY = 'n5cc.v1';
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '3.0.0';
 // games where a lower score wins (times). Kept here, not read from GAMES: saved copies are merged while the app is still loading, before the games file has run
 const LOWER_BETTER = { match: 1 };
 const BOOT_NOTES = [];   // problems met while opening saved progress; written to the error log once logging is ready
 function blankState() {
   return { v: 1, updated: 0, created: today(), setup: false,
-    set: { exam: 'jlpt27', date: '2027-07-04', mins: 30, kana: 'none', rate: 0.9, theme: 'auto', sfx: true, voice: '', once: true, showOpts: false, love: true, lv: 'n5' },
-    xp: 0, days: {}, streak: { n: 0, best: 0, last: '' }, srs: {}, les: {}, mocks: {}, drafts: {}, hist: [], ts: {}, games: {}, seen: {}, today: null, lv: { hello: '', st: 0, pp: {} }, L: {}, talk: {} };
+    set: { exam: 'jlpt27', date: '2027-07-04', mins: 30, kana: 'none', rate: 0.9, theme: 'auto', sfx: true, voice: '', once: true, showOpts: false, love: true, hap: true, mic: false, lv: 'n5' },
+    xp: 0, days: {}, streak: { n: 0, best: 0, last: '' }, srs: {}, les: {}, mocks: {}, drafts: {}, hist: [], ts: {}, games: {}, seen: {}, today: null, lv: { hello: '', st: 0, pp: {} }, L: {}, talk: {}, wr: {} };
 }
 function normalize(s) {
   const b = blankState();
@@ -196,6 +200,8 @@ function mergeStates(a, b) {
   delete m.L[levelOf(m)];
   m.talk = {};
   keys(nw.talk, od.talk).forEach(k => { const x = (nw.talk || {})[k], y = (od.talk || {})[k]; m.talk[k] = (x && typeof x === 'object') ? Object.assign({}, y || {}, x) : (x != null ? x : y); });
+  m.wr = {};
+  keys(nw.wr, od.wr).forEach(k => { m.wr[k] = Math.max((nw.wr || {})[k] || 0, (od.wr || {})[k] || 0); });   // characters written from memory
   m.xp = Math.max(nw.xp || 0, od.xp || 0);
   m.setup = !!(nw.setup || od.setup);
   m.mig = Math.max(nw.mig || 0, od.mig || 0);
@@ -327,13 +333,21 @@ function applyTheme() {
   if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
   else if (HOST_THEME) root.setAttribute('data-theme', HOST_THEME);
   else root.removeAttribute('data-theme');
-  if (window.AndroidApp && AndroidApp.setBars) {
-    try {
-      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-      AndroidApp.setBars(getComputedStyle(root).getPropertyValue('--card').trim() || '#ffffff', !dark);
-    } catch (e) {}
-  }
+  paintBars();
 }
+/* the phone's status bar takes the colour of whatever is at the top of the screen */
+function paintBars() {
+  const root = document.documentElement, hero = document.body.classList.contains('herotop');
+  if (!(window.AndroidApp && AndroidApp.setBars)) return;
+  try {
+    const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    AndroidApp.setBars(getComputedStyle(root).getPropertyValue(hero ? '--hero' : '--paper').trim() || '#ffffff', !dark);
+  } catch (e) {}
+}
+
+/* ---------- what the claude.ai version can add: a voice for devices without a Japanese one, and a conversation partner ---------- */
+const CLAUDE = { tts: null, sample: null };
+if (window.claude && typeof window.claude.use === 'function') ['tts', 'sample'].forEach(n => { window.claude.use(n).then(x => { if (!x) return; CLAUDE[n] = x; if (n === 'sample' && cur().name === 'talk' && !SHEETS.length) render(true); }).catch(() => {}); });
 
 /* ---------- Japanese voice: Android bridge in the app, speechSynthesis in browsers ---------- */
 const TTS = {
@@ -354,6 +368,7 @@ const TTS = {
   },
   can() {
     if (this.android) { try { return !!AndroidTTS.ready(); } catch (e) { return false; } }
+    if (CLAUDE.tts) return true;
     if (!('speechSynthesis' in window)) return false;
     return !!this.ja || !this.all; // voices not listed yet: try anyway
   },
@@ -371,6 +386,7 @@ const TTS = {
         setTimeout(fin, 2500 + String(text).length * 420 / rate);
         return;
       }
+      if (CLAUDE.tts && !this.ja && (this.all || !('speechSynthesis' in window))) { CLAUDE.tts.speak(String(text), { language: 'ja', rate: clamp(rate, 0.7, 1.5), voice: o.alt ? 'rounded' : 'airy' }).then(res, res); return; }
       if (!('speechSynthesis' in window)) return res();
       const u = new SpeechSynthesisUtterance(String(text));
       u.lang = 'ja-JP';
@@ -402,7 +418,7 @@ const TTS = {
   stop() {
     this.token++;
     if (this.android) { try { AndroidTTS.stop(); } catch (e) {} Object.keys(this.cb).forEach(k => this.cb[k]()); }
-    else if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) {} }
+    else { if (CLAUDE.tts) CLAUDE.tts.stop().catch(() => {}); if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) {} } }
   }
 };
 window.__ttsDone = id => { const f = TTS.cb[id]; if (f) f(); };
@@ -437,8 +453,8 @@ const SFX = {
       });
     } catch (e) {}
   },
-  ok() { this.tone([880, 1320], 0.08, 'triangle', 0.05); },
-  bad() { this.tone([233, 175], 0.13, 'square', 0.025); },
+  ok() { this.tone([1318, 1046], 0.17, 'sine', 0.055); },          // ピンポン, the quiz-show chime for a right answer
+  bad() { this.tone([155, 147], 0.15, 'square', 0.018); },        // ブー
   win() { this.tone([523, 659, 784, 1047], 0.12, 'triangle', 0.05); },
   tick() { this.tone([1400], 0.03, 'sine', 0.015); }
 };
@@ -469,7 +485,7 @@ function celebrate() {
   const dpr = window.devicePixelRatio || 1, W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr;
   c.style.width = '100%'; c.style.height = '100%';
   const ctx = c.getContext('2d'), cs = getComputedStyle(document.documentElement);
-  const cols = ['--sheet', '--pencil', '--good', '--ink2'].map(v => cs.getPropertyValue(v).trim() || '#d63f6b');
+  const cols = ['--mark', '--mark', '--ink', '--stamp'].map(v => cs.getPropertyValue(v).trim() || '#ffe600');
   const ps = Array.from({ length: 110 }, () => ({ x: W / 2 + (Math.random() - 0.5) * W * 0.4, y: H * 0.4, vx: (Math.random() - 0.5) * 16 * dpr, vy: (-Math.random() * 15 - 5) * dpr, r: (5 + Math.random() * 6) * dpr, c: pick(cols), a: Math.random() * 6, va: (Math.random() - 0.5) * 0.3 }));
   let t = 0;
   (function f() {
@@ -512,13 +528,43 @@ function gainXP(n, quiet) {
   updateChips();
 }
 
-/* ---------- spaced repetition (Leitner boxes) ---------- */
-const IV = [0, 1, 2, 4, 7, 14, 30];
-function srsAdd(key) { if (!S.srs[key]) S.srs[key] = [1, dayNo(today()) + 1, 0, 0]; }
+/* ---------- spaced repetition: FSRS-5, the open scheduler Anki uses, fitted to the exam date ----------
+   S.srs[key] = [box, due day, right, wrong, stability, difficulty, last day seen]. Stability is the number of days until the
+   chance of recalling the card falls to 90%, so a card comes back just before it would be forgotten. Cards saved by version 2
+   have only the first four numbers; the other three are worked out from the box the next time the card is graded. */
+const FW = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
+const IV = [0, 1, 2, 4, 7, 14, 30];      // the fixed steps version 2 used
+const srsD0 = g => clamp(FW[4] - Math.exp(FW[5] * (g - 1)) + 1, 1, 10);
+const recallP = (days, st) => Math.pow(1 + 19 / 81 * Math.max(0, days) / Math.max(0.1, st), -0.5);
+function srsFull(s) {
+  if (s.length < 7) { const iv = IV[s[0]] || 0; s[4] = Math.max(0.5, iv); s[5] = clamp(srsD0(3) + Math.min(4, (s[3] || 0) * 0.6), 1, 10); s[6] = s[1] - iv; }
+  return s;
+}
+function srsAdd(key) { if (!S.srs[key]) { const t = dayNo(today()); S.srs[key] = [1, t + 1, 0, 0, FW[1], srsD0(3), t]; } }
+/* next due day: about one stability away, spread a little so cards do not pile up, and always once more before the exam */
+function srsDue(key, t, st) {
+  const x = hashStr(key), left = dayNo(examInfo().date) - t;
+  let iv = Math.max(1, Math.round(st));
+  if (iv > 3) iv += Math.round(((x % 21) - 10) / 100 * iv);
+  if (left > 4 && iv > left - 2) iv = Math.max(1, left - 2 - (x % Math.max(1, Math.min(12, Math.floor(left / 3)))));
+  return t + Math.min(iv, 365);
+}
 function srsGrade(key, ok) {
-  const t = dayNo(today());
-  const s = S.srs[key] || (S.srs[key] = [0, t, 0, 0]);
-  if (ok) { s[0] = Math.min(6, s[0] + 1); s[1] = t + IV[s[0]]; s[2]++; }
-  else { s[0] = 0; s[1] = t; s[3]++; }
+  const t = dayNo(today()), s = srsFull(S.srs[key] || (S.srs[key] = [0, t, 0, 0, FW[0], srsD0(ok ? 3 : 1), t]));
+  const gone = Math.max(0, t - s[6]), st = s[4], d = s[5];
+  if (ok) {
+    s[4] = gone ? st * (1 + Math.exp(FW[8]) * (11 - d) * Math.pow(st, -FW[9]) * (Math.exp(FW[10] * (1 - recallP(gone, st))) - 1)) : st * Math.exp(FW[17] * FW[18]);
+    s[2]++; s[1] = srsDue(key, t, s[4]);
+    s[0] = s[4] < 1.5 ? 1 : s[4] < 3 ? 2 : s[4] < 6 ? 3 : s[4] < 12 ? 4 : s[4] < 24 ? 5 : 6;
+  } else {
+    s[4] = clamp(FW[11] * Math.pow(d, -FW[12]) * (Math.pow(st + 1, FW[13]) - 1) * Math.exp(FW[14] * (1 - recallP(gone, st))), 0.4, st);
+    s[3]++; s[1] = t; s[0] = 0;
+  }
+  const nd = d - FW[6] * (ok ? 0 : -2) * (10 - d) / 9;
+  s[5] = clamp(FW[7] * srsD0(4) + (1 - FW[7]) * nd, 1, 10);
+  for (let i = 4; i < 6; i++) s[i] = Math.round(s[i] * 100) / 100;
+  s[6] = t;
 }
 function dueKeys() { const t = dayNo(today()); return Object.keys(S.srs).filter(k => S.srs[k][1] <= t && ITEM(k)); }
+/* the due cards most at risk of being forgotten, first */
+function dueSoonest(n) { const t = dayNo(today()), p = k => { const s = S.srs[k]; return s.length < 7 ? recallP(t - s[1] + (IV[s[0]] || 0), Math.max(0.5, IV[s[0]] || 0)) : recallP(t - s[6], s[4]); }; return dueKeys().map(k => [k, p(k)]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]); }

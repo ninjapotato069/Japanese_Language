@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Subset the four Google Fonts families (from @fontsource npm packages) to the characters the app uses.
+"""Subset the Google Fonts families (from @fontsource npm packages) to the characters the app uses.
 Writes fonts/*.woff2 and fonts/fonts.css (data: URIs) for the offline Android build."""
 import base64, io, pathlib, sys
 from fontTools import subset
@@ -13,11 +13,14 @@ used = set(ord(c) for c in html)
 for a, b in [(0x20, 0x7E), (0xA0, 0xFF), (0x2000, 0x206F), (0x2190, 0x21FF), (0x3000, 0x30FF), (0xFF01, 0xFF5E)]:
     used.update(range(a, b + 1))
 used.update(ord(c) for c in '★☆♥♡✓×・→➡〜ー〇')
-# headings and pixel labels only ever show interface text, so those two faces get just the characters of the app's own code
-ui_text = ''.join(f.read_text(encoding='utf-8') for f in list((ROOT / 'app' / 'src').rglob('*.js')) + [ROOT / 'content' / 'talk.txt', ROOT / 'tools' / 'build.py'])
+# the heaviest weight only sets headings, so it gets the characters of the app's own code, grammar titles and deck names
+ui_text = ''.join(f.read_text(encoding='utf-8') for f in list((ROOT / 'app' / 'src').rglob('*.js')) + [ROOT / 'app' / 'data' / 'grammar.js', ROOT / 'app' / 'data' / 'vocab.js', ROOT / 'content' / 'talk.txt', ROOT / 'tools' / 'build.py'])
+ui_text += ''.join(l for f in (ROOT / 'content' / 'grammar').glob('*.txt') for l in f.read_text(encoding='utf-8').splitlines() if l[:1] in '=#')
 ui = set(ord(c) for c in ui_text) | {c for c in used if c < 0x3100 or 0xFF00 <= c <= 0xFFEF}
-FACES = [('Zen Kaku Gothic New', 'zen-kaku-gothic-new', 400, used), ('Zen Kaku Gothic New', 'zen-kaku-gothic-new', 700, used),
-         ('Klee One', 'klee-one', 600, used), ('Dela Gothic One', 'dela-gothic-one', 400, ui), ('DotGothic16', 'dotgothic16', 400, ui)]
+FACES = [('LINE Seed JP', 'line-seed-jp', 400, used), ('LINE Seed JP', 'line-seed-jp', 700, used), ('LINE Seed JP', 'line-seed-jp', 800, ui),
+         ('Klee One', 'klee-one', 600, used)]
+for old in OUT.glob('*.woff2'):
+    old.unlink()
 
 def ranges(cps):
     cps = sorted(cps); out = []; s = p = cps[0]

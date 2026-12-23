@@ -44,8 +44,8 @@ function notifyAsk() {
     if (S.lv.nAsk || Notify.state() !== 'ask') return;
     S.lv.nAsk = today(); save(true);
     const a = NOTIFY.ask;
-    sheet(close => [h('div', { class: 'eyebrow' }, a.eyebrow), h('h2', { class: 'gh', style: 'font-size:24px' }, a.title), h('p', { style: 'margin:0' }, a.body),
-      h('div', { class: 'stack', style: 'gap:6px' }, NOTIFY.slots.map(s => h('div', { class: 'row small' }, h('span', { class: 'pill' }, s.icon + ' ' + Notify.pref(s.id).t), s.label))),
+    sheet(close => [h('h2', { style: 'font-size:24px' }, a.title), h('p', { style: 'margin:0' }, a.body),
+      h('div', { class: 'stack', style: 'gap:6px' }, NOTIFY.slots.map(s => h('div', { class: 'row' }, h('b', { class: 'num', style: 'min-width:56px' }, Notify.pref(s.id).t), s.label))),
       h('p', { class: 'small mute', style: 'margin:0' }, a.hint),
       h('div', { class: 'row' }, h('button', { class: 'btn pink', type: 'button', onclick: () => { close(); Notify.ask(); } }, a.yes), h('button', { class: 'btn', type: 'button', onclick: () => { close(); toast(NOTIFY.later); } }, a.no))]);
   });
@@ -58,7 +58,7 @@ function notifyCard() {
   NOTIFY.slots.forEach(s => {
     const p = Notify.pref(s.id);
     box.append(h('div', { class: 'row nslot' },
-      h('label', { class: 'toggle grow' }, h('input', { type: 'checkbox', 'data-slot': s.id, checked: p.on, onchange: e => Notify.setPref(s.id, { on: e.target.checked }) }), s.icon + ' ' + s.label),
+      h('label', { class: 'toggle grow' }, h('input', { type: 'checkbox', 'data-slot': s.id, checked: p.on, onchange: e => Notify.setPref(s.id, { on: e.target.checked }) }), s.label),
       h('input', { type: 'time', class: 'sel ntime', 'data-slot': s.id, value: p.t, 'aria-label': s.label + ' time', onchange: e => { if (/^\d\d:\d\d$/.test(e.target.value)) Notify.setPref(s.id, { t: e.target.value }); } })));
   });
   box.append(h('div', { class: 'row' }, h('button', { class: 'btn small', type: 'button', onclick: () => Notify.test() }, 'Send a test now')),

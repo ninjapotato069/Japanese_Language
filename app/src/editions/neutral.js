@@ -85,7 +85,6 @@ const PEP = {
     'One kanji at a time. 一 (ichi) is a great place to start.',
     'Sip of water, roll your shoulders, one more card. You’ve got this.',
     'Whatever the score, showing up is the win.',
-    'Tap the stamp again for another one.',
     'Smile. Japanese is fun.',
     'Drink some water first. Then one quick quiz. Deal?',
     'Study now, then say one new word out loud.',
@@ -112,15 +111,16 @@ const ED = {
   levelUp: () => '. Nice work!',
   routeNote: () => 'Whatever the result, showing up every day is the hard part, and you’re doing it.',
   examNote: () => 'You’ve got this. Read every option, and never leave a blank.',
-  loveLabel: 'Pep talks and pop-ups',
-  setup: () => [h('div', { class: 'eyebrow' }, 'Welcome'), h('h2', { class: 'gh', style: 'font-size:26px' }, 'Let’s crack the JLPT'),
-    h('p', { style: 'margin:0' }, 'Pick your level and your exam. You get a plan for every day until the exam, bite-size lessons, a speaking trainer, games and full mock papers. がんばって！ (ganbatte: you can do it)')],
+  loveLabel: 'Encouraging messages',
+  dailySheet: false, homeNote: false,     // true: a greeting sheet at the first opening of the day, and a note on Today every day
+  setup: () => [h('h2', { style: 'font-size:28px' }, 'Let’s pass the JLPT'),
+    h('p', { style: 'margin:0' }, 'Circle what applies to you. You get a plan for every day until the exam.')],
   setupToast: () => 'Plan ready. Let’s go!'
 };
 const NOTIFY = {
   title: 'Daily reminders',
   channel: 'Daily study reminders',
-  glyph: '合', color: '#D63F6B',
+  glyph: '合', color: '#E0A800',
   names: () => [],
   ask: { eyebrow: 'Reminders', title: 'Want daily reminders?',
     body: 'A good-morning note, an evening nudge if today’s session is still waiting, and a good-night check before bed.',

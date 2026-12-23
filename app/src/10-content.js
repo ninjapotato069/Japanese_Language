@@ -30,12 +30,12 @@ VAULT_ALL.forEach(v => { VSET[v.id] = v; v.rows.forEach((r, i) => { ITEMS['vt:' 
 CORE.PARTICLES.forEach((p, i) => { ITEMS['pt:' + i] = { kind: 'part', i, p: p[0], ro: p[1], use: p[2], ex: p[3] }; });
 CORE.COUNTERS.forEach((c, i) => { ITEMS['ct:' + i] = Object.assign({ kind: 'count', i }, c); });
 
+/* question types: [section, English name, Japanese name, mark] */
 const TYPES = {
-  yoho: [1, 'Usage', 'ようほう'],
-  kanji: [1, 'Kanji reading', 'かんじよみ'], hyoki: [1, 'Writing: kana or kanji', 'ひょうき'], bunmyaku: [1, 'Word in context', 'ぶんみゃくきてい'], iikae: [1, 'Same meaning', 'いいかえ'],
-  bunpo: [2, 'Grammar blanks', 'ぶんぽう'], kumitate: [2, 'Sentence building ★', 'くみたて'], bunsho: [2, 'Passage grammar', 'ぶんしょうの ぶんぽう'], tanbun: [2, 'Short reading', 'たんぶん'],
-  chubun: [2, 'Longer reading', 'ちゅうぶん'], joho: [2, 'Information search', 'じょうほうけんさく'],
-  kadai: [3, 'Task listening', 'かだいりかい'], point: [3, 'Point listening', 'ポイントりかい'], hatsuwa: [3, 'What do you say?', 'はつわひょうげん'], sokuji: [3, 'Quick response', 'そくじおうとう']
+  kanji: [1, 'Kanji reading', 'かんじよみ', '漢'], hyoki: [1, 'Writing: kana or kanji', 'ひょうき', '表'], goi: [1, 'Word building', 'ごけいせい', '形'], bunmyaku: [1, 'Word in context', 'ぶんみゃくきてい', '脈'], iikae: [1, 'Same meaning', 'いいかえ', '換'], yoho: [1, 'Usage', 'ようほう', '用'],
+  bunpo: [2, 'Grammar blanks', 'ぶんぽう', '文'], kumitate: [2, 'Sentence building ★', 'くみたて', '組'], bunsho: [2, 'Passage grammar', 'ぶんしょうの ぶんぽう', '章'], tanbun: [2, 'Short reading', 'たんぶん', '短'],
+  chubun: [2, 'Longer reading', 'ちゅうぶん', '中'], joho: [2, 'Information search', 'じょうほうけんさく', '報'],
+  kadai: [3, 'Task listening', 'かだいりかい', '課'], point: [3, 'Key-point listening', 'ポイントりかい', '点'], gaiyou: [3, 'Main-idea listening', 'がいようりかい', '概'], hatsuwa: [3, 'What do you say?', 'はつわひょうげん', '言'], sokuji: [3, 'Quick response', 'そくじおうとう', '答']
 };
 function ITEM(k) {
   if (ITEMS[k]) return ITEMS[k];
@@ -152,7 +152,7 @@ const CONF = { h: KANA.confuse.h, k: KANA.confuse.k };
 function kanaConf(it) { return CONF[it.s].filter(p => p[0] === it.k || p[1] === it.k).map(p => p[0] === it.k ? p[1] : p[0]); }
 function qKana(it, mode, pool) {
   pool = pool || KANA_ALL[it.s].filter(x => x.grp === it.grp);
-  const key = it.s + ':' + it.k, w = it.k + ' = ' + it.r + (it.h ? ' · ' + it.h : '');
+  const key = it.s + ':' + it.k, w = it.k + ' = ' + it.r + (it.h ? '. ' + it.h : '');
   mode = mode || (Math.random() < 0.65 ? 'read' : 'pick');
   if (mode === 'read') {
     const confR = kanaConf(it).map(k => ITEMS[it.s + ':' + k]).filter(Boolean).map(x => x.r);
@@ -186,12 +186,12 @@ const KEXR = KANJI.reduce((a, k) => a.concat(k.ex.map(e => e.r)), []);
 function qKanji(it, mode) {
   const key = 'kj:' + it.id;
   mode = mode || pick(['mean', 'word', 'word', 'pick']);
-  if (mode === 'mean') return mk({ k: key, ask: 'What does this kanji mean?', q: it.k, qc: 'huge glyph', o: [it.m].concat(fillP(it.m, [KANJI.map(k => k.m)], 3)), w: it.k + ' = ' + it.m + ' · ' + it.hook, say: it.ex[0].r });
-  if (mode === 'pick') return mk({ k: key, ask: 'Which kanji means “' + it.m + '”?', q: it.m, qc: 'mid', o: [it.k].concat(fillP(it.k, [simKanji(it.k), KANJI.map(k => k.k)], 3)), oc: 'glyphbig', w: it.m + ' = ' + it.k + ' · ' + it.hook });
+  if (mode === 'mean') return mk({ k: key, ask: 'What does this kanji mean?', q: it.k, qc: 'huge glyph', o: [it.m].concat(fillP(it.m, [KANJI.map(k => k.m)], 3)), w: it.k + ' = ' + it.m + '. ' + it.hook, say: it.ex[0].r });
+  if (mode === 'pick') return mk({ k: key, ask: 'Which kanji means “' + it.m + '”?', q: it.m, qc: 'mid', o: [it.k].concat(fillP(it.k, [simKanji(it.k), KANJI.map(k => k.k)], 3)), oc: 'glyphbig', w: it.m + ' = ' + it.k + '. ' + it.hook });
   const ex = pick(it.ex);
   return mk({ k: key, ask: 'How is it read?', q: ex.w, qc: 'large', o: [ex.r].concat(fillP(ex.r, [perturb(ex.r), KEXR.filter(r => r.length === ex.r.length), KEXR], 3)), oc: 'jp', w: ex.w + ' = ' + ex.r + ' (' + ex.g + ')', say: ex.r });
 }
-function gExplain(it) { return '<b>' + esc(it.t) + '</b> · ' + esc(it.m) + (it.n ? '<br><span class="mute">' + esc(it.n) + '</span>' : ''); }
+function gExplain(it) { return '<b>' + esc(it.t) + '</b>: ' + esc(it.m) + (it.n ? '<br><span class="mute">' + esc(it.n) + '</span>' : ''); }
 function qGrammarFrom(it, qq) {
   const stem = qq[0], sent = /^Choose the correct sentence/.test(stem), arrow = stem.indexOf('→') > 0;
   return mk({ k: 'g:' + it.unit.id + ':' + it.i, ask: sent ? 'Choose the correct sentence' : arrow ? 'Change the form' : 'Fill the blank', q: sent ? '' : blankify(stem), qh: true, qc: 'stem', o: qq[1], a: qq[2], oc: 'jp', w: gExplain(it), wh: true, say: stem.indexOf('（　）') >= 0 ? stem.replace('（　）', qq[1][qq[2]]) : '' });
@@ -289,7 +289,7 @@ function wrongConj(v, f) {
 function qVerb(forms) {
   const v = pick(VERBS), f = pick(forms), right = CORE.conj(v.kana, v.g, f);
   const other = forms.filter(x => x !== f).map(x => CORE.conj(v.kana, v.g, x));
-  return mk({ ask: 'Make the ' + FORMNAME[f], q: v.kana, qc: 'large', meta: (v.kanji ? v.kanji + ' · ' : '') + v.en + ' · group ' + v.g, o: [right].concat(fillP(right, [wrongConj(v, f), other], 3)), oc: 'jp', w: v.kana + ' → ' + right + ' (group ' + v.g + ')', say: right });
+  return mk({ ask: 'Make the ' + FORMNAME[f], q: v.kana, qc: 'large', meta: (v.kanji ? v.kanji + ' ' : '') + v.en + ', group ' + v.g, o: [right].concat(fillP(right, [wrongConj(v, f), other], 3)), oc: 'jp', w: v.kana + ' → ' + right + ' (group ' + v.g + ')', say: right });
 }
 function qGroup() {
   const v = pick(VERBS), why = v.g === 3 ? 'する and くる are the only group 3 verbs.' : v.g === 2 ? 'Ends in -iru or -eru and is not a group 1 trap.' : (v.kana.slice(-1) === 'る' ? 'Looks like group 2 but it is a group 1 trap.' : 'Does not end in る: group 1.');
@@ -304,7 +304,7 @@ function qAdj() {
   if (isI && f === 'neg') wr.push(a.kana + 'くないです');
   if (!isI && f === 'neg') wr.push(a.kana + 'くないです');
   const other = ['now', 'neg', 'past', 'pastneg', 'te', 'adv'].filter(x => x !== f).map(x => CORE.adj(a.kana, t, x));
-  return mk({ ask: 'Make the ' + AFN[f], q: a.kana, qc: 'large', meta: (isI ? 'い-adjective' : 'な-adjective') + ' · ' + a.en, o: [right].concat(fillP(right, [wr, other], 3)), oc: 'jp', w: a.kana + ' → ' + right, say: right });
+  return mk({ ask: 'Make the ' + AFN[f], q: a.kana, qc: 'large', meta: (isI ? 'い-adjective, ' : 'な-adjective, ') + a.en, o: [right].concat(fillP(right, [wr, other], 3)), oc: 'jp', w: a.kana + ' → ' + right, say: right });
 }
 function qFor(key, mode) {
   const it = ITEM(key);
@@ -343,7 +343,7 @@ function testQs(L) {
   return shuffle(qs).slice(0, 12);
 }
 
-/* ---------- context sentences from the 40 papers ---------- */
+/* ---------- example sentences for a word ---------- */
 let CORPUS = null;
 function corpus() {
   if (CORPUS) return CORPUS;
@@ -385,8 +385,15 @@ function contextFor(w) {
 }
 
 /* ---------- exam calendar and the plan generator ---------- */
-const EXAMS = { jlpt26: ['JLPT ' + LVINFO[LV].name, '2026-12-06'], nat26: ['NAT-TEST ' + LVINFO[LV].nat, '2026-12-13'], jlpt27: ['JLPT ' + LVINFO[LV].name, '2027-07-04'], jlpt27d: ['JLPT ' + LVINFO[LV].name, '2027-12-05'], custom: ['Your exam', ''] };
-function examInfo() { const e = EXAMS[S.set.exam] || EXAMS.jlpt26; return { name: e[0], date: S.set.exam === 'custom' ? (S.set.date || EXAMS.jlpt26[1]) : e[1] }; }
+/* id: [name, date, what to know about registering] */
+const NATQ = 'NAT-TEST ' + LVINFO[LV].nat, JL = 'JLPT ' + LVINFO[LV].name;
+const EXAMS = {
+  jlpt26: [JL, '2026-12-06'], nat26: [NATQ, '2026-12-13'],
+  nat2702: [NATQ, '2027-02-21', 'All centres in India. Register by 22 January.'], nat2704: [NATQ, '2027-04-11', 'All centres in India. Register by 12 March.'], nat2706: [NATQ, '2027-06-13', 'All centres in India. Register by 14 May.'],
+  jlpt27: [JL, '2027-07-04', 'Registration in India usually opens around March or April.'], nat2708: [NATQ, '2027-08-22', 'All centres in India. Register by 23 July.'], nat2710: [NATQ, '2027-10-17', 'Pune, Chennai and Mumbai. Register by 17 September.'],
+  jlpt27d: [JL, '2027-12-05', 'Registration in India usually opens in August.'], nat2712: [NATQ, '2027-12-12', 'All centres in India. Register by 12 November.'], custom: ['Your exam', '']
+};
+function examInfo() { const e = EXAMS[S.set.exam] || EXAMS.jlpt27; return { name: e[0], date: S.set.exam === 'custom' ? (S.set.date || EXAMS.jlpt27[1]) : e[1] }; }
 const daysLeft = () => dayNo(examInfo().date) - dayNo(today());
 const SECMIN = { 1: LVINFO[LV].min[0], 2: LVINFO[LV].min[1], 3: LVINFO[LV].min[2] };
 function taskMin(x) {
@@ -495,13 +502,13 @@ function taskDone(x) {
 function taskLabel(x) {
   switch (x.t) {
     case 'review': { const n = dueKeys().length; return ['Review due cards', n ? plural(n, 'card') + ' waiting' : 'Nothing due right now']; }
-    case 'lesson': { const l = LMAP[x.id]; return l ? [l.title, KINDNAME[l.kind] + ' · ' + l.sub] : ['Lesson', '']; }
-    case 'listen': return ['Listening drill', '4 real-format audio questions'];
+    case 'lesson': { const l = LMAP[x.id]; return l ? [l.title, l.sub] : ['Lesson', '']; }
+    case 'listen': return ['Listening drill', 'Exam questions read aloud'];
     case 'read': return ['Reading drill', 'One timed passage from a mock paper'];
-    case 'mock': return x.full ? ['Full mock: paper ' + x.p, 'All three sections in one sitting'] : [(x.retake ? 'Retake: paper ' : 'Mock paper ') + x.p + ' · section ' + x.s, SECNAME[x.s]];
-    case 'vault': return x.id === 'all' ? ['Vault quick pass', 'Skim every cheat sheet once'] : ['Cheat sheet: ' + (VSET[x.id] ? VSET[x.id].title : ''), 'Cover the answers and recite'];
-    case 'script': return ['Exam-day script', 'What to pack, when to arrive, how to pace'];
-    case 'talk': return ['Talk workout', 'Core words, a pattern drill and a mission'];
+    case 'mock': return x.full ? ['Full mock: paper ' + x.p, 'All three sections in one sitting'] : [(x.retake ? 'Retake paper ' : 'Mock paper ') + x.p, SECNAME[x.s]];
+    case 'vault': return x.id === 'all' ? ['Every cheat sheet', 'One quick look at each'] : ['Cheat sheet: ' + (VSET[x.id] ? VSET[x.id].title : ''), 'Cover the answers and recite'];
+    case 'script': return ['Exam-day script', 'What to pack and when to arrive'];
+    case 'talk': return ['Speaking workout', 'Core words, a drill and a role-play'];
   }
   return ['Task', ''];
 }

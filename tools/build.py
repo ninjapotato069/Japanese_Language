@@ -13,13 +13,14 @@ SRC, DATA = APP / 'src', APP / 'data'
 TITLE = 'JLPT Cheat Codes'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16'
-         '&family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=LINE+Seed+JP:wght@400;700;800'
+         '&family=Shippori+Mincho:wght@500;700&display=swap">')
+SEARCH = ('A Japanese study app for the JLPT and NAT-TEST, levels N5 to N1. It plans every day until the exam, teaches kana, kanji with stroke order, words '
+          'and grammar, reviews them with spaced repetition, and has mock papers, listening drills, cheat sheets with a red sheet and speaking practice. '
+          'White paper with a yellow highlighter by day, a green blackboard by night.')
 SHELL = '''<div class="shell" id="app">
-<header class="top">
-<button class="seal" id="seal" type="button" aria-label="Pep talk" title="Pep talk">合</button><button class="brand" id="brand" type="button" aria-label="Go to Today"><span><b>JLPT Cheat Codes</b><small id="brand-sub"></small></span></button>
-<div class="chips"><span class="chip" id="chip-streak"></span><span class="chip xp" id="chip-xp"></span><button class="iconbtn" id="btn-set" type="button" aria-label="Settings"></button></div>
-</header>
+<header class="bar" id="bar"><button class="bar-back" id="bar-back" type="button" aria-label="Back" hidden></button><h1 id="bar-title"></h1>
+<div class="bar-end"><button class="bar-btn" id="bar-streak" type="button"></button><button class="bar-btn lvring" id="lvbadge" type="button" aria-label="Switch level"></button></div></header>
 <main id="view"></main>
 <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 </div>
@@ -56,8 +57,9 @@ def build():
         pack['grammar'] = content['grammar'][lv]
         pack['exam'] = content['exam'][lv]
         levels[lv] = pack
+    strokes = json.loads((DATA / 'levels' / 'strokes.json').read_text())
     freq = json.loads((DATA / 'levels' / 'freq.json').read_text())
-    extra = 'window.LEVELS=' + jdump(levels) + ';\nwindow.TALK=' + jdump(content['talk']) + ';\nwindow.FREQ=' + jdump(freq) + ';'
+    extra = 'window.LEVELS=' + jdump(levels) + ';\nwindow.TALK=' + jdump(content['talk']) + ';\nwindow.FREQ=' + jdump(freq) + ';\nwindow.STROKES=' + jdump(strokes) + ';'
     fontcss = (APP / 'fonts' / 'fonts.css').read_text() if (APP / 'fonts' / 'fonts.css').exists() else ''
     app = app_js()
     version = re.search(r"APP_VERSION = '([^']+)'", app).group(1)
@@ -67,8 +69,8 @@ def build():
                '<script>' + safe(data) + '</script>\n<script>window.PAPERS=' + pj + ';</script>\n<script>' + extra + '</script>\n'
                '<script>(function(){"use strict";\n' + safe(app) + '\n})();</script>\n'
                '<script>if(!window.__booted&&window.__rescue)window.__rescue();</script>')
-    head = f'<title>{TITLE}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n<style>\n{css}\n</style>\n'
-    page = head + SHELL + '\n' + scripts + '\n'
+    head = f'<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><title>{TITLE}</title>\n<meta name="claude:search" content="{SEARCH}">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n<style>\n{css}\n</style></head>\n<body>\n'
+    page = head + SHELL + '\n' + scripts + '\n</body></html>\n'
     (ROOT / 'dist').mkdir(exist_ok=True)
     (ROOT / 'dist' / 'artifact.html').write_text(page)
 
@@ -81,7 +83,7 @@ def build():
     www = ROOT / 'android' / 'apkdir' / 'assets' / 'www'
     www.mkdir(parents=True, exist_ok=True)
     (www / 'index.html').write_text(full('', fontcss))
-    pwa_head = ('<meta name="theme-color" content="#D63F6B"><link rel="manifest" href="manifest.webmanifest">'
+    pwa_head = ('<meta name="theme-color" content="#FFE600"><link rel="manifest" href="manifest.webmanifest">'
                 '<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png">' + FONTS)
     pwa_tail = "<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>\n"
     docs = ROOT / 'docs'
@@ -93,9 +95,9 @@ def build():
     hook = ('window.__T={go:go,tab:tab,swap:swap,back:back,model:model,render:render,get S(){return S},set S(v){S=v},LESSONS:LESSONS,GAMES:GAMES,TTS:TTS,'
             'genPlan:genPlan,todaySession:todaySession,planOrder:planOrder,sessionPop:sessionPop,streakPop:streakPop,paperPassPop:paperPassPop,'
             'helloSheet:helloSheet,pepTalk:pepTalk,PEP:PEP,checkSession:checkSession,NOTIFY:NOTIFY,Notify:Notify,ED:ED,EDITION:EDITION,notifyAsk:notifyAsk,'
-            'LV:LV,PAPERS:PAPERS,ITEMS:ITEMS,VOCAB:VOCAB,KANJI:KANJI,GRAMMAR:GRAMMAR,testQs:testQs,qFor:qFor,setLevel:setLevel,mergeStates:mergeStates,switchLevelState:switchLevelState,TALK:TALK,FREQ:FREQ,VIEWS:VIEWS,VSET:VSET,DECK:DECK,qFreq:qFreq,ITEM:ITEM,dueKeys:dueKeys};')
+            'LV:LV,PAPERS:PAPERS,ITEMS:ITEMS,VOCAB:VOCAB,KANJI:KANJI,GRAMMAR:GRAMMAR,testQs:testQs,qFor:qFor,setLevel:setLevel,mergeStates:mergeStates,switchLevelState:switchLevelState,TALK:TALK,FREQ:FREQ,VIEWS:VIEWS,VSET:VSET,DECK:DECK,qFreq:qFreq,ITEM:ITEM,dueKeys:dueKeys,INK:INK,Glyph:Glyph,WritePad:WritePad,strokeOk:strokeOk,toKana:toKana,soundOf:soundOf,heardScore:heardScore,srsGrade:srsGrade,srsAdd:srsAdd,srsDue:srsDue,dueSoonest:dueSoonest,EXAMS:EXAMS,examInfo:examInfo,daySteps:daySteps,CLAUDE:CLAUDE,Hear:Hear,TYPES:TYPES,setS:x=>{S=x;}};')
     test = page.replace('\n})();</script>', '\n' + hook + '\n})();</script>').replace(FONTS, '<style>' + fontcss + '</style>')
-    (ROOT / 'dist' / 'test.html').write_text('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>' + test + '</body></html>')
+    (ROOT / 'dist' / 'test.html').write_text(test)
     (ROOT / 'dist' / 'app.js').write_text(data + '\nwindow.PAPERS=' + pj + ';\n' + extra + '\n(function(){"use strict";\n' + app + '\n})();\n')
     print('v' + version, '· artifact', len(page.encode()) // 1024, 'KB · android', len((www / 'index.html').read_bytes()) // 1024, 'KB · web', len((docs / 'index.html').read_bytes()) // 1024, 'KB')
 

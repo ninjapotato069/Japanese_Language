@@ -1,12 +1,12 @@
-/* ===== 50 · arcade ===== */
+/* ===== 50 · games ===== */
 function timedMC(cfg) {
   const root = h('div', { class: 'arena' });
   const tBox = h('span', { class: 'box timer num' }), sBox = h('span', { class: 'box num' }), cBox = h('span', { class: 'box num' }), lBox = h('span', { class: 'box lives' });
-  const stage = h('div', { class: 'stack' }), fuse = h('div', { class: 'bar gold' }, h('i', { style: 'width:100%' }));
+  const stage = h('div', { class: 'stack' }), fuse = h('div', { class: 'bar-t gold' }, h('i', { style: 'width:100%' }));
   root.append(h('div', { class: 'hud' }, cfg.secs ? tBox : lBox, sBox, cBox), stage);
   let left = (cfg.secs || 0) * 10, score = 0, combo = 0, lives = cfg.lives || 0, right = 0, total = 0, over = false, fuseMs = 0, fuseLeft = 0, Q = null, locked = true, btns = [], pr = null;
   function hud() {
-    tBox.textContent = '⏱ ' + (left / 10).toFixed(1); sBox.textContent = 'SCORE ' + score; cBox.textContent = combo >= 2 ? '×' + combo : '×1';
+    tBox.textContent = (left / 10).toFixed(1); sBox.textContent = plural(score, 'point'); cBox.textContent = combo >= 2 ? combo + ' in a row' : ''; cBox.hidden = combo < 2;
     lBox.innerHTML = ''; for (let i = 0; i < (cfg.lives || 0); i++) lBox.append(h('i', {}, i < lives ? '♥' : '♡'));
   }
   function nextQ() {
@@ -34,7 +34,7 @@ function timedMC(cfg) {
     if (locked || over) return;
     locked = true;
     if (i !== Q.a) return miss(i);
-    combo++; right++; score += combo >= 5 ? 2 : 1; SFX.ok();
+    combo++; right++; score += combo >= 5 ? 2 : 1; SFX.ok(); buzz(7);
     if (combo === 10 || combo === 20) loveToast(pick(PEP.combo), { c: combo });
     btns[i].classList.add('ok'); btns.forEach(b => { b.disabled = true; });
     hud();
@@ -79,7 +79,7 @@ function playMatch(mode, end) {
   root.append(h('div', { class: 'hud' }, clock, rBox, mBox), grid);
   const t0 = Date.now();
   let round = 0, misses = 0, sel = null, left = 0, over = false;
-  const draw = () => { rBox.textContent = 'ROUND ' + Math.min(round, 3) + '/3'; mBox.textContent = 'MISS ' + misses; };
+  const draw = () => { rBox.textContent = 'Round ' + Math.min(round, 3) + ' of 3'; mBox.textContent = plural(misses, 'miss', 'misses'); };
   function newRound() {
     round++;
     if (round > 3) { over = true; SFX.win(); return end(Math.round((Date.now() - t0) / 100) / 10 + misses * 2, { misses }); }
@@ -105,44 +105,40 @@ function playMatch(mode, end) {
     });
     draw();
   }
-  every(100, () => { if (!over) clock.textContent = '⏱ ' + ((Date.now() - t0) / 1000).toFixed(1); }, root);
+  every(100, () => { if (!over) clock.textContent = ((Date.now() - t0) / 1000).toFixed(1); }, root);
   newRound();
   return root;
 }
 const GAMES = {
-  kana: { k: '仮', title: 'Kana Rush', desc: '60 seconds: read as many kana as you can. Five in a row doubles your points; a miss costs 3 seconds.', modes: [['h', 'ひらがな'], ['k', 'カタカナ'], ['hk', 'Both'], ['all', 'Both + ゛゜ + combos']], play: playKana },
-  match: { k: '漢', title: 'Kanji Match', desc: 'Pair six kanji with their meanings. Three rounds against the clock; each miss adds 2 seconds.', modes: [['learned', 'My kanji'], ['all', 'All 103']], play: playMatch, lower: true, unit: 's' },
+  kana: { k: '仮', title: 'Kana Rush', desc: 'Read as many kana as you can in 60 seconds. Five in a row doubles your points, a miss costs three seconds.', modes: [['h', 'ひらがな'], ['k', 'カタカナ'], ['hk', 'Both'], ['all', 'Everything']], play: playKana },
+  match: { k: '漢', title: 'Kanji Match', desc: 'Pair kanji with their meanings, three rounds against the clock. A miss adds two seconds.', modes: [['learned', 'My kanji'], ['all', 'All of them']], play: playMatch, lower: true, unit: 's' },
   part: { k: '的', title: 'Particle Sniper', desc: 'Pick the right particle before the fuse burns out. It gets faster. Three lives.', modes: null, play: playPart },
   num: { k: '数', title: 'Number Ninja', desc: 'Prices, clock times, dates and counters at speed. 60 seconds.', modes: [['mix', 'Everything'], ['num', 'Prices'], ['time', 'Times'], ['date', 'Dates'], ['count', 'Counters']], play: playNum },
-  verb: { k: '動', title: 'Verb Forge', desc: 'Conjugate on the clock: ます, ません, て, た, ない and more. 60 seconds.', modes: [['all', 'All forms'], ['masu', 'ます family'], ['te', 'て, た, ない']], play: playVerb },
-  listen: { k: '聞', title: 'Listen & Tap', desc: 'Hear a word, tap its meaning. Three lives. Trains the ear for the listening section.', modes: [['learned', 'My words'], ['all', 'All words']], play: playListen, voice: true }
+  verb: { k: '動', title: 'Verb Forge', desc: 'Conjugate against the clock: ます, て, た, ない and more. 60 seconds.', modes: [['all', 'All forms'], ['masu', 'ます family'], ['te', 'て, た, ない']], play: playVerb },
+  listen: { k: '聞', title: 'Listen and Tap', desc: 'Hear a word, tap its meaning. Three lives.', modes: [['learned', 'My words'], ['all', 'All words']], play: playListen, voice: true }
 };
 const bestKey = (id, mode) => id + ':' + (mode || '-');
 function bestText(G, v) { return v == null ? '—' : G.lower ? v.toFixed(1) + ' s' : String(v); }
-view('arcade', 'arcade', () => {
+view('arcade', 'learn', () => {
   const root = h('div', { class: 'stack' });
-  root.append(head('Arcade', 'One-minute games that drill exactly what the test asks. Play one when you have a spare minute on the commute.', '遊 Arcade'));
+  root.append(head('Games', 'One minute each, drilling exactly what the test asks.'));
   root.append(h('div', { class: 'arcade' }, Object.keys(GAMES).map(id => { const G = GAMES[id], m = G.modes ? G.modes[0][0] : '', b = S.games[bestKey(id, m)];
-    return h('button', { class: 'game', type: 'button', onclick: () => go('game', { id }) }, h('span', { class: 'gk', 'aria-hidden': 'true' }, G.k), h('b', {}, G.title), h('span', {}, G.desc), h('span', { class: 'hi' }, 'BEST ' + bestText(G, b))); })));
+    return h('button', { class: 'game', type: 'button', onclick: () => go('game', { id }) }, h('span', { class: 'gk', 'aria-hidden': 'true' }, G.k), h('b', {}, G.title), h('span', {}, G.desc), b != null ? h('span', { class: 'hi' }, 'Best ' + bestText(G, b)) : null); })));
   return root;
 });
-view('game', 'arcade', p => {
+view('game', 'learn', p => {
   const G = GAMES[p.id], root = h('div', { class: 'stack' });
   if (!G) return root;
   let mode = S.games['mode:' + p.id] || (G.modes ? G.modes[0][0] : '');
   function intro() {
     root.innerHTML = '';
-    root.append(head(G.title, G.desc, '遊 Arcade'));
-    const best = S.games[bestKey(p.id, mode)];
-    const vh = G.voice ? voiceHelp() : null;
-    root.append(h('div', { class: 'card intro-card' }, h('div', { class: 'row' }, h('span', { class: 'big-ja' }, G.k), h('div', {}, h('div', { class: 'eyebrow' }, 'Best'), h('div', { class: 'big-num', style: 'font-size:32px' }, bestText(G, best)))),
-      G.modes ? chipset(G.modes, mode, v => { mode = v; S.games['mode:' + p.id] = v; save(); intro(); }) : null, vh,
-      h('button', { class: 'btn pink', type: 'button', disabled: !!vh, onclick: play }, 'Start'),
-      h('div', { class: 'small mute' }, 'Keys 1 to 4 work too.')));
+    const best = S.games[bestKey(p.id, mode)], vh = G.voice ? voiceHelp() : null;
+    root.append(head(G.title), h('div', { class: 'stack' }, h('div', { class: 'row', style: 'flex-wrap:nowrap;align-items:flex-start' }, GlyphCell(G.k, { ghost: false }), h('div', {}, h('p', { style: 'margin:0' }, G.desc), best != null ? h('p', { style: 'margin:8px 0 0' }, h('b', {}, 'Best ' + bestText(G, best))) : null)),
+      G.modes ? chipset(G.modes, mode, v => { mode = v; S.games['mode:' + p.id] = v; save(); setTimeout(intro, 260); }) : null, vh,
+      h('button', { class: 'btn pink block', type: 'button', disabled: !!vh, onclick: play }, 'Start')));
   }
   function play() {
     root.innerHTML = '';
-    root.append(h('div', { class: 'row' }, h('button', { class: 'back', type: 'button', onclick: intro }, ico('back'), 'Quit'), h('b', {}, G.title)));
     root.append(G.play(mode, (score, info) => over(score, info)));
   }
   function over(score, info) {
@@ -153,12 +149,12 @@ view('game', 'arcade', p => {
     save();
     gainXP(G.lower ? 15 : Math.min(40, Math.round(score)));
     root.innerHTML = '';
-    root.append(head(G.title, '', '遊 Arcade'), h('div', { class: 'card result' }, better && prev != null ? h('div', { class: 'stamp pop', style: 'font-size:24px' }, '新記録') : null,
+    root.append(head(G.title), h('div', { class: 'result' }, better && prev != null ? h('div', { class: 'stamp pop', style: 'font-size:24px' }, '新記録') : null,
       h('div', { class: 'score' }, bestText(G, score)), h('div', { class: 'mute' }, G.lower ? plural(info.misses, 'miss', 'misses') : info.right + ' right of ' + info.total),
       h('div', { class: 'mute small' }, 'Best ' + bestText(G, S.games[k])),
-      h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'btn pink', type: 'button', onclick: play }, 'Play again'), h('button', { class: 'btn', type: 'button', onclick: () => tab('arcade') }, 'Arcade'))));
+      h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'btn pink', type: 'button', onclick: play }, 'Play again'), h('button', { class: 'btn', type: 'button', onclick: back }, 'All games'))));
     if (better && prev != null) { celebrate(); SFX.win(); }
   }
   intro();
   return root;
-});
+}, FOCUS);

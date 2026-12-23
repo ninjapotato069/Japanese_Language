@@ -1,4 +1,4 @@
-/* ===== 40 · mocks: section model, exam engine, results, drills, listening and reading labs ===== */
+/* ===== 40 · Exam: section model, exam engine, exam-day simulation, results, drills, listening and reading labs ===== */
 const SEC = { 1: ['げんご ちしき（もじ・ごい）', 'Vocabulary', 20], 2: ['げんご ちしき（ぶんぽう）・どっかい', 'Grammar & reading', 40], 3: ['ちょうかい', 'Listening', 30] };
 const INSTR = {
   kanji: ['＿＿＿の ことばは ひらがなで どう かきますか。１・２・３・４から いちばん いい ものを ひとつ えらんで ください。', 'How is the underlined word read?'],
@@ -7,7 +7,7 @@ const INSTR = {
   iikae: ['＿＿＿の ぶんと だいたい おなじ いみの ぶんが あります。１・２・３・４から いちばん いい ものを ひとつ えらんで ください。', 'Which sentence means about the same as the underlined one?'],
   bunpo: ['（　　）に 何を 入れますか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。', 'Which word or form fits the blank?'],
   kumitate: ['★に 入る ものは どれですか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。', 'Put the four pieces in order. Which one lands on ★?'],
-  bunsho: ['<span class="bx">14</span>から<span class="bx">17</span>に 何を 入れますか。ぶんしょうの いみを かんがえて、１・２・３・４から いちばん いい ものを 一つ えらんで ください。', 'Fill each numbered box in the passage.'],
+  bunsho: ['ばんごうの はこに 何を 入れますか。ぶんしょうの いみを かんがえて、１・２・３・４から いちばん いい ものを 一つ えらんで ください。', 'Fill each numbered box in the passage.'],
   tanbun: ['つぎの （１）と （２）の ぶんしょうを 読んで、しつもんに こたえて ください。こたえは、１・２・３・４から いちばん いい ものを 一つ えらんで ください。', 'Read each short text and answer.'],
   chubun: ['つぎの ぶんしょうを 読んで、しつもんに こたえて ください。こたえは、１・２・３・４から いちばん いい ものを 一つ えらんで ください。', 'Read the passage and answer.'],
   joho: ['つぎの じょうほうを 見て、しつもんに こたえて ください。こたえは、１・２・３・４から いちばん いい ものを 一つ えらんで ください。', 'Find the answer in the notice or table.'],
@@ -26,6 +26,12 @@ if (PACK) {
     iikae: ['＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。', 'Which word is closest in meaning to the underlined one?'],
     bunpo: ['次の文の（　　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。', 'Which form fits the blank?'],
     kumitate: ['次の文の ★ に入る最もよいものを、１・２・３・４から一つ選びなさい。', 'Put the four pieces in order. Which one lands on ★?'],
+    bunsho: ['次の文章を読んで、文章全体の趣旨を踏まえて、番号の箱の中に入る最もよいものを、１・２・３・４から一つ選びなさい。', 'Fill each numbered box in the passage.'],
+    goi: ['（　　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。', 'Which piece completes the word?'],
+    joho: ['次のお知らせを見て、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つ選びなさい。', 'Find the answers in the notice.'],
+    kadai: ['まず質問を聞いてください。それから話を聞いて、１から４の中から、最もよいものを一つ選んでください。', 'Hear the question, then the talk: what will the person do?'],
+    gaiyou: ['問題用紙に何も印刷されていません。まず話を聞いてください。それから、質問と選択肢を聞いて、１から４の中から、最もよいものを一つ選んでください。', 'Hear the whole talk first. Then the question and the options are spoken.'],
+    hatsuwa: ['絵を見ながら質問を聞いてください。やじるしの人は何と言いますか。１から３の中から、最もよいものを一つ選んでください。', 'What does the person say in this situation? Options are spoken only.'],
     tanbun: ['次の文章を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つ選びなさい。', 'Read each short text and answer.'],
     chubun: ['次の文章を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つ選びなさい。', 'Read the passage and answer.'],
     point: ['まず質問を聞いてください。それから話を聞いて、１から４の中から、最もよいものを一つ選んでください。', 'Hear the question, then listen for the key point.'],
@@ -41,18 +47,18 @@ function model(P, sec) {
   const grp = (type, mn, extra) => { const g = Object.assign({ type, mn, qs: [] }, extra || {}); groups.push(g); return g; };
   const addQ = (g, q) => { q.k = flat.length; q.no = flat.length + 1; q.type = g.type; q.g = g; q.ti = g.qs.length; g.qs.push(q); flat.push(q); };
   if (sec === 1) {
-    ['kanji', 'hyoki', 'bunmyaku', 'iikae', 'yoho'].forEach(t => { const qs = D.s1.filter(q => q.t === t); if (!qs.length) return; const g = grp(t, groups.length + 1); qs.forEach(q => addQ(g, { stem: q.s, o: q.o, a: q.a, w: q.w, pts: 2 })); });
+    ['kanji', 'hyoki', 'goi', 'bunmyaku', 'iikae', 'yoho'].forEach(t => { const qs = D.s1.filter(q => q.t === t); if (!qs.length) return; const g = grp(t, groups.length + 1); qs.forEach(q => addQ(g, { stem: q.s, o: q.o, a: q.a, w: q.w, pts: 2 })); });
   } else if (sec === 2) {
     const s2 = D.s2;
     let g;
     if (s2.bunpo && s2.bunpo.length) { g = grp('bunpo', groups.length + 1); s2.bunpo.forEach(q => addQ(g, { stem: q.s, o: q.o, a: q.a, w: q.w, pts: 2 })); }
     if (s2.kumitate && s2.kumitate.length) { g = grp('kumitate', groups.length + 1); s2.kumitate.forEach(q => addQ(g, { stem: q.s, o: q.o, a: q.a, w: q.w, pts: 2 })); }
-    if (s2.bunsho) { g = grp('bunsho', groups.length + 1, { passage: s2.bunsho }); s2.bunsho.qs.forEach(q => addQ(g, { stem: '', o: q.o, a: q.a, w: q.w, pts: 2 })); }
+    if (s2.bunsho) { const at = flat.length, b = s2.bunsho; g = grp('bunsho', groups.length + 1, { passage: b.text ? { intro: '', parts: [['', b.text.map(l => esc(l).replace(/［(\d)］/g, (m, n) => '<span class="bx">' + (at + +n) + '</span>')).join('\n')]] } : b }); b.qs.forEach(q => addQ(g, { stem: '', o: q.o, a: q.a, w: q.w, pts: 2 })); }
     if (s2.tanbun && s2.tanbun.length) { g = grp('tanbun', groups.length + 1); s2.tanbun.forEach((q, i) => addQ(g, { pre: q, pn: i + 1, stem: q.q, o: q.o, a: q.a, w: q.w, pts: 8 })); }
-    if (s2.chubun) { g = grp('chubun', groups.length + 1, { passage: s2.chubun }); s2.chubun.qs.forEach(q => addQ(g, { stem: q.q, o: q.o, a: q.a, w: q.w, pts: 8 })); }
-    if (s2.joho) { g = grp('joho', groups.length + 1, { passage: s2.joho }); addQ(g, { stem: s2.joho.q, o: s2.joho.o, a: s2.joho.a, w: s2.joho.w, pts: 12 }); }
+    [].concat(s2.chubun || []).forEach(c => { g = grp('chubun', groups.length + 1, { passage: c }); c.qs.forEach(q => addQ(g, { stem: q.q, o: q.o, a: q.a, w: q.w, pts: 8 })); });
+    if (s2.joho) { g = grp('joho', groups.length + 1, { passage: s2.joho }); (s2.joho.qs || [s2.joho]).forEach(q => addQ(g, { stem: q.q, o: q.o, a: q.a, w: q.w, pts: s2.joho.qs ? 8 : 12 })); }
   } else {
-    ['kadai', 'point', 'hatsuwa', 'sokuji'].forEach(t => { const qs = D.s3[t] || []; if (!qs.length) return; const g = grp(t, groups.length + 1); qs.forEach((q, i) => addQ(g, { L: q, n: i + 1, stem: q.q || '', o: q.o, a: q.a, w: q.w, pts: 2.5 })); });
+    ['kadai', 'point', 'gaiyou', 'hatsuwa', 'sokuji'].forEach(t => { const qs = D.s3[t] || []; if (!qs.length) return; const g = grp(t, groups.length + 1); qs.forEach((q, i) => addQ(g, { L: q, n: i + 1, stem: q.q || '', o: q.o, a: q.a, w: q.w, pts: 2.5 })); });
   }
   if (D.gen) { // generated papers vary in length: scale the points so that every paper is still marked out of 42 / 78 / 60
     const want = { 1: 42, 2: 78, 3: 60 }[sec], raw = sum(flat, q => q.pts);
@@ -78,11 +84,14 @@ function voiceFor(spk, order) {
 function audioSeq(q) {
   const L = q.L, t = q.type, seq = [], N = (x, gap) => seq.push({ t: x, p: 1, gap: gap == null ? 350 : gap });
   N(q.n + 'ばん。', 500);
+  const talk = () => { const order = {}; let oi = 0; L.lines.forEach(l => { if (!(l[0] in order)) order[l[0]] = oi++; const v = voiceFor(l[0], order[l[0]]); seq.push({ t: l[1], p: v.p, alt: v.alt, gap: 450 }); }); };
   if (t === 'kadai' || t === 'point') {
     N(L.set, 300); N(L.q, t === 'point' ? 2200 : 900);
-    const order = {}; let oi = 0;
-    L.lines.forEach(l => { if (!(l[0] in order)) order[l[0]] = oi++; const v = voiceFor(l[0], order[l[0]]); seq.push({ t: l[1], p: v.p, alt: v.alt, gap: 450 }); });
+    talk();
     N(L.q, 0);
+  } else if (t === 'gaiyou') {
+    N(L.set, 500); talk(); N(L.q, 700);
+    q.o.forEach((o, i) => N((i + 1) + '、' + o, 600));
   } else if (t === 'hatsuwa') {
     N(L.scene, 500); N('➡の 人は 何と 言いますか。'.replace('➡', 'やじるし'), 700);
     L.o.forEach((o, i) => N((i + 1) + '、' + o, 600));
@@ -95,8 +104,8 @@ function audioSeq(q) {
 }
 function scriptLines(q) {
   const L = q.L, t = q.type;
-  if (t === 'kadai' || t === 'point') return [['', L.set], ['Q', L.q]].concat(L.lines);
-  if (t === 'hatsuwa') return [['', L.scene], ['Q', '➡の 人は 何と 言いますか。']].concat(L.o.map((o, i) => [String(i + 1), o]));
+  if (t === 'kadai' || t === 'point' || t === 'gaiyou') return [['', L.set], ['Q', L.q]].concat(L.lines);
+  if (t === 'hatsuwa') return [['', L.scene], ['Q', 'やじるしの 人は 何と 言いますか。']].concat(L.o.map((o, i) => [String(i + 1), o]));
   return [[L.spk, L.u]].concat(L.o.map((o, i) => [String(i + 1), o]));
 }
 const scriptNode = q => h('div', { class: 'script' }, scriptLines(q).map(l => h('div', {}, l[0] ? h('b', {}, l[0]) : null, l[1])));
@@ -133,16 +142,20 @@ function recordAttempt(P, sec, mode, ans) {
 }
 function groupHead(g) {
   const ins = INSTR[g.type];
-  return h('div', { class: 'mh' }, h('div', { class: 'ja' }, h('span', { class: 'mn' }, 'もんだい' + g.mn), h('span', { html: ins[0] })), h('div', { class: 'en' }, TYPES[g.type][1] + ' · ' + ins[1]));
+  return h('div', { class: 'mh' }, h('div', { class: 'ja' }, h('span', { class: 'mn' }, (PACK ? '問題' : 'もんだい') + g.mn), h('span', { html: ins[0] })), h('div', { class: 'en' }, ins[1]));
 }
 function qMock(P, sec, k) {
   const m = model(P, sec), q = m.flat[k];
   if (!q) return null;
-  const base = { k: MQ + P + ':' + sec + ':' + k, ask: TYPES[q.type][1] + ' · paper ' + P, o: q.o, a: q.a - 1, fixed: true, w: q.w, wait: true };
-  if (q.L) return mk(Object.assign(base, { seq: audioSeq(q), q: q.type === 'hatsuwa' ? '<span class="scene">え</span> ' + esc(q.L.scene) : '', qh: true, qc: 'stem', hide: (q.type === 'hatsuwa' || q.type === 'sokuji') && !S.set.showOpts, scriptText: scriptText(q), script: () => scriptNode(q) }));
+  const base = { k: MQ + P + ':' + sec + ':' + k, ask: TYPES[q.type][1], o: q.o, a: q.a - 1, fixed: true, w: q.w, wait: true };
+  if (q.L) return mk(Object.assign(base, { seq: audioSeq(q), q: q.type === 'hatsuwa' ? '<span class="scene">え</span> ' + esc(q.L.scene) : '', qh: true, qc: 'stem', hide: !!SPOKEN[q.type] && !S.set.showOpts, scriptText: scriptText(q), script: () => scriptNode(q) }));
   const pre = q.type === 'tanbun' ? preHTML(q) : q.g.passage ? passageHTML(q.g) : '';
   return mk(Object.assign(base, { pre, q: q.type === 'bunsho' ? '<span class="bx">' + q.no + '</span> に 入る ものは どれですか。' : q.stem, qh: true, qc: 'stem' }));
 }
+
+/* options that the real test only speaks, never prints */
+const SPOKEN = { hatsuwa: 1, sokuji: 1, gaiyou: 1 };
+const SECSHORT = { 1: 'Vocabulary', 2: 'Grammar and reading', 3: 'Listening' };
 
 /* ---------- exam engine ---------- */
 view('exam', 'mocks', p => {
@@ -151,9 +164,9 @@ view('exam', 'mocks', p => {
   const draft = S.drafts[dkey];
   if (draft && !p.resume && !p.fresh) {
     const answered = draft.ans.filter(Boolean).length;
-    root.append(head('Paper ' + P + ' · section ' + sec, SEC[sec][1], '試 Mock'),
-      h('div', { class: 'card intro-card' }, h('h2', {}, 'Unfinished attempt'), h('p', { class: 'mute', style: 'margin:0' }, answered + ' of ' + m.flat.length + ' answered' + (draft.mode === 'exam' ? ' · ' + mmss(draft.left) + ' left' : '') + ' · ' + (draft.mode === 'exam' ? 'Exam mode' : 'Practice mode')),
-        h('div', { class: 'row' }, h('button', { class: 'btn pink', type: 'button', onclick: () => swap('exam', Object.assign({}, p, { mode: draft.mode, resume: 1 })) }, 'Resume'),
+    root.append(head('Paper ' + P),
+      h('div', { class: 'stack' }, h('h2', {}, SECSHORT[sec] + ', unfinished'), h('p', { class: 'mute', style: 'margin:0' }, answered + ' of ' + m.flat.length + ' answered' + (draft.mode === 'exam' ? ', ' + mmss(draft.left) + ' left on the clock' : ' in practice mode')),
+        h('div', { class: 'row' }, h('button', { class: 'btn pink grow', type: 'button', onclick: () => swap('exam', Object.assign({}, p, { mode: draft.mode, resume: 1 })) }, 'Resume'),
           h('button', { class: 'btn', type: 'button', onclick: () => { delete S.drafts[dkey]; save(); swap('exam', Object.assign({}, p, { fresh: 1 })); } }, 'Start over'))));
     return root;
   }
@@ -175,14 +188,15 @@ view('exam', 'mocks', p => {
     if (st.done) return;
     st.done = true; TTS.stop();
     recordAttempt(P, sec, mode, st.ans);
-    swap('result', { p: P, s: sec, full: p.full });
+    const nx = p.full ? daySteps(p.full, P, sec) : null;
+    if (nx) swap('recess', { p: P, full: p.full, after: sec }); else swap(p.full ? 'dayresult' : 'result', { p: P, s: sec, full: p.full });
   }
   function askSubmit() {
     const blank = st.ans.filter(a => !a).length;
     confirmSheet(blank ? plural(blank, 'question') + ' still blank' : 'Submit this section?', blank ? 'Wrong answers cost nothing, so guess before you submit.' : 'You will see your score and every explanation.', 'Submit', submit);
   }
   function omrSheet() {
-    sheet(close => [h('h2', { class: 'verdict' }, 'Answer sheet'), h('div', { class: 'omr' }, m.flat.map(q => h('button', { type: 'button', onclick: () => { close(); const c = cards[q.k]; if (c) c.scrollIntoView({ block: 'center' }); } },
+    sheet(close => [h('h2', {}, 'Answer sheet'), h('div', { class: 'omr' }, m.flat.map(q => h('button', { type: 'button', onclick: () => { close(); const c = cards[q.k]; if (c) c.scrollIntoView({ block: 'center' }); } },
       h('span', { class: 'n' }, String(q.no)), h('span', { class: 'bb' }, q.o.map((o, i) => h('i', { class: st.ans[q.k] === i + 1 ? 'on' : '' })))))), h('button', { class: 'btn', type: 'button', onclick: close }, 'Close')]);
   }
   function choose(q, i, opts, fb) {
@@ -218,9 +232,9 @@ view('exam', 'mocks', p => {
       if (mode === 'practice' && q.stem) card.append(h('div', { class: 'stem small mute' }, q.stem));
       if (!TTS.can()) card.append(h('details', {}, h('summary', { class: 'small' }, 'No Japanese voice here: show the script'), scriptNode(q)));
     } else card.append(h('div', { class: 'stem' }, h('span', { class: 'qn' }, String(q.no)), h('span', { html: q.type === 'bunsho' ? '' : q.stem })));
-    const hide = q.L && (q.type === 'hatsuwa' || q.type === 'sokuji') && !S.set.showOpts;
-    const opts = h('div', { class: 'opts' });
-    q.o.forEach((t, i) => opts.append(h('button', { class: 'opt' + (st.ans[q.k] === i + 1 && mode === 'exam' ? ' sel' : ''), type: 'button', onclick: () => choose(q, i, opts, fb) }, h('span', { class: 'o' }, String(i + 1)), hide ? h('span', { class: 'hidden-opt' }, 'listen for option ' + (i + 1)) : h('span', { html: t }))));
+    const hide = q.L && SPOKEN[q.type] && !S.set.showOpts;
+    const opts = h('div', { class: 'opts' + (!hide && q.o.every(t => strip(t).length <= 8) ? ' two' : '') });
+    q.o.forEach((t, i) => opts.append(h('button', { class: 'opt' + (st.ans[q.k] === i + 1 && mode === 'exam' ? ' sel' : ''), type: 'button', onclick: () => choose(q, i, opts, fb) }, h('span', { class: 'o' }, String(i + 1)), hide ? h('span', { class: 'hidden-opt' }, 'Option ' + (i + 1)) : h('span', { html: t }))));
     card.append(opts, fb);
     if (mode === 'practice' && st.ans[q.k]) { const a = st.ans[q.k]; st.ans[q.k] = 0; choose(q, a - 1, opts, fb); }
     return card;
@@ -237,20 +251,21 @@ view('exam', 'mocks', p => {
       const ok = await TTS.play(audioSeq(q));
       c.classList.remove('hl'); if (plays[q.k]) plays[q.k]();
       if (!ok || !auto) break;
-      const tk = TTS.token; await sleep(q.type === 'kadai' || q.type === 'point' ? 7000 : 5000);
+      const tk = TTS.token; await sleep(q.type === 'kadai' || q.type === 'point' || q.type === 'gaiyou' ? 7000 : 5000);
       if (TTS.token !== tk) break;
     }
     auto = false; btn.innerHTML = ''; btn.append(ico('play'), 'Play whole section');
   }
   function start() {
     st.started = true; root.innerHTML = '';
-    const ebar = h('div', { class: 'exambar' }, h('div', { class: 'grow', style: 'min-width:0' }, h('b', { class: 'small' }, 'Paper ' + P + ' · ' + SEC[sec][1] + (mode === 'practice' ? ' · practice' : '')), h('div', {}, cnt)), clock,
+    const ebar = h('div', { class: 'exambar' }, h('div', { class: 'grow', style: 'min-width:0' }, h('b', {}, SECSHORT[sec]), h('div', {}, cnt)), clock,
       h('button', { class: 'iconbtn', type: 'button', title: 'Answer sheet', 'aria-label': 'Answer sheet', onclick: omrSheet }, ico('sheet')),
       h('button', { class: 'btn small pink', type: 'button', onclick: askSubmit }, mode === 'practice' ? 'Finish' : 'Submit'));
     root.append(ebar, body);
+    head('Paper ' + P + (mode === 'practice' ? ', practice' : ''));
     if (sec === 3) {
       const pa = h('button', { class: 'btn primary', type: 'button' }, ico('play'), 'Play whole section'); pa.onclick = () => playAll(pa);
-      body.append(h('div', { class: 'card stack' }, h('div', { class: 'row' }, pa, h('label', { class: 'toggle' }, h('input', { type: 'checkbox', id: 'show-opts', checked: S.set.showOpts, onchange: e => { S.set.showOpts = e.target.checked; save(); start(); } }), 'Print the spoken options (easier)')),
+      body.append(h('div', { class: 'stack', style: 'gap:8px' }, h('div', { class: 'row' }, pa, h('label', { class: 'toggle' }, h('input', { type: 'checkbox', id: 'show-opts', checked: S.set.showOpts, onchange: e => { S.set.showOpts = e.target.checked; save(); start(); } }), 'Print the spoken options')),
         h('div', { class: 'small mute' }, mode === 'exam' && S.set.once ? 'Exam mode: each audio plays once, like the real test.' : 'Replay any audio as often as you like.'), voiceHelp()));
     }
     m.groups.forEach(g => { body.append(groupHead(g)); if (g.passage) body.append(h('div', { html: passageHTML(g) })); g.qs.forEach(q => body.append(qCard(q))); });
@@ -260,15 +275,15 @@ view('exam', 'mocks', p => {
   }
   onLeave(() => { if (!st.done && st.started) saveDraft(); });
   if (mode === 'exam' && !p.resume) {
-    root.append(head('Paper ' + P + ' · section ' + sec, SEC[sec][0], '試 Mock · Exam mode'),
-      h('div', { class: 'card intro-card' }, h('h2', {}, SEC[sec][1] + ' · ' + m.flat.length + ' questions · ' + SEC[sec][2] + ' min'),
-        h('ul', { style: 'margin:0;padding-left:20px' }, h('li', {}, 'The timer starts when you press Start and submits automatically at zero.'), h('li', {}, 'Tap an option to mark it, tap again to clear. The sheet icon shows your answer sheet.'),
-          sec === 3 ? h('li', {}, 'Each audio plays once. “Play whole section” runs every question in order with answer pauses, like the real test.') : null, h('li', {}, 'Leaving this screen pauses the timer and keeps your answers.')),
-        loveOn() ? h('div', { class: 'note pink small' }, ED.examNote()) : null,
-        h('div', { class: 'row' }, h('button', { class: 'btn pink', type: 'button', onclick: start }, 'Start'), h('button', { class: 'btn', type: 'button', onclick: () => swap('exam', { p: P, s: sec, mode: 'practice', fresh: 1 }) }, 'Practice mode instead'))));
+    root.append(head('Paper ' + P),
+      h('div', { class: 'stack' }, h('h2', { style: 'font-size:28px' }, SECSHORT[sec]), h('p', { style: 'margin:0' }, m.flat.length + ' questions in ' + SEC[sec][2] + ' minutes. ' + SEC[sec][0]),
+        h('ul', { style: 'margin:0;padding-left:20px;display:grid;gap:6px' }, h('li', {}, 'The clock starts when you press Start and hands in your paper at zero.'), h('li', {}, 'Tap an option to fill its bubble. Tap again to clear it.'),
+          sec === 3 ? h('li', {}, 'Each audio plays once. “Play whole section” runs every question with time to answer, like the real test.') : null, h('li', {}, 'If you leave, the clock stops and your answers are kept.')),
+        loveOn() ? h('p', { class: 'pep', style: 'font-size:17px' }, ED.examNote()) : null,
+        h('button', { class: 'btn pink block', type: 'button', onclick: () => { start(); window.scrollTo(0, 0); } }, 'Start'), h('button', { class: 'btn ghost', type: 'button', onclick: () => swap('exam', { p: P, s: sec, mode: 'practice', fresh: 1 }) }, 'Practise without the clock instead')));
   } else start();
   return root;
-});
+}, FOCUS);
 
 /* ---------- results ---------- */
 function addMistakes(P, sec, ans) {
@@ -298,69 +313,103 @@ function reviewList(m, ans, onlyWrong) {
   if (!box.childNodes.length) box.append(h('div', { class: 'empty' }, 'No mistakes in this section.'));
   return box;
 }
+const scoreTable = sc => h('div', { class: 'table-wrap' }, h('table', { class: 't' }, sc.byG.map(b => h('tr', {}, h('td', {}, TYPES[b.type][1]), h('td', { class: 'num', style: 'text-align:right' }, b.got + ' of ' + b.n), h('td', { style: 'width:34%;padding-right:0' }, bar(b.n ? b.got / b.n : 0))))));
+function paperTotal(P, big) {
+  const pr = paperResult(P);
+  if (!pr) return null;
+  return h('div', { class: 'card stack' }, h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('div', { class: 'grow' }, h('h2', {}, 'Paper ' + P), h('div', { class: 'big-num' }, fmtPts(pr.tot), h('span', { class: 'of' }, ' of 180'))),
+    h('div', { class: 'stamp pop' + (pr.pass ? '' : ' fail'), style: pr.pass ? null : 'font-size:23px' }, pr.pass ? '合格' : '不合格')),
+    h('div', { class: 'math' }, mbar('Vocabulary, grammar and reading', Math.round(pr.s12), 120, 38), mbar('Listening', Math.round(pr.s3), 60, 19), mbar('Total', Math.round(pr.tot), 180, PASSMARK)),
+    big ? null : h('div', { class: 'small mute' }, 'From your latest attempt at each section.'));
+}
 view('result', 'mocks', p => {
   const P = +p.p, sec = +p.s, m = model(P, sec), r = S.mocks[P] && S.mocks[P][sec], root = h('div', { class: 'stack' });
   if (!r) return h('div', { class: 'stack' }, head('No result yet'));
-  const ans = r.a.split('').map(Number), sc = scoreOf(m, ans), wrong = m.flat.filter(q => ans[q.k] !== q.a).length;
-  root.append(head('Paper ' + P + ' · section ' + sec, SEC[sec][1] + ' · ' + (r.m === 'exam' ? 'Exam mode' : 'Practice mode') + ' · ' + fmtLong(r.d), '試 Result'));
-  const line = sec === 3 ? (sc.score >= 19 ? 'Above the listening minimum (19/60).' : 'Below the listening minimum of 19/60: this alone fails the test.') : 'Sections 1 and 2 together need at least 38 of 120.';
-  const card = h('div', { class: 'card stack' }, h('div', { class: 'row' }, h('div', { class: 'grow' }, h('div', { class: 'big-num' }, fmtPts(sc.score), h('span', { class: 'mute', style: 'font-size:20px' }, ' / ' + m.max)), h('div', { class: 'mute' }, Math.round(sc.pct * 100) + '% · ' + line)),
-    sec === 3 ? h('div', { class: 'stamp pop' + (sc.score >= 19 ? '' : ' fail'), style: 'width:96px;height:96px;font-size:' + (sc.score >= 19 ? 26 : 18) + 'px' }, sc.score >= 19 ? '合格' : 'あと少し') : null),
-    h('div', { class: 'table-wrap' }, h('table', { class: 't' }, h('tr', {}, h('th', {}, 'Part'), h('th', {}, 'Type'), h('th', {}, 'Right'), h('th', {}, 'Points')),
-      sc.byG.map(b => h('tr', {}, h('td', {}, 'もんだい' + b.mn), h('td', {}, TYPES[b.type][1]), h('td', { class: 'num' }, b.got + '/' + b.n), h('td', { class: 'num' }, fmtPts(b.pts) + '/' + fmtPts(b.max)))))));
-  root.append(card);
-  if (loveOn()) root.append(h('div', { class: 'note pink' }, tpl(sec === 3 && sc.score < 19 ? PEP.listenLow : pick(sc.pct >= 0.75 ? PEP.mockHigh : sc.pct >= 0.5 ? PEP.mockMid : PEP.mockLow))));
+  const ans = r.a.split('').map(Number);
+  while (ans.length < m.flat.length) ans.push(0);
+  const sc = scoreOf(m, ans), wrong = m.flat.filter(q => ans[q.k] !== q.a).length;
+  root.append(head('Paper ' + P + ', ' + SECSHORT[sec].toLowerCase()));
+  root.append(h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('div', { class: 'grow' }, h('div', { class: 'big-num' }, fmtPts(sc.score), h('span', { class: 'of' }, ' of ' + m.max)),
+    h('div', { class: 'small mute', style: 'margin-top:6px' }, sec === 3 ? (sc.score >= 19 ? 'Above the listening minimum of 19.' : 'Below the listening minimum of 19 of 60, which fails the whole test.') : 'Sections 1 and 2 together need at least 38 of 120.')), wrong === 0 ? Mark('hana') : sec === 3 && sc.score >= 19 ? h('div', { class: 'stamp pop', style: 'width:92px;height:92px;font-size:26px' }, '合格') : null));
+  if (loveOn()) root.append(h('p', { class: 'pep', style: 'font-size:17px' }, tpl(sec === 3 && sc.score < 19 ? PEP.listenLow : pick(sc.pct >= 0.75 ? PEP.mockHigh : sc.pct >= 0.5 ? PEP.mockMid : PEP.mockLow))));
+  root.append(scoreTable(sc));
+  root.append(h('div', { class: 'row' }, wrong ? h('button', { class: 'btn pink', type: 'button', onclick: e => { addMistakes(P, sec, ans); e.currentTarget.disabled = true; } }, 'Add ' + plural(wrong, 'mistake') + ' to review') : null,
+    h('button', { class: 'btn', type: 'button', onclick: () => swap('exam', { p: P, s: sec, mode: 'exam', fresh: 1 }) }, 'Retake'), h('button', { class: 'btn', type: 'button', onclick: () => swap('paper', { p: P }) }, 'Paper ' + P)));
   const pr = paperResult(P);
-  if (pr) {
-    root.append(h('div', { class: 'card stack' }, h('div', { class: 'row' }, h('div', { class: 'grow' }, h('h2', {}, 'Paper ' + P + ' total'), h('div', { class: 'big-num' }, fmtPts(pr.tot), h('span', { class: 'mute', style: 'font-size:20px' }, ' / 180'))),
-      h('div', { class: 'stamp pop' + (pr.pass ? '' : ' fail'), style: pr.pass ? null : 'font-size:24px' }, pr.pass ? '合格' : '不合格')),
-      h('div', { class: 'math' }, mbar('Vocab + grammar', Math.round(pr.s12), 120, 38, 72), mbar('Listening', Math.round(pr.s3), 60, 19, 36), mbar('Total', Math.round(pr.tot), 180, PASSMARK, 108)),
-      h('div', { class: 'small mute' }, 'Uses your latest attempt at each section.')));
-    if (pr.pass && loveOn() && !S.lv.pp[P]) paperPassPop(P);
-    else if (pr.pass && p.full && sec === 3) later(400, () => { celebrate(); SFX.win(); }, root);
-  }
-  const nextSec = sec < 3 ? sec + 1 : 0;
-  root.append(h('div', { class: 'row' },
-    p.full && nextSec ? h('button', { class: 'btn pink', type: 'button', onclick: () => swap('exam', { p: P, s: nextSec, mode: 'exam', full: 1 }) }, 'Start section ' + nextSec + ': ' + SEC[nextSec][1], ico('next')) : null,
-    wrong ? h('button', { class: 'btn' + (p.full && nextSec ? '' : ' pink'), type: 'button', onclick: () => addMistakes(P, sec, ans) }, 'Add ' + plural(wrong, 'mistake') + ' to review') : null,
-    h('button', { class: 'btn', type: 'button', onclick: () => swap('exam', { p: P, s: sec, mode: 'exam', fresh: 1 }) }, 'Retake'),
-    h('button', { class: 'btn', type: 'button', onclick: () => swap('paper', { p: P }) }, 'Paper ' + P)));
+  if (pr) { root.append(paperTotal(P)); if (pr.pass && loveOn() && !S.lv.pp[P]) paperPassPop(P); }
   let onlyWrong = true;
-  const rl = h('div');
-  const drawRL = () => { rl.innerHTML = ''; rl.append(reviewList(m, ans, onlyWrong)); };
-  root.append(h('div', { class: 'row' }, h('h2', { class: 'grow' }, 'Review'), h('div', { class: 'seg' }, h('button', { type: 'button', 'aria-pressed': 'true', onclick: e => { onlyWrong = true; e.target.setAttribute('aria-pressed', 'true'); e.target.nextSibling.setAttribute('aria-pressed', 'false'); drawRL(); } }, 'Mistakes'),
-    h('button', { type: 'button', 'aria-pressed': 'false', onclick: e => { onlyWrong = false; e.target.setAttribute('aria-pressed', 'true'); e.target.previousSibling.setAttribute('aria-pressed', 'false'); drawRL(); } }, 'All'))), rl);
+  const rl = h('div'), tabs = h('div');
+  const drawRL = () => { tabs.innerHTML = ''; tabs.append(seg([['w', 'Mistakes'], ['a', 'Every question']], onlyWrong ? 'w' : 'a', v => { onlyWrong = v === 'w'; drawRL(); })); rl.innerHTML = ''; rl.append(reviewList(m, ans, onlyWrong)); };
+  root.append(h('h2', {}, 'Answers and explanations'), tabs, rl);
   drawRL();
+  return root;
+});
+
+/* ---------- exam day: a whole paper in one sitting, in the order and with the breaks of the real thing ----------
+   The NAT-TEST puts listening second. Its times come from the official December 2026 timetable (5Q and 4Q start with reception at 9:00 and 13:00);
+   on papers shorter than the real exam the sections are shorter too, but the order and the breaks stay. */
+const DAY = { jlpt: { name: 'JLPT order', order: [1, 2, 3], gaps: [10, 15] }, nat: { name: 'NAT-TEST order', order: [1, 3, 2], gaps: [15, 20] } };
+const dayOf = f => DAY[f === 'nat' ? 'nat' : 'jlpt'];
+function daySteps(full, P, after) { const o = dayOf(full).order, i = o.indexOf(after); return i >= 0 && i < 2 ? { next: o[i + 1], gap: dayOf(full).gaps[i] } : null; }
+function timetable(kind, curSec) {
+  const D = dayOf(kind), rows = []; let t = 10 * 60 + (kind === 'nat' && LVN % 2 === 0 ? 240 : 0);
+  const at = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+  D.order.forEach((s, i) => { rows.push(['x', at(t), SECSHORT[s], SEC[s][2] + ' min', s]); t += SEC[s][2]; if (i < 2) { rows.push(['', at(t), 'Break', D.gaps[i] + ' min']); t += D.gaps[i]; } });
+  rows.push(['', at(t), 'Pencils down', '']);
+  return h('div', { class: 'tt' }, rows.map(r => h('div', { class: r[0] + (r[4] && r[4] === curSec ? ' cur' : '') }, h('span', { class: 'num' }, r[1]), h('span', {}, r[2]), h('span', { class: 'num' }, r[3]))));
+}
+view('examday', 'mocks', p => {
+  const kind = p.k || (/^nat/.test(S.set.exam) ? 'nat' : 'jlpt'), root = h('div', { class: 'stack' });
+  const fresh = PAPERS.map((x, i) => i + 1).filter(P => ![1, 2, 3].some(s => mockDone(P, s))), P = +p.p || fresh[0] || 1, mins = sum([1, 2, 3], s => SEC[s][2]);
+  root.append(head('Exam day', 'A whole paper in one sitting, with real breaks and no scores until the end.'), seg([['jlpt', 'JLPT'], ['nat', 'NAT-TEST']], kind, k => swap('examday', { k, p: p.p })), timetable(kind),
+    h('p', { style: 'margin:0' }, kind === 'nat' ? 'The NAT-TEST puts listening second, before grammar and reading. Practise that switch.' : 'The JLPT puts listening last, when you are most tired. Keep some focus for it.'),
+    h('p', { class: 'small mute', style: 'margin:0' }, 'Paper ' + P + ', ' + mins + ' minutes of exam time.' + (kind === 'nat' ? ' Order and breaks follow the official December 2026 timetable.' : ' Break lengths differ from one test centre to another.')),
+    h('button', { class: 'btn pink block', type: 'button', onclick: () => { [1, 2, 3].forEach(s => { delete S.drafts[P + '-' + s]; }); save(); go('exam', { p: P, s: 1, mode: 'exam', full: kind, fresh: 1 }); } }, 'Start paper ' + P), h('div', { class: 'list' }, row('当', 'Exam-day script', 'What to pack and how to pace yourself', () => go('script'))));
+  return root;
+});
+view('recess', 'mocks', p => {
+  const nx = daySteps(p.full, +p.p, +p.after), root = h('div', { class: 'result' });
+  if (!nx) { later(0, () => swap('dayresult', { p: p.p }), root); return root; }
+  const end = Date.now() + nx.gap * 60e3, clock = h('div', { class: 'score' }, mmss(nx.gap * 60)), start = () => swap('exam', { p: p.p, s: nx.next, mode: 'exam', full: p.full, fresh: 1 });
+  head('Break');
+  root.append(h('h2', {}, 'きゅうけい'), clock, h('p', { style: 'margin:0' }, 'Next: ' + SECSHORT[nx.next].toLowerCase() + ', ' + SEC[nx.next][2] + ' minutes.'), timetable(p.full, nx.next), h('p', { class: 'mute', style: 'margin:0' }, 'Stand up, drink some water, look at something far away.'), h('button', { class: 'btn pink block', type: 'button', onclick: start }, 'Start the next section now'));
+  every(1000, () => { const left = (end - Date.now()) / 1000; clock.textContent = mmss(left); if (left <= 0) start(); }, root);
+  return root;
+}, FOCUS);
+view('dayresult', 'mocks', p => {
+  const P = +p.p, root = h('div', { class: 'stack' }), pr = paperResult(P);
+  root.append(head('Exam day result'));
+  if (!pr) { root.append(h('div', { class: 'empty' }, 'Finish all three sections to see the result.')); return root; }
+  root.append(paperTotal(P, true), h('div', { class: 'list' }, [1, 2, 3].map(s => { const r = S.mocks[P][s]; return row(null, SECSHORT[s], fmtPts(r.l) + ' of ' + model(P, s).max + ' points. See the answers', () => go('result', { p: P, s })); })), h('button', { class: 'btn pink block', type: 'button', onclick: () => tab('home') }, 'Back to Today'));
+  if (pr.pass) { later(400, () => { celebrate(); SFX.win(); }, root); if (loveOn() && !S.lv.pp[P]) paperPassPop(P); }
   return root;
 });
 
 /* ---------- papers, paper detail, history, drills ---------- */
 function secStatus(P, s) {
   const r = S.mocks[P] && S.mocks[P][s], d = S.drafts[P + '-' + s];
-  if (d) return h('span', { class: 'pill warn' }, 'In progress');
-  if (!r) return h('span', { class: 'pill' }, 'Not taken');
-  return h('span', { class: 'pill ' + (r.pct >= 0.6 ? 'good' : r.pct >= 0.45 ? 'warn' : 'bad') }, fmtPts(r.l) + '/' + model(P, s).max + (r.n > 1 ? ' · best ' + fmtPts(r.b) : ''));
+  if (d) return h('span', { class: 'pill gold' }, 'In progress');
+  if (!r) return h('span', { class: 'pill' }, SEC[s][2] + ' min');
+  return h('span', { class: 'pill ' + (r.pct >= 0.6 ? 'good' : r.pct >= 0.45 ? 'warn' : 'bad') }, fmtPts(r.l) + ' of ' + model(P, s).max);
 }
 view('paper', 'mocks', p => {
-  const P = +p.p, root = h('div', { class: 'stack' }), pr = paperResult(P);
-  const sizes = [1, 2, 3].map(s => model(P, s).flat.length), mins = sum([1, 2, 3], s => SEC[s][2]);
-  root.append(head('Mock paper ' + P, (PACK ? 'A compact ' + LVNAME + ' paper built from the real question types: ' : 'Real N5 format: ') + sizes.join(' + ') + ' questions in ' + mins + ' minutes. Exam mode times and marks it like the real thing; practice mode marks each answer instantly.', '試 Mock'));
-  if (PACK) root.append(h('div', { class: 'note small' }, 'The real ' + LVNAME + ' exam is longer (' + REAL_TOTAL + ' minutes) and adds a few question types these papers leave out, such as text grammar and information search. Scores here show your level on each question type, not a guaranteed result.'));
-  if (pr) root.append(h('div', { class: 'card row' }, h('div', { class: 'grow' }, h('b', {}, 'Total ' + fmtPts(pr.tot) + '/180'), h('div', { class: 'small mute' }, 'Vocab + grammar ' + fmtPts(pr.s12) + '/120 · listening ' + fmtPts(pr.s3) + '/60')), h('div', { class: 'stamp', style: 'width:84px;height:84px;font-size:' + (pr.pass ? 22 : 17) + 'px' + (pr.pass ? '' : ';border-color:var(--mute);color:var(--mute)') }, pr.pass ? '合格' : '不合格')));
-  root.append(h('button', { class: 'btn pink', type: 'button', onclick: () => go('exam', { p: P, s: 1, mode: 'exam', full: 1 }) }, 'Full mock · all three sections · ' + mins + ' min'));
+  const P = +p.p, root = h('div', { class: 'stack' }), mins = sum([1, 2, 3], s => SEC[s][2]);
+  root.append(head('Paper ' + P, PACK && REAL_TOTAL - mins > 15 ? 'A shorter ' + LVNAME + ' paper: ' + mins + ' minutes, where the real exam takes ' + REAL_TOTAL + '.' : ''));
+  kid(root, paperTotal(P));
   [1, 2, 3].forEach(s => {
     const m = model(P, s), r = S.mocks[P] && S.mocks[P][s];
-    root.append(h('div', { class: 'card stack' }, h('div', { class: 'row' }, h('div', { class: 'grow' }, h('h3', {}, 'Section ' + s + ' · ' + SEC[s][1]), h('div', { class: 'small mute' }, SEC[s][0] + ' · ' + m.flat.length + ' questions · ' + SEC[s][2] + ' min')), secStatus(P, s)),
-      h('div', { class: 'row' }, h('button', { class: 'btn primary small', type: 'button', onclick: () => go('exam', { p: P, s, mode: 'exam' }) }, 'Exam mode'), h('button', { class: 'btn small', type: 'button', onclick: () => go('exam', { p: P, s, mode: 'practice' }) }, 'Practice'),
+    root.append(h('div', { class: 'card stack', style: 'gap:10px' }, h('div', { class: 'sechead' }, h('h2', {}, SECSHORT[s]), secStatus(P, s)), h('div', { class: 'small mute' }, m.flat.length + ' questions, ' + SEC[s][2] + ' minutes' + (r && r.n > 1 ? '. Best ' + fmtPts(r.b) : '')),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary small', type: 'button', onclick: () => go('exam', { p: P, s, mode: 'exam' }) }, 'Exam mode'), h('button', { class: 'btn small', type: 'button', onclick: () => go('exam', { p: P, s, mode: 'practice' }) }, 'Practise'),
         r ? h('button', { class: 'btn small ghost', type: 'button', onclick: () => go('result', { p: P, s }) }, 'Last result') : null)));
   });
+  root.append(h('button', { class: 'btn block', type: 'button', onclick: () => go('examday', { p: P }) }, 'Take the whole paper as an exam day'));
   return root;
 });
-const DRILL_TYPES = ['kanji', 'hyoki', 'bunmyaku', 'iikae', 'yoho', 'bunpo', 'kumitate', 'bunsho'];
+const DRILL_TYPES = ['kanji', 'hyoki', 'goi', 'bunmyaku', 'iikae', 'yoho', 'bunpo', 'kumitate', 'bunsho'];
 /* which question types this level's papers contain (N5 has all the classic ones; generated levels leave a few out) */
 const HAS = {};
 function hasType(t) { if (!TYPES[t]) return false; if (!(t in HAS)) { let n = 0; for (let P = 1; P <= Math.min(2, PAPERS.length) && !n; P++) n = model(P, TYPES[t][0]).flat.filter(q => q.type === t).length; HAS[t] = n > 0; } return HAS[t]; }
-const LISTEN_TYPES = () => ['kadai', 'point', 'hatsuwa', 'sokuji'].filter(hasType);
+const LISTEN_TYPES = () => ['kadai', 'point', 'gaiyou', 'hatsuwa', 'sokuji'].filter(hasType);
 const READ_TYPES = () => ['tanbun', 'chubun', 'joho'].filter(hasType);
 function openDrill(t) { if (DRILL_TYPES.indexOf(t) >= 0) go('drill', { type: t }); else if (TYPES[t][0] === 3) go('listenset', { type: t }); else go('readset', { type: t }); }
 function poolOf(type) {
@@ -374,39 +423,32 @@ function labQuiz(items, kind, task) {
   const qs = items.map(x => qMock(x.P, x.sec, x.q.k)).filter(Boolean);
   return Quiz(qs, { waitRight: true, onAnswer: (Q, ok) => { const t = Q.k.split(':'), q = model(+t[1], +t[2]).flat[+t[3]], s = S.ts[q.type] || (S.ts[q.type] = [0, 0]); s[1]++; if (ok) s[0]++; seenSet(q.type, +t[1], q.ti); },
     onFinish: res => { const d = dayRec(); if (kind === 'listen') d.lis = (d.lis || 0) + 1; else if (kind === 'read') d.rd = (d.rd || 0) + 1; save(); gainXP(5); if (res.pct >= 60) loveToast(pick(PEP.lab)); checkSession();
-      return [res.wrong.length ? h('button', { class: 'btn', type: 'button', onclick: () => { res.wrong.forEach(Q => { if (!S.srs[Q.k]) S.srs[Q.k] = [0, dayNo(today()), 0, 1]; }); save(); toast('Added to your review deck'); } }, 'Add misses to review') : null,
+      return [res.wrong.length ? h('button', { class: 'btn', type: 'button', onclick: ev => { ev.currentTarget.disabled = true; res.wrong.forEach(Q => { if (!S.srs[Q.k]) S.srs[Q.k] = [0, dayNo(today()), 0, 1]; }); save(); toast('Added to your review deck'); } }, 'Add misses to review') : null,
         h('button', { class: task ? 'btn' : 'btn pink', type: 'button', onclick: () => render() }, 'Another set')].concat(task ? nextTaskButtons() : []); } });
 }
 view('drill', 'mocks', p => {
-  const t = hasType(p.type) && DRILL_TYPES.indexOf(p.type) >= 0 ? p.type : DRILL_TYPES.find(hasType), root = h('div', { class: 'stack' }), pl = poolOf(t);
-  root.append(head(TYPES[t][1] + ' drill', '10 questions of one type from across the ' + PAPERS.length + ' papers, unseen ones first. ' + pl.fresh.length + ' unseen of ' + (pl.fresh.length + pl.old.length) + '.', '試 Drill · ' + TYPES[t][2]),
-    h('div', { class: 'mh' }, h('div', { class: 'ja', html: INSTR[t][0] }), h('div', { class: 'en' }, INSTR[t][1])));
-  root.append(labQuiz(pickFrom(t, 10), 'drill'));
+  const t = hasType(p.type) && DRILL_TYPES.indexOf(p.type) >= 0 ? p.type : DRILL_TYPES.find(hasType), root = h('div', { class: 'stack' });
+  root.append(head(TYPES[t][1]), h('p', { class: 'small mute', style: 'margin:0' }, INSTR[t][1]), labQuiz(pickFrom(t, 10), 'drill'));
   return root;
-});
+}, FOCUS);
 view('mocks', 'mocks', p => {
-  const v = p.v || 'papers', root = h('div', { class: 'stack' });
-  root.append(head(PAPERS.length + ' mock papers', PACK ? 'Papers built from the ' + LVNAME + ' question types in exam order, with section timers, spoken audio and instant marking.' : 'Every N5 question type in the real order, with section timers, spoken audio and instant marking.', '試 Mocks'));
-  root.append(h('div', { class: 'seg', role: 'group' }, [['papers', 'Papers'], ['drills', 'Drills by type'], ['history', 'History']].map(x => h('button', { type: 'button', 'aria-pressed': String(x[0] === v), onclick: () => swap('mocks', { v: x[0] }) }, x[1]))));
+  const v = p.v || 'papers', root = h('div', { class: 'stack', style: 'gap:20px' }), nq = mockQueue().next(), done = PAPERS.map((x, i) => i + 1).filter(P => paperResult(P)).length;
+  $('#bar-title').textContent = 'Exam';
+  root.append(seg([['papers', PAPERS.length + ' papers'], ['drills', 'By question type'], ['history', 'History']], v, k => swap('mocks', { v: k })));
   if (v === 'papers') {
-    const nq = mockQueue().next();
-    root.append(h('button', { class: 'li', type: 'button', style: 'border:2px solid var(--sheet)', onclick: () => go('exam', { p: nq.p, s: nq.s, mode: 'exam' }) }, markEl('試'), h('span', { class: 'body' }, h('b', {}, 'Next up: paper ' + nq.p + ' · section ' + nq.s), h('span', {}, SEC[nq.s][1] + ' · ' + SEC[nq.s][2] + ' min · exam mode')), h('span', { class: 'end' }, ico('next'))));
-    root.append(h('div', { class: 'papers' }, PAPERS.map((x, i) => { const P = i + 1, pr = paperResult(P), r = S.mocks[P] || {};
-      return h('button', { class: 'paper', type: 'button', onclick: () => go('paper', { p: P }) }, h('span', { class: 'eyebrow' }, 'Paper'), h('span', { class: 'pn num' }, String(P)),
-        h('span', { class: 'sec3' }, [1, 2, 3].map(s => h('i', { class: r[s] ? 'on' : '', title: 'Section ' + s }))), h('span', { class: 'small mute num' }, pr ? fmtPts(pr.tot) + '/180' : [1, 2, 3].filter(s => r[s]).length + '/3 sections'),
-        pr && pr.pass ? h('span', { class: 'mini-stamp' }, '合格') : null); })));
+    root.append(h('div', { class: 'list' }, h('button', { class: 'li next', type: 'button', onclick: () => go('exam', { p: nq.p, s: nq.s, mode: 'exam' }) }, markEl('試'), h('span', { class: 'body' }, h('b', {}, 'Paper ' + nq.p + ', ' + SECSHORT[nq.s].toLowerCase()), h('span', {}, 'Next section, ' + SEC[nq.s][2] + ' minutes')), chev()),
+      row('当', 'Exam day', 'All three sections with real breaks, in JLPT or NAT-TEST order', () => go('examday'))));
+    root.append(h('div', { class: 'papers' }, PAPERS.map((x, i) => { const P = i + 1, pr = paperResult(P), r = S.mocks[P] || {}; const n = [1, 2, 3].filter(s => r[s]).length;
+      return h('button', { class: 'paper', type: 'button', 'aria-label': 'Paper ' + P, onclick: () => go('paper', { p: P }) }, h('span', { class: 'pn' }, String(P)),
+        h('span', { class: 'sec3' }, [1, 2, 3].map(s => h('i', { class: r[s] ? 'on' : '' }))), h('span', { class: 'ps' }, pr ? fmtPts(pr.tot) + ' pts' : n ? n + ' of 3' : ' '), pr && pr.pass ? h('span', { class: 'mini-stamp' }, h('span', { class: 'sumi' }, '合')) : null); })));
+    root.append(h('p', { class: 'small mute', style: 'margin:0' }, done ? plural(done, 'paper') + ' finished. Each bubble is a section you have taken.' : 'Each bubble is a section: vocabulary, grammar and reading, listening.'));
   } else if (v === 'drills') {
-    [1, 2, 3].forEach(s => {
-      root.append(h('h2', {}, 'Section ' + s + ' · ' + SEC[s][1]));
-      root.append(h('div', { class: 'list' }, Object.keys(TYPES).filter(t => TYPES[t][0] === s && hasType(t)).map(t => { const a = S.ts[t], pl = poolOf(t);
-        return h('button', { class: 'li', type: 'button', onclick: () => openDrill(t) }, h('span', { class: 'body' }, h('b', {}, TYPES[t][1]), h('span', {}, TYPES[t][2] + ' · ' + (pl.fresh.length + pl.old.length) + ' questions · ' + pl.fresh.length + ' unseen')),
-          h('span', { class: 'end' }, a && a[1] ? h('span', { class: 'pill ' + (a[0] / a[1] >= 0.7 ? 'good' : a[0] / a[1] >= 0.5 ? 'warn' : 'bad') }, Math.round(a[0] / a[1] * 100) + '%') : h('span', { class: 'pill' }, 'New'))); })));
-    });
+    [1, 2, 3].forEach(s => root.append(h('div', { class: 'card' }, h('h2', {}, SECSHORT[s]), h('div', { class: 'list' }, Object.keys(TYPES).filter(t => TYPES[t][0] === s && hasType(t)).map(t => { const a = S.ts[t], pl = poolOf(t), acc = a && a[1] ? a[0] / a[1] : null;
+      return row(TYPES[t][3], TYPES[t][1], pl.fresh.length + ' new of ' + (pl.fresh.length + pl.old.length) + ' questions', () => openDrill(t), acc != null ? h('span', { class: 'pill ' + (acc >= 0.7 ? 'good' : acc >= 0.5 ? 'warn' : 'bad') }, Math.round(acc * 100) + '%') : undefined); })))));
   } else {
     const hs = S.hist.slice().reverse();
-    if (!hs.length) root.append(h('div', { class: 'card empty' }, 'No attempts yet. Your first mock section takes ' + SEC[1][2] + ' minutes.'));
-    else root.append(h('div', { class: 'card table-wrap' }, h('table', { class: 't' }, h('tr', {}, h('th', {}, 'Date'), h('th', {}, 'Paper'), h('th', {}, 'Section'), h('th', {}, 'Score'), h('th', {}, 'Mode')),
-      hs.slice(0, 100).map(x => h('tr', { style: 'cursor:pointer', onclick: () => go('result', { p: x.p, s: x.s }) }, h('td', { class: 'num' }, fmtDate(x.d, { day: 'numeric', month: 'short' })), h('td', { class: 'num' }, String(x.p)), h('td', {}, SEC[x.s][1]), h('td', { class: 'num' }, fmtPts(x.sc) + '/' + x.mx), h('td', { class: 'small' }, x.m))))));
+    if (!hs.length) root.append(h('div', { class: 'empty' }, 'No attempts yet. Your first section takes ' + SEC[1][2] + ' minutes.'));
+    else root.append(h('div', { class: 'list' }, hs.slice(0, 100).map(x => row(null, 'Paper ' + x.p + ', ' + SECSHORT[x.s].toLowerCase(), fmtDate(x.d) + (x.m === 'practice' ? ', practice' : ''), () => go('result', { p: x.p, s: x.s }), h('span', { class: 'num' }, fmtPts(x.sc) + ' of ' + x.mx)))));
   }
   return root;
 });
@@ -414,45 +456,38 @@ view('mocks', 'mocks', p => {
 /* ---------- listening and reading labs ---------- */
 view('listen', 'learn', () => {
   const root = h('div', { class: 'stack' });
-  root.append(head('Listening lab', 'Exam-format questions from the ' + PAPERS.length + ' papers, read aloud by your device’s Japanese voice. Unseen questions come first.', '聞 Listening'));
+  root.append(head('Listening', 'Exam questions, read aloud by your device’s Japanese voice. New ones come first.'));
   const vh = voiceHelp(); if (vh) root.append(vh);
-  root.append(h('div', { class: 'card stack' }, h('div', { class: 'row' }, h('label', { class: 'fl', for: 'lab-rate' }, 'Speed'), h('input', { type: 'range', id: 'lab-rate', min: '0.6', max: '1.2', step: '0.05', value: String(S.set.rate), oninput: e => { S.set.rate = +e.target.value; save(); } })),
-    h('label', { class: 'toggle' }, h('input', { type: 'checkbox', id: 'lab-show', checked: S.set.showOpts, onchange: e => { S.set.showOpts = e.target.checked; save(); } }), 'Print the spoken options for spoken-only questions (easier)'),
-    h('label', { class: 'toggle' }, h('input', { type: 'checkbox', id: 'lab-once', checked: S.set.once, onchange: e => { S.set.once = e.target.checked; save(); } }), 'Exam mode mocks play each audio once')));
-  root.append(h('button', { class: 'btn pink', type: 'button', onclick: () => go('listenset', { type: 'mix' }) }, 'Mixed set: one of each type'));
-  root.append(h('div', { class: 'list' }, LISTEN_TYPES().map(t => { const pl = poolOf(t), a = S.ts[t];
-    return h('button', { class: 'li', type: 'button', onclick: () => go('listenset', { type: t }) }, markEl('聞'), h('span', { class: 'body' }, h('b', {}, TYPES[t][1]), h('span', {}, INSTR[t][1] + ' · ' + pl.fresh.length + ' unseen')), h('span', { class: 'end' }, a && a[1] ? h('span', { class: 'pill' }, Math.round(a[0] / a[1] * 100) + '%') : h('span', { class: 'pill' }, '5 per set'))); })));
-  root.append(h('div', { class: 'card stack' }, h('h3', {}, 'Listening tactics'), h('ul', { style: 'margin:0;padding-left:20px' }, levelSections()[2][1].map(t => h('li', {}, t)))));
+  root.append(h('button', { class: 'btn pink block', type: 'button', onclick: () => go('listenset', { type: 'mix' }) }, 'Start a mixed set'));
+  root.append(h('div', { class: 'list' }, LISTEN_TYPES().map(t => { const pl = poolOf(t), a = S.ts[t]; return row(TYPES[t][3], TYPES[t][1], INSTR[t][1] + ' ' + pl.fresh.length + ' new.', () => go('listenset', { type: t }), a && a[1] ? h('span', { class: 'pill' }, Math.round(a[0] / a[1] * 100) + '%') : undefined); })));
+  root.append(h('div', { class: 'card stack' }, h('h2', {}, 'Playback'), h('div', { class: 'row' }, h('label', { for: 'lab-rate' }, 'Speed'), h('input', { type: 'range', id: 'lab-rate', min: '0.6', max: '1.2', step: '0.05', value: String(S.set.rate), oninput: e => { S.set.rate = +e.target.value; save(); } })),
+    h('label', { class: 'toggle' }, h('input', { type: 'checkbox', id: 'lab-show', checked: S.set.showOpts, onchange: e => { S.set.showOpts = e.target.checked; save(); } }), 'Print the spoken options (easier)'),
+    h('label', { class: 'toggle' }, h('input', { type: 'checkbox', id: 'lab-once', checked: S.set.once, onchange: e => { S.set.once = e.target.checked; save(); } }), 'In exam mode, play each audio once')));
+  root.append(h('div', { class: 'card' }, h('h2', {}, 'Tactics'), h('ul', { style: 'margin:8px 0 0;padding-left:20px' }, levelSections()[2][1].map(t => h('li', {}, t)))));
   return root;
 });
 view('listenset', 'learn', p => {
   const t = p.type || 'mix', root = h('div', { class: 'stack' });
   const items = t === 'mix' ? (LISTEN_TYPES().length > 2 ? LISTEN_TYPES().map(x => pickFrom(x, 1)[0]) : LISTEN_TYPES().reduce((a, x) => a.concat(pickFrom(x, 2)), [])).filter(Boolean) : pickFrom(t, 5);
-  root.append(head(t === 'mix' ? 'Listening drill' : TYPES[t][1], t === 'mix' ? 'One question of each listening type. Each plays automatically; replay as needed.' : INSTR[t][1], '聞 Listening'));
+  root.append(head(t === 'mix' ? 'Listening drill' : TYPES[t][1]));
   const vh = voiceHelp(); if (vh) root.append(vh);
   root.append(labQuiz(items, 'listen', p.task));
   return root;
-});
+}, FOCUS);
 view('read', 'learn', () => {
   const root = h('div', { class: 'stack' });
-  root.append(head('Reading lab', (PACK ? 'Short texts and longer passages' : 'Short notes, longer passages and information-search notices') + ' from the ' + PAPERS.length + ' papers. Read the question first, then hunt.', '読 Reading'));
-  [['tanbun', 'Two short texts (memos, emails)', '4 min'], ['chubun', 'One longer passage, two questions', '6 min'], ['joho', 'A notice or timetable, one question', '3 min']].filter(x => hasType(x[0])).forEach(x => {
-    const pl = poolOf(x[0]);
-    root.append(h('button', { class: 'li', type: 'button', onclick: () => go('readset', { type: x[0] }) }, markEl('読'), h('span', { class: 'body' }, h('b', {}, TYPES[x[0]][1]), h('span', {}, x[1] + ' · target ' + x[2] + ' · ' + pl.fresh.length + ' unseen questions')), h('span', { class: 'end' }, ico('next'))));
-  });
-  root.append(h('div', { class: 'card stack' }, h('h3', {}, 'Reading tactics'), h('ul', { style: 'margin:0;padding-left:20px' }, levelSections()[1][1].map(t => h('li', {}, t)))));
+  root.append(head('Reading', 'Read the question first, then hunt for the line that answers it.'));
+  root.append(h('div', { class: 'list' }, [['tanbun', 'Short notes and emails, about 4 minutes'], ['chubun', 'A longer passage, about 6 minutes'], ['joho', 'A notice or timetable, about 3 minutes']].filter(x => hasType(x[0])).map(x => row(TYPES[x[0]][3], TYPES[x[0]][1], x[1] + '. ' + poolOf(x[0]).fresh.length + ' new', () => go('readset', { type: x[0] })))));
+  root.append(h('div', { class: 'card' }, h('h2', {}, 'Tactics'), h('ul', { style: 'margin:8px 0 0;padding-left:20px' }, levelSections()[1][1].map(t => h('li', {}, t)))));
   return root;
 });
 view('readset', 'learn', p => {
   const t = hasType(p.type || 'tanbun') ? (p.type || 'tanbun') : READ_TYPES()[0], root = h('div', { class: 'stack' }), pl = poolOf(t);
   const first = pl.fresh[0] || pick(pl.old);
   if (!first) return root;
-  const items = (pl.fresh.length ? pl.fresh : pl.old).filter(x => x.P === first.P);
-  const target = { tanbun: 240, chubun: 360, joho: 180 }[t];
-  const clock = h('span', { class: 'clock num' }, '0:00');
+  const items = (pl.fresh.length ? pl.fresh : pl.old).filter(x => x.P === first.P && (t !== 'chubun' || x.q.g === first.q.g)), target = { tanbun: 240, chubun: 360, joho: 180 }[t], clock = h('span', { class: 'clock num' }, '0:00');
   let el = 0;
-  root.append(head(TYPES[t][1] + ' · paper ' + first.P, 'Target ' + mmss(target) + '. Read the question first.', '読 Reading'), h('div', { class: 'exambar' }, h('b', { class: 'grow small' }, 'Time'), clock));
-  root.append(labQuiz(items, 'read', p.task));
+  root.append(head(TYPES[t][1]), h('div', { class: 'exambar' }, h('span', { class: 'grow small mute' }, 'Aim for ' + mmss(target)), clock), labQuiz(items, 'read', p.task));
   every(1000, () => { el++; clock.textContent = mmss(el); clock.classList.toggle('low', el > target); }, root);
   return root;
-});
+}, FOCUS);
