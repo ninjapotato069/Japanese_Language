@@ -94,3 +94,119 @@
 # 〜ずにはおかない / 〜ないではおかない | V-ない stem + ずにはおかない | will definitely; cannot fail to |
 この映画は、見る人を感動させ{ずにはおかない}。 | This film cannot fail to move those who watch it. | るまでもない | るにたえない | るべくもない
 今度会ったら、彼に謝らせ{ずにはおかない}。 | Next time I see him, I'll make him apologise without fail. | るにはあたらない | るまでもない | るにたりない
+== Manner and appearance | 様
+# 〜がてら | V-ます stem / N + がてら | while (also); partly for | A casual outing that serves two purposes.
+散歩{がてら}、郵便局に寄ってきた。 | I dropped by the post office while out for a walk. | まみれ | ずくめ | めいて
+{運動がてら}、駅まで歩くことにしている。 | I walk to the station, partly for the exercise. | 運動ずくめ | 運動なりに | 運動まみれ
+# 〜つ〜つ | V-ます stem + つ, twice | ... and ... by turns | Only in set pairs.
+二人は{抜きつ抜かれつ}の競争を続けた。 | The two raced on, first one ahead and then the other. | 抜くや抜かれるや | 抜くも抜かれるも | 抜きに抜かれに
+友人と{持ちつ持たれつ}で、長くつきあっている。 | My friend and I have got along for years by give and take. | 持つも持たれるも | 持ちに持たれに | 持つや持たれるや
+# 〜んばかりに | V-ない stem + んばかりに | as if about to; almost | する → せんばかりに.
+彼は{泣き出さんばかりに}、必死に頼んだ。 | He begged desperately, on the verge of tears. | 泣き出しんばかりに | 泣き出すんばかりに | 泣き出さぬばかりか
+会場は、{割れんばかりの}拍手に包まれた。 | The hall was filled with thunderous applause. | 割るんばかりの | 割りんばかりの | 割れるんばかりの
+# 〜とばかりに | plain form / command + とばかりに | as if to say |
+彼は、早く{帰れとばかりに}ドアを開けた。 | He opened the door as if to say "go home". | 帰れとすら | 帰れともなく | 帰れときたら
+チャンス{とばかりに}、彼女は質問を始めた。 | Seizing her chance, she started asking questions. | とはいえ | といえども | なくして
+# 〜なりに / 〜なりの | N / adj + なりに, なりの N | in one's own way; as best one can |
+子どもには、{子どもなりの}考えがある。 | Children have their own way of thinking. | 子どもまみれの | 子どもずくめの | 子どもたるの
+下手は{下手なりに}、一生懸命練習している。 | I'm no good, but I practise as hard as I can in my own way. | 下手ごとに | 下手がてら | 下手ばかりに
+# 〜めく | N + めく | have the feel of | 春めく, 謎めく, 冗談めく.
+三月に入って、だいぶ{春めいて}きた。 | Now that it's March, it's beginning to feel like spring. | 春びて | 春じみて | 春ぶって
+彼女は、{謎めいた}笑顔を見せた。 | She gave an enigmatic smile. | 謎びた | 謎ぶった | 謎まみれた
+# 〜ずくめ | N + ずくめ | nothing but; entirely |
+今年は、結婚に就職と、{いいことずくめ}の一年だった。 | With a wedding and a new job, this year was full of good things. | いいことまみれ | いいことなり | いいことがてら
+彼は、いつも{黒ずくめ}の服装をしている。 | He always dresses all in black. | 黒まみれ | 黒めき | 黒なり
+# 〜まみれ | N + まみれ | covered in (something dirty) | 泥, 汗, ほこり, 血, 油.
+子どもたちは{泥まみれ}になって遊んでいた。 | The children were playing, covered in mud. | 泥ずくめ | 泥めき | 泥なり
+久しぶりに開けた箱は、{ほこりまみれ}だった。 | The box, opened for the first time in ages, was covered in dust. | ほこりずくめ | ほこりがてら | ほこりなり
+== Conditions that decide everything | 件
+# 〜ばこそ | V/adj-ば, N/な-adj であれば + こそ | precisely because |
+あなたのことを{思えばこそ}、厳しいことを言うのだ。 | It's precisely because I care about you that I say harsh things. | 思うなり | 思うそばから | 思うべく
+健康で{あればこそ}、好きな仕事ができる。 | It's only because I'm healthy that I can do the work I love. | あろうが | ありながら | あるべく
+# 〜なくして(は) | N + なくして(は) + negative | without (there can be no ...) |
+努力{なくして}、成功はあり得ない。 | Without effort there can be no success. | をよそに | とあって | ならでは
+周りの人の協力{なくしては}、この研究は完成しなかっただろう。 | Without the help of those around me, this research would never have been finished. | をもっては | ともなれば | にあっては
+# 〜ことなしに | V-dictionary + ことなしに | without doing |
+リスクを{負うことなしに}、大きな利益は得られない。 | You can't make a large profit without taking risks. | 負ったそばから | 負うべく | 負うがてら
+彼は、一度も{休むことなしに}走り続けた。 | He ran on without resting once. | 休まんばかりに | 休むがごとく | 休むべからず
+# 〜いかんで / 〜いかんによらず | N (の) + いかんで / いかんによらず | depending on / regardless of |
+検査の結果{いかんで}、手術するかどうかが決まる。 | Whether to operate will be decided by the test results. | なくして | をよそに | をおいて
+理由の{いかんによらず}、返金はいたしません。 | No refunds will be given, whatever the reason. | いかんなく | いかんせん | いかんとも
+# 〜(よ)うものなら | V-volitional + ものなら | if you (dare to) ... (there'll be trouble) |
+一分でも{遅れようものなら}、先生にひどく叱られる。 | If you're even a minute late, the teacher will tear into you. | 遅れるものを | 遅れまいと | 遅れんがため
+彼の前でそんなことを{言おうものなら}、大騒ぎになる。 | If you said that in front of him, there'd be an uproar. | 言うまじき | 言わんがため | 言うかたわら
+# 〜であれ〜であれ | N + であれ, once or twice | whether ... or ...; whatever |
+大人{であれ}子どもであれ、規則は守らなければならない。 | Adults or children, everyone must follow the rules. | なりに | ともなく | ばこそ
+理由が何{であれ}、暴力は許されない。 | Whatever the reason, violence is unacceptable. | なりと | ときたら | ともなれば
+# 〜手前 | V-dictionary/た / N の + 手前 | having said or done so in front of others (one can't back out) |
+必ず合格すると{言った手前}、今さらやめるわけにはいかない。 | I said I'd pass without fail, so I can't give up now. | 言ったなり | 言ったかたわら | 言ったそば
+子どもの{手前}、親が信号を無視するわけにはいかない。 | With children watching, a parent can't cross on red. | 至り | 極み | 限り
+== Worth, limits and compulsion | 断
+# 〜に足る | V-dictionary / N + に足る + N | worthy of; enough to |
+彼は信頼する{に足る}人物だ。 | He is a person worthy of trust. | を足る | が足る | で足る
+その説には、{納得するに足る}証拠がない。 | There isn't enough evidence for that theory to be convincing. | 納得するべからず | 納得せんばかりの | 納得するかたわら
+# 〜に堪えない | V-dictionary / N + に堪えない | can't bear to; truly (grateful, sorry) | With 見る, 聞く, 読む and with 感謝.
+事故の現場は、{見るに堪えない}ありさまだった。 | The scene of the accident was unbearable to look at. | 見るに足る | 見るべく | 見んがための
+ご協力をいただき、{感謝に堪えません}。 | I am deeply grateful for your cooperation. | 感謝を禁じません | 感謝に至りません | 感謝を限りません
+# 〜に難くない | V-dictionary / N (想像, 理解) + に難くない (かたくない) | not hard to (imagine) |
+子どもを失った親の悲しみは、想像{に難くない}。 | It isn't hard to imagine the grief of parents who have lost a child. | を難くない | で難くない | が難くない
+彼がなぜ怒ったのか、察する{に難くない}。 | It's easy to guess why he got angry. | を難くない | が難くない | と難くない
+# 〜を禁じ得ない | N (涙, 怒り, 驚き) + を禁じ得ない | can't hold back |
+被害者の話を聞いて、涙{を禁じ得なかった}。 | Hearing the victims' stories, I couldn't hold back my tears. | を余儀なくされた | に難くなかった | を限りとした
+無責任な発言に、怒り{を禁じ得ない}。 | I can't contain my anger at such irresponsible remarks. | を余儀なくされる | に足りる | に越したことはない
+# 〜を余儀なくされる | N + を余儀なくされる (よぎなく) | be forced to |
+大雨のため、試合は{中止を余儀なくされた}。 | The match had to be called off because of heavy rain. | 中止を禁じ得なかった | 中止に難くなかった | 中止に足りた
+経営不振により、多くの店が{閉店を余儀なくされた}。 | Poor business forced many shops to close. | 閉店に堪えなかった | 閉店を禁じ得なかった | 閉店するに足りた
+# 〜までもない | V-dictionary + までもない | there's no need to |
+その程度のことなら、電話で済む。わざわざ{行くまでもない}。 | You can settle that by phone. There's no need to go all the way there. | 行かざるを得ない | 行くに堪えない | 行くきらいがある
+{言うまでもなく}、健康は何より大切だ。 | Needless to say, nothing matters more than health. | 言うに足りず | 言うべからず | 言わんばかりに
+# 〜までだ | V-dictionary + までだ / V-た + までだ | I'll just ... (that's all) / I merely ... |
+電車がなければ、歩いて{帰るまでだ}。 | If there are no trains, I'll just walk home. | 帰るきらいがある | 帰るに堪えない | 帰らんばかりだ
+本当のことを{言ったまでだ}。怒られる理由はない。 | I merely told the truth. There's no reason to be angry with me. | 言うべくもない | 言ったきらいだ | 言ったとばかりだ
+# 〜べからず / 〜べからざる | V-dictionary + べからず / べからざる + N | must not (on signs; old-fashioned) |
+芝生に{入るべからず}。 | Keep off the grass. | 入るべくして | 入らんばかり | 入るまでだ
+それは、教師として{許すべからざる}行為だ。 | That is conduct unforgivable in a teacher. | 許すまでの | 許さんばかりの | 許すごとき
+== Weighing one thing against another | 比
+# 〜に引き換え | N / plain form の + に引き換え | in contrast to |
+勤勉な兄{に引き換え}、弟は遊んでばかりいる。 | In contrast to his hard-working brother, the younger one does nothing but play. | と相まって | を皮切りに | もさることながら
+去年の寒さ{に引き換え}、今年の冬は暖かい。 | In contrast to last year's cold, this winter is warm. | とあって | をもって | に至るまで
+# 〜と相まって | N + と相まって (あいまって) | combined with |
+美しい景色{と相まって}、料理がいっそうおいしく感じられた。 | Together with the beautiful view, the food tasted all the better. | に引き換え | をよそに | はおろか
+本人の努力が才能{と相まって}、見事な結果を生んだ。 | Effort combined with talent produced a splendid result. | に引き換え | をおいて | に即して
+# 〜もさることながら | N + もさることながら | ... of course, but even more so ... |
+この店は、味{もさることながら}、店員の対応がすばらしい。 | The food here is good, but the service is even more impressive. | をよそに | はおろか | なくして
+本人の才能{もさることながら}、家族の支えも大きかった。 | His own talent counted, of course, but his family's support was also a great help. | に引き換え | をもって | とあれば
+# 〜はおろか | N + はおろか〜も | let alone |
+忙しくて、旅行{はおろか}、映画に行く時間もない。 | I'm so busy I haven't time for a film, let alone a trip. | をよそに | とあって | と相まって
+彼は、漢字{はおろか}、ひらがなも読めない。 | He can't even read hiragana, let alone kanji. | をもって | に引き換え | ともなると
+# 〜にもまして | N + にもまして | even more than |
+今年の夏は、去年{にもまして}暑い。 | This summer is even hotter than last year's. | はおろか | をもって | に即して
+何{にもまして}、家族の健康が大切だ。 | My family's health matters more than anything. | をよそに | に足りて | といえども
+# 〜とはいえ | plain form / N + とはいえ | although; that said |
+春{とはいえ}、朝晩はまだ寒い。 | It may be spring, but mornings and evenings are still cold. | とあって | ともなると | とばかりに
+仕事だ{とはいえ}、毎晩遅くまで働くのはつらい。 | It's my job, I know, but working late every night is hard. | とばかりに | がゆえに | とあって
+# 〜ではあるまいし | N + ではあるまいし | it's not as if |
+子ども{ではあるまいし}、自分のことは自分でしなさい。 | You're not a child, so look after yourself. | であればこそ | にあって | といえども
+神様{じゃあるまいし}、明日のことなんてわからないよ。 | I'm not God. How should I know what tomorrow brings? | とあれば | ともなれば | ならでは
+== Range, basis and sorry endings | 果
+# 〜を皮切りに | N + を皮切りに (かわきりに) | starting with (the first of a series) |
+東京公演{を皮切りに}、全国10都市でコンサートを行う。 | Starting with Tokyo, the tour will visit ten cities. | を限りに | をよそに | を踏まえて
+この発言{を皮切りに}、次々と反対の声が上がった。 | That remark set it off, and objections came one after another. | を限りに | をおいて | を禁じ得ず
+# 〜に至るまで | N + に至るまで | right down to |
+彼女は、髪型から靴{に至るまで}、完璧に決めていた。 | She was perfectly turned out, from her hair right down to her shoes. | にもまして | に即して | を限りに
+この本は、子どもからお年寄り{に至るまで}、幅広く読まれている。 | This book is widely read, by everyone from children to the elderly. | に引き換え | をよそに | とあって
+# 〜に即して | N + に即して | in keeping with (facts, the situation, rules) |
+事実{に即して}、正確に報告してください。 | Please report accurately, in accordance with the facts. | をよそに | を皮切りに | と相まって
+現場の状況{に即して}、柔軟に判断する。 | We judge flexibly according to conditions on site. | を限りに | に引き換え | はおろか
+# 〜を踏まえて | N + を踏まえて | taking into account |
+前回の反省{を踏まえて}、計画を見直した。 | We revised the plan in the light of last time's lessons. | を皮切りに | を限りに | とばかりに
+専門家の意見{を踏まえて}、結論を出す。 | We will reach a conclusion based on the experts' opinions. | を皮切りに | に至るまで | を禁じ得ず
+# 〜始末だ | V-dictionary + 始末だ | end up (in a sorry state) |
+彼は遅刻ばかりして、ついには会社を{休む始末だ}。 | He was always late, and now he's even skipping work. | 休むに足る | 休むまでもない | 休むなりだ
+借金を重ね、家まで{失う始末だった}。 | He ran up debt after debt and ended up losing even his house. | 失うまでもなかった | 失うに足りた | 失うべくだった
+# 〜ずじまい | V-ない stem + ずじまい | ended up not doing | する → せずじまい.
+旅行中、雨続きで、富士山は{見ずじまい}だった。 | It rained throughout the trip and I never got to see Mt Fuji. | 見ないじまい | 見るじまい | 見ずまみれ
+借りた本を、結局{読まずじまい}で返した。 | I ended up returning the borrowed book unread. | 読まないじまい | 読みじまい | 読むじまい
+# 〜きらいがある | V-dictionary / N の + きらいがある | have a (bad) tendency to |
+彼は、物事を大げさに{言うきらいがある}。 | He tends to exaggerate. | 言うに足る | 言うまでもない | 言うごとくだ
+最近の若者は、本を{読まないきらいがある}と言われる。 | Young people today are said to have a tendency not to read. | 読まない限りだ | 読まないまでだ | 読まないゆえんだ

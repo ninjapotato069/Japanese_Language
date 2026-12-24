@@ -94,3 +94,122 @@
 # 〜っこない | V-ます stem + っこない | there's no chance that (casual) |
 こんな難しい本、子どもに読め{っこない}よ。 | A child hasn't a chance of reading such a difficult book. | かねない | つつある | がたい
 一日で全部覚えるなんて、でき{っこない}。 | Memorising it all in one day? Not a chance. | つつある | 次第だ | がたい
+== Scope and addition | 範
+# 〜ばかりか | plain form / N + ばかりか〜も | not only ... but even |
+彼は仕事を手伝ってくれた{ばかりか}、食事までごちそうしてくれた。 | He not only helped with the work but even bought me dinner. | ばかりに | からには | ことには
+薬を飲んだのに、熱が下がらない{ばかりか}、頭まで痛くなってきた。 | I took the medicine, but not only has the fever stayed, now my head hurts too. | どころに | ものの | おかげで
+# 〜に限らず | N + に限らず | not only; not limited to |
+この祭りには、地元の人{に限らず}、海外からも多くの人が訪れる。 | Not only locals but many people from abroad come to this festival. | に限って | に限り | に際して
+最近は、女性{に限らず}、男性も料理教室に通っている。 | These days men as well as women go to cooking classes. | に反して | にわたって | に応じて
+# 〜に限って | N + に限って | on that one occasion (of all times); (someone) of all people | Annoyance, or trust.
+急いでいるとき{に限って}、バスが来ない。 | The bus never comes just when I'm in a hurry. | に限らず | にあたって | に基づいて
+うちの子{に限って}、そんなことをするはずがない。 | My child, of all people, would never do such a thing. | に限らず | に応じて | にかけては
+# 〜に限り | N + に限り | only for; limited to | The language of rules and announcements.
+本日{に限り}、全商品を半額にいたします。 | Today only, everything is half price. | に先立ち | に比べ | に反し
+先着100名様{に限り}、記念品を差し上げます。 | Only the first hundred visitors will receive a gift. | にわたり | に加え | にとり
+# 〜をめぐって | N + をめぐって | over; concerning (a dispute or debate) |
+新しい空港の建設{をめぐって}、激しい議論が続いている。 | Heated debate continues over the building of the new airport. | を問わず | をこめて | に沿って
+遺産{をめぐって}、兄弟が対立している。 | The brothers are at odds over the inheritance. | を通じて | をもとに | をはじめ
+# 〜を問わず | N + を問わず | regardless of |
+この仕事は、経験{を問わず}応募できます。 | You can apply for this job regardless of experience. | をめぐって | をこめて | に沿って
+このスポーツは、年齢{を問わず}楽しめる。 | People of any age can enjoy this sport. | をもとに | につれて | をきっかけに
+# 〜やら〜やら | N / V-dictionary + やら, repeated | what with ... and ... | Suggests a busy muddle.
+引っ越しは、荷造り{やら}手続きやらで、本当に大変だった。 | What with packing and paperwork, the move was really hard work. | なり | にしろ | こそ
+泣く{やら}叫ぶやら、子どもたちは大騒ぎだった。 | What with the crying and the shouting, the children made a terrible racket. | ほど | にせよ | まで
+# 〜にしろ〜にしろ | N / plain form + にしろ or にせよ, repeated | whether ... or ... |
+行く{にしろ}行かないにしろ、早めに連絡してください。 | Whether you're going or not, please let me know soon. | やら | ほど | まで
+電車{にしろ}バスにしろ、この時間は込んでいる。 | Trains or buses, they're all crowded at this hour. | やら | ほど | こそ
+== Reasons and standards | 由
+# 〜ことから | plain form + ことから | from the fact that | Often explains a name or a conclusion.
+富士山がよく見える{ことから}、この坂は「富士見坂」と呼ばれている。 | This slope is called Fujimizaka because Mt Fuji can be seen well from it. | ことに | ものから | ことなら
+道がぬれている{ことから}、昨夜雨が降ったことがわかる。 | From the fact that the road is wet, we can tell it rained last night. | ことには | ものなら | あまり
+# 〜ことだから | N の + ことだから | knowing (someone); since it's | About people whose character you know.
+まじめな彼の{ことだから}、約束は必ず守るだろう。 | Knowing how reliable he is, he's sure to keep his promise. | ものだから | わりに | くせに
+いつも遅れる田中さんの{ことだから}、あと30分は来ないよ。 | Tanaka is always late, so he won't be here for another half hour. | せいで | おかげで | あまり
+# 〜だけに | plain form (N, な-adj + な) + だけに | all the more because |
+期待していた{だけに}、負けたときのショックは大きかった。 | Because we had hoped so much, the shock of losing was all the greater. | くせに | ばかりか | かわりに
+彼女は歌手{だけに}、話す声もきれいだ。 | As you'd expect of a singer, even her speaking voice is lovely. | ばかりに | どころか | のくせに
+# 〜だけあって | plain form / N + だけあって | as you'd expect from | Always praise.
+高い{だけあって}、このかばんは本当に丈夫だ。 | As you'd expect at that price, this bag is really sturdy. | ばかりに | くせに | あまり
+さすが一流ホテル{だけあって}、サービスがすばらしい。 | The service is superb, as you'd expect of a first-class hotel. | のくせに | どころか | にもかかわらず
+# 〜につき | N + につき | due to (on notices) |
+工事中{につき}、この道は通れません。 | This road is closed due to construction. | について | にしたら | にそって
+会議中{につき}、お静かに願います。 | Meeting in progress: please be quiet. | について | にかけて | に反し
+# 〜上で | V-た / N の + 上で | after (doing properly first) |
+家族と相談{した上で}、お返事いたします。 | I'll give you my answer after talking it over with my family. | する上に | したばかりに | したところで
+よく{考えた上で}、決めてください。 | Please decide after thinking it over carefully. | 考える上に | 考えたきり | 考えたせいで
+# 〜をもとに | N + をもとに(して) | based on; using as material |
+この映画は、実際にあった話{をもとに}作られた。 | This film was made from a true story. | をめぐって | に応じて | をこめて
+アンケートの結果{をもとに}、新商品を開発した。 | We developed the new product based on the survey results. | を問わず | にかけて | をこめて
+# 〜に沿って | N + に沿って | along; in line with |
+川{に沿って}、桜の木が植えられている。 | Cherry trees are planted along the river. | に応じて | をもとに | にわたって
+会社の方針{に沿って}、計画を立て直した。 | We reworked the plan in line with company policy. | をめぐって | に際して | に比べて
+== One thing after another | 次
+# 〜か〜ないかのうちに | V-dictionary / V-た + か + V-ない + かのうちに | no sooner ... than |
+ベルが鳴るか鳴らない{かのうちに}、彼は教室を飛び出した。 | The bell had hardly rung when he dashed out of the classroom. | かといって | かのように | かぎりに
+布団に入る{か入らないかの}うちに、眠ってしまった。 | I was asleep almost before I got into bed. | や入らないやの | と入らないとの | も入らないもの
+# 〜かと思うと / 〜かと思ったら | V-た + かと思うと | no sooner ... than (something surprising) | Not about your own actions.
+空が暗く{なったかと思うと}、激しい雨が降り出した。 | No sooner had the sky gone dark than it began to pour. | なったかといって | なるかどうか | なったかのように
+弟は帰って{きたかと思ったら}、もう遊びに行ってしまった。 | My brother had barely come home before he was off out to play. | きたかといえば | きたせいか | きたものか
+# 〜たきり | V-た + きり | since ...ing (and nothing after that) |
+彼は10年前に国を{出たきり}、一度も帰っていない。 | He left his country ten years ago and has never been back. | 出たあげく | 出るなり | 出たとたん
+朝、牛乳を{飲んだきり}、何も食べていない。 | I've had nothing since a glass of milk this morning. | 飲むばかり | 飲んだ末 | 飲みつつ
+# 〜に際して / 〜にあたって | V-dictionary / N + に際して, にあたって | on the occasion of; when starting (something important) |
+留学する{にあたって}、必要な書類をそろえた。 | In preparation for studying abroad, I got all the necessary documents together. | にわたって | にしては | に反して
+開会{に際して}、市長があいさつをした。 | The mayor gave a speech at the opening. | に限らず | によらず | に比べて
+# 〜に伴って | V-dictionary / N + に伴って | along with; as a result of |
+人口の増加{に伴って}、住宅が不足してきた。 | Housing has run short as the population has grown. | に限って | をめぐって | に先立って
+地球の温暖化が進む{に伴って}、海の水位が上がっている。 | Sea levels are rising as global warming advances. | に際して | に限らず | にしては
+# 〜たところで | V-た + ところで + negative | even if (it will be no use) |
+今から急いだ{ところで}、間に合わないだろう。 | Even if we hurry now, we won't be in time. | ところに | ところへ | とたん
+私が{言ったところで}、彼は聞かないよ。 | Even if I say so, he won't listen. | 言ううちに | 言うにつれ | 言った以上
+== Hard to do, impossible not to | 難
+# 〜がたい | V-ます stem + がたい | hard to (believe, accept, forget) | For feelings and judgements, not physical ability.
+彼がうそをついたとは、{信じがたい}。 | It's hard to believe that he lied. | 信じかねない | 信じっぽい | 信じがち
+それは、私にとって{忘れがたい}思い出だ。 | It's an unforgettable memory for me. | 忘れかねない | 忘れっぽい | 忘れきれの
+# 〜得る / 〜得ない | V-ます stem + 得る (うる, える) / 得ない (えない) | possible / impossible |
+事故は、だれにでも{起こり得る}。 | An accident can happen to anyone. | 起こりがたい | 起こりかねる | 起こるまい
+そんな話は{あり得ない}。 | That's impossible. | ありかねる | ありきれない | ありかけない
+# 〜ずにはいられない | V-ない stem + ずにはいられない | can't help ...ing | する → せずにはいられない.
+その映画を見て、{泣かずにはいられなかった}。 | I couldn't help crying when I saw the film. | 泣くにはいられなかった | 泣くことにはいられなかった | 泣かずにもいられた
+困っている人を見ると、{助けずにはいられない}。 | When I see someone in trouble, I can't help lending a hand. | 助けるにはいられない | 助けずにもいられる | 助けることではいられない
+# 〜てはいられない | V-て + はいられない | can't afford to; can't go on ...ing |
+試験まであと一週間だ。遊んで{はいられない}。 | The exam is a week away. I can't be messing about. | もかまわない | ばかりいる | みせる
+時間がない。ぐずぐず{してはいられない}。 | There's no time. We can't hang around. | しないではいられない | してもいられる | するほかない
+# 〜(より)ほかない | V-dictionary + (より)ほかない | have no choice but to |
+だれも手伝ってくれないなら、自分で{やるほかない}。 | If nobody will help, I'll have to do it myself. | やるどころではない | やるはずがない | やるにすぎない
+バスがないので、歩いて{行くよりほかない}。 | There are no buses, so there's nothing for it but to walk. | 行くにほかならない | 行くどころではない | 行くわけがない
+# 〜まい | V-dictionary + まい | will not; I don't think ... will | A firm refusal or a negative guess. Written style.
+あんなまずい店には、二度と{行くまい}。 | I'll never go to that awful restaurant again. | 行こう | 行くものだ | 行くべきだ
+この雨では、だれも{来るまい}。 | Nobody is likely to come in this rain. | 来よう | 来るはずだ | 来るらしい
+# 〜ものか / 〜もんか | V-dictionary + ものか | there's no way I'll ...! | Strong and casual.
+あんな失礼な人とは、もう{話すものか}。 | I'm never speaking to such a rude person again! | 話したものだ | 話すものだ | 話すことだ
+負ける{ものか}。最後までがんばるぞ。 | I won't lose! I'll fight to the end. | わけだ | ことだ | ところだ
+# 〜に越したことはない | V-dictionary / adj + に越したことはない | it's best to; nothing beats |
+値段は、{安いに越したことはない}が、品質も大切だ。 | The cheaper the better, but quality matters too. | 安いにすぎない | 安くてならない | 安いものか
+準備は、早く{始めるに越したことはない}。 | It's best to start preparing early. | 始めるにすぎない | 始めるにほかならない | 始めるどころではない
+== Feeling and emphasis | 感
+# 〜ことに(は) | V-た / い-adj / な-adj な + ことに | to my (surprise, delight ...) |
+{驚いたことに}、彼は一人で日本語を覚えたそうだ。 | To my surprise, he apparently learned Japanese on his own. | 驚いたことで | 驚いたものに | 驚きことに
+{残念なことに}、雨で試合が中止になった。 | Unfortunately, the match was cancelled because of rain. | 残念だことに | 残念のことに | 残念なものに
+# 〜ことか | question word + plain form + ことか | how very ...! | With どんなに, どれほど, 何度.
+合格の知らせを、どんなに{待っていたことか}。 | How I had longed for the news that I'd passed! | 待っていたことだ | 待っていたものだ | 待っていたわけか
+何度あなたに{注意したことか}。 | How many times have I warned you! | 注意したものを | 注意したことに | 注意したばかりか
+# 〜てならない | V-て / adj-くて / な-adj で + ならない | can't help feeling; extremely | About your own feelings. Written style.
+一人で暮らしている母のことが、{心配でならない}。 | I can't help worrying about my mother, who lives alone. | 心配がならない | 心配をならない | 心配でなれない
+試験に落ちて、{悔しくてならない}。 | I failed the exam and I'm bitterly disappointed. | 悔しいにならない | 悔しくてなれない | 悔しくにならない
+# 〜げ | adj stem / V-たい → たげ | looking (a little) ... |
+彼女は{寂しげな}目で、窓の外を見ていた。 | She was gazing out of the window with lonely eyes. | 寂しみな | 寂しいげな | 寂しさな
+彼は何か{言いたげに}、こちらを見た。 | He looked at me as if he wanted to say something. | 言うたげに | 言いたいげに | 言いたくげに
+# 〜かのようだ | plain form (N, な-adj + である) + かのように / かのような | as if (though it isn't so) |
+彼は、何も知らない{かのように}話した。 | He talked as though he knew nothing. | からには | かのうちに | ばかりに
+春が来た{かのような}暖かさだ。 | It's so warm, as if spring had come. | かといった | からといって | かぎりの
+# 〜というものではない | plain form + というものではない | it isn't simply a matter of; not necessarily |
+薬は、たくさん飲めばいい{というものではない}。量を守ることが大切だ。 | With medicine, more isn't simply better. What matters is keeping to the dose. | にほかならない | に越したことはない | というしだいだ
+お金があれば幸せになれる{というものではない}。 | Having money doesn't mean you'll be happy. | にほかならない | に越したことはない | どころだ
+# 〜どころではない | V-dictionary / N + どころではない | this is no time for; far from being able to |
+仕事が忙しくて、旅行{どころではない}。 | I'm so busy with work that a trip is out of the question. | にほかならない | に越したことはない | というものだ
+隣がうるさくて、勉強{どころではなかった}。 | Next door was so noisy that I couldn't possibly study. | にすぎなかった | に違いなかった | ばかりではなかった
+# 〜だけのことはある | plain form / N + だけのことはある | it was worth it; no wonder | Praise for effort or quality.
+10年も日本に住んでいた{だけのことはあって}、彼女の日本語は自然だ。 | She lived in Japan for ten years, and it shows: her Japanese sounds natural. | わけではなくて | ばかりに | ことはなくて
+おいしい！わざわざ遠くまで来た{だけのことはある}。 | Delicious! It was worth coming all this way. | ばかりではない | わけがない | ことはない

@@ -7,8 +7,8 @@ const LVINFO = {
   n5: { name: 'N5', nat: '5Q', pass: 80, min: [20, 40, 30], real: [20, 40, 30], blurb: 'Starting out: kana, 100 kanji, 700 words' },
   n4: { name: 'N4', nat: '4Q', pass: 90, min: [25, 45, 25], real: [25, 55, 35], blurb: 'Everyday Japanese: 170 more kanji, 600 words' },
   n3: { name: 'N3', nat: '3Q', pass: 95, min: [30, 55, 28], real: [30, 70, 40], blurb: 'The bridge level: 370 kanji, 2,000 words' },
-  n2: { name: 'N2', nat: '2Q', pass: 90, min: [25, 60, 30], real: [105, 50], blurb: 'Working Japanese: 370 kanji, 1,600 words' },
-  n1: { name: 'N1', nat: '1Q', pass: 100, min: [25, 65, 32], real: [110, 55], blurb: 'Advanced: 1,100 kanji, 2,600 words' }
+  n2: { name: 'N2', nat: '2Q', pass: 90, min: [25, 55, 28], real: [105, 50], blurb: 'Working Japanese: 370 kanji, 1,600 words' },
+  n1: { name: 'N1', nat: '1Q', pass: 100, min: [25, 60, 30], real: [110, 55], blurb: 'Advanced: 1,100 kanji, 2,600 words' }
 };
 const PACKS = window.LEVELS || {};
 const LV = S.set.lv && S.set.lv !== 'n5' && PACKS[S.set.lv] ? S.set.lv : 'n5';
@@ -43,8 +43,8 @@ function seeded(seed) {
 const PAPERPLAN = {
   n4: { n: 8, kanji: 7, hyoki: 5, goi: 0, bun: 8, iikae: 4, yoho: 4, bunpo: 13, kumi: 4, tanbun: 2, chubun: 1, kadai: 3, point: 3, gaiyou: 0, hatsuwa: 4, sokuji: 6 },
   n3: { n: 8, kanji: 8, hyoki: 6, goi: 0, bun: 11, iikae: 5, yoho: 5, bunpo: 13, kumi: 5, tanbun: 2, chubun: 1, kadai: 3, point: 3, gaiyou: 2, hatsuwa: 3, sokuji: 6 },
-  n2: { n: 6, kanji: 5, hyoki: 5, goi: 3, bun: 7, iikae: 5, yoho: 5, bunpo: 12, kumi: 5, tanbun: 2, chubun: 2, kadai: 3, point: 3, gaiyou: 3, hatsuwa: 0, sokuji: 8 },
-  n1: { n: 6, kanji: 6, hyoki: 0, goi: 0, bun: 7, iikae: 6, yoho: 6, bunpo: 10, kumi: 5, tanbun: 2, chubun: 2, kadai: 3, point: 3, gaiyou: 3, hatsuwa: 0, sokuji: 8 }
+  n2: { n: 6, kanji: 5, hyoki: 5, goi: 3, bun: 7, iikae: 5, yoho: 5, bunpo: 12, kumi: 5, tanbun: 2, chubun: 1, kadai: 3, point: 3, gaiyou: 2, hatsuwa: 0, sokuji: 7 },
+  n1: { n: 6, kanji: 6, hyoki: 0, goi: 0, bun: 7, iikae: 6, yoho: 6, bunpo: 10, kumi: 5, tanbun: 2, chubun: 1, kadai: 3, point: 3, gaiyou: 2, hatsuwa: 0, sokuji: 7 }
 };
 
 if (PACK) {
