@@ -50,7 +50,8 @@ def grammar(lv):
             unit['points'].append(pt)
         else:
             c = cells(s)
-            m = re.search(r'\{(.+?)\}', c[0])
+            p0 = jp.plain(c[0])
+            m = re.search(r'\{(.+?)\}', p0)
             if len(c) != 5 or not m:
                 errors.append(f'{path.name}:{n}: need "sentence with {{answer}} | en | wrong | wrong | wrong"')
                 continue
@@ -61,7 +62,7 @@ def grammar(lv):
             pt['ex'].append([jp.annotate(full, lv), c[1]])
             shown = jp.annotate(full, lv, False)
             q = cut(shown, m.start(), m.end() - 2)
-            want = c[0][:m.start()] + '（　）' + c[0][m.end():]
+            want = p0[:m.start()] + '（　）' + p0[m.end():]
             if jp.plain(q) != want:
                 errors.append(f'{path.name}:{n}: blank landed inside a reading: {q}')
             pt['q'].append([q, [jp.annotate(o, lv, False) for o in opts], 0])
@@ -131,7 +132,7 @@ def exam(lv):
             c = cells(parts[0])
             if len(c) != 4:
                 errors.append(where + f': notice needs "title | lead | table | notes", has {len(c)}'); continue
-            table = [[W(re.sub(r'(?<=\d)，(?=\d)', ',', x.strip())) for x in re.split(r',(?!\d{3}(?!\d))', r)] for r in c[2].split(';')]
+            table = [[W(re.sub(r'(?<=\d)，(?=\d)', ',', x.strip())) for x in re.split(r'(?<!\d),|,(?!\d{3}(?!\d))', r)] for r in c[2].split(';')]
             if len({len(r) for r in table}) != 1:
                 errors.append(where + f': table rows differ in length {[len(r) for r in table]}')
             qs = []
