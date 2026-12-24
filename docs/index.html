@@ -5604,7 +5604,7 @@ view('exam', 'mocks', p => {
     m.groups.forEach(g => { body.append(heads[g.mn] = groupHead(g, !real)); if (g.passage) body.append(h('div', { html: passageHTML(g) })); g.qs.forEach(q => body.append(qCard(q, taped))); });
     body.append(h('button', { class: 'btn pink block', type: 'button', onclick: askSubmit }, real ? 'Hand in this section' : 'Finish this section'));
     drawClock(); drawCount();
-    if (taped) tapeRun();
+    if (taped) later(60, tapeRun, root);      // after the view is on the page: a resumed section starts before that
   }
   onLeave(() => { run++; if (!st.done && st.started) { TTS.stop(); saveDraft(); } });
   every(1000, tick, root);

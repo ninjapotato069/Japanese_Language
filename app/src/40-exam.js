@@ -296,11 +296,11 @@ view('exam', 'mocks', p => {
       }
       for (const q of todo) {
         if (!alive()) return;
-        const c = cards[q.k]; c.classList.add('hl'); c.scrollIntoView({ block: 'center', behavior: calm() }); note('Question ' + q.no + ' of ' + m.flat.length + ', listen');
+        const c = cards[q.k]; c.classList.add('hl'); c.scrollIntoView({ block: 'center', behavior: calm() }); note('Question ' + q.no + ', listen');
         const ok = await TTS.play(audioSeq(q));
         if (!ok || !alive()) { c.classList.remove('hl'); held(); return; }
         st.played[q.k] = 1; saveDraft();
-        for (let i = ANSWER_TIME[q.type]; i > 0; i--) { note('Question ' + q.no + ' of ' + m.flat.length + ', mark your answer: ' + i); await sleep(1000); if (!alive()) return; }
+        for (let i = ANSWER_TIME[q.type]; i > 0; i--) { note('Question ' + q.no + ', answer: ' + i); await sleep(1000); if (!alive()) return; }
         c.classList.remove('hl');
       }
     }
@@ -339,7 +339,7 @@ view('exam', 'mocks', p => {
     m.groups.forEach(g => { body.append(heads[g.mn] = groupHead(g, !real)); if (g.passage) body.append(h('div', { html: passageHTML(g) })); g.qs.forEach(q => body.append(qCard(q, taped))); });
     body.append(h('button', { class: 'btn pink block', type: 'button', onclick: askSubmit }, real ? 'Hand in this section' : 'Finish this section'));
     drawClock(); drawCount();
-    if (taped) tapeRun();
+    if (taped) later(60, tapeRun, root);      // after the view is on the page: a resumed section starts before that
   }
   onLeave(() => { run++; if (!st.done && st.started) { TTS.stop(); saveDraft(); } });
   every(1000, tick, root);
