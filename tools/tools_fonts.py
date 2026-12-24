@@ -59,3 +59,47 @@ for fam, pkg, w, chars in FACES:
         print(name, len(data) // 1024, 'KB', len(keep), 'glyphs')
 (OUT / 'fonts.css').write_text('\n'.join(css))
 print('total', total // 1024, 'KB')
+
+
+def pdf_font():
+    """app/fonts/pdffont.js: the regular weight as plain outlines, for the PDF reports (app/src/41-pdf.js embeds only the glyphs a report uses).
+    Layout, little-endian, deflated, base64: 'JPF1', upm u16, ascent descent i16, bbox 4 x i16, max points, max contours u16, count u32,
+    then per glyph: code point u32, advance u16, left bearing i16, offset u32, length u32; then the glyf records."""
+    import struct, zlib
+    from fontTools.ttLib.tables._g_l_y_f import Glyph
+    from fontTools.ttLib.tables import ttProgram
+    recs, blob, seen = [], b'', set()
+    box, mp, mc = [0, 0, 0, 0], 0, 0
+    def add(cp, f, name):
+        nonlocal blob, mp, mc
+        glyf = f['glyf']; adv, lsb = f['hmtx'][name]; k = 1000 / f['head'].unitsPerEm; adv = round(adv * k)
+        co, ends, flags = glyf[name].getCoordinates(glyf)[:3]
+        data = b''
+        if len(co):
+            g = Glyph(); g.numberOfContours = len(ends); g.endPtsOfContours = list(ends); g.flags = flags
+            co = co.copy(); co.scale((k, k)); co.toInt(); g.coordinates = co
+            g.program = ttProgram.Program(); g.program.fromBytecode(b'')
+            g.recalcBounds(glyf)
+            data = g.compile(glyf); data += b'\0' * (-len(data) % 4)
+            lsb = g.xMin; mp, mc = max(mp, len(co)), max(mc, len(ends))
+            for i, v in enumerate((g.xMin, g.yMin)): box[i] = min(box[i], v)
+            for i, v in enumerate((g.xMax, g.yMax)): box[i + 2] = max(box[i + 2], v)
+        recs.append(struct.pack('<IHhII', cp, adv, lsb, len(blob), len(data))); blob += data
+    # signs such as → ★ ※ ○ ① sit in the numbered part files of the packages
+    part = lambda pkg, name, w: TTFont(str(FS / pkg / 'files' / f'{pkg}-{name}-{w}-normal.woff2'))
+    fonts = [part('line-seed-jp', 'latin', 400), part('line-seed-jp', 'japanese', 400)] + [part('line-seed-jp', n, 400) for n in (107, 108, 113, 56, 67, 86, 87, 91, 92, 97, 98)] + [part('klee-one', 58, 600)]
+    add(0, fonts[0], '.notdef')
+    for f in fonts:
+        cmap = f.getBestCmap()
+        for c in sorted(used):
+            if c in cmap and c not in seen:
+                seen.add(c); add(c, f, cmap[c])
+    h = fonts[1]['hhea']
+    raw = b'JPF1' + struct.pack('<Hhh4hHHI', 1000, h.ascent, h.descent, *box, mp, mc, len(recs)) + b''.join(recs) + blob
+    b64 = base64.b64encode(zlib.compress(raw, 9)).decode()
+    (OUT / 'pdffont.js').write_text('window.PDFFONT="' + b64 + '";\n')
+    missing = [chr(c) for c in sorted(used) if c > 0x20 and c not in seen and not 0x2000 <= c <= 0x206F and chr(c).isprintable()]
+    print('pdffont.js', len(b64) // 1024, 'KB', len(recs), 'glyphs, not in the font:', ''.join(missing)[:80])
+
+
+pdf_font()

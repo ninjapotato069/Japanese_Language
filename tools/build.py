@@ -118,7 +118,7 @@ def build():
     (docs / 'version.json').write_text(json.dumps({'version': version, 'apk': f'releases/JLPT-Cheat-Codes-v{version}.apk', 'notes': 'See CHANGELOG.md'}, indent=1) + '\n')
     sw = (APP / 'shell' / 'sw.js').read_text().replace('__VERSION__', version)
     (docs / 'sw.js').write_text(sw)
-    hook = ('window.__T={go:go,tab:tab,swap:swap,back:back,model:model,render:render,get S(){return S},set S(v){S=v},LESSONS:LESSONS,GAMES:GAMES,TTS:TTS,'
+    hook = ('window.__T={recordAttempt:recordAttempt,reportPDF:reportPDF,latestThree:latestThree,predict:predict,go:go,tab:tab,swap:swap,back:back,model:model,render:render,get S(){return S},set S(v){S=v},LESSONS:LESSONS,GAMES:GAMES,TTS:TTS,'
             'genPlan:genPlan,todaySession:todaySession,planOrder:planOrder,sessionPop:sessionPop,streakPop:streakPop,paperPassPop:paperPassPop,'
             'helloSheet:helloSheet,pepTalk:pepTalk,PEP:PEP,checkSession:checkSession,NOTIFY:NOTIFY,Notify:Notify,ED:ED,EDITION:EDITION,notifyAsk:notifyAsk,'
             'LV:LV,PAPERS:PAPERS,ITEMS:ITEMS,VOCAB:VOCAB,KANJI:KANJI,GRAMMAR:GRAMMAR,testQs:testQs,qFor:qFor,setLevel:setLevel,mergeStates:mergeStates,switchLevelState:switchLevelState,TALK:TALK,FREQ:FREQ,VIEWS:VIEWS,VSET:VSET,DECK:DECK,qFreq:qFreq,ITEM:ITEM,dueKeys:dueKeys,INK:INK,Glyph:Glyph,WritePad:WritePad,strokeOk:strokeOk,toKana:toKana,soundOf:soundOf,heardScore:heardScore,srsGrade:srsGrade,srsAdd:srsAdd,srsDue:srsDue,dueSoonest:dueSoonest,rb:rb,bare:bare,jx:jx,find5:find5,WORDS:WORDS,dropOldPapers:dropOldPapers,PAPERPLAN:PAPERPLAN,EXAMS:EXAMS,examInfo:examInfo,daySteps:daySteps,CLAUDE:CLAUDE,Hear:Hear,TYPES:TYPES,setS:x=>{S=x;}};')

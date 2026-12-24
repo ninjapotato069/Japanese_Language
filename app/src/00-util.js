@@ -74,6 +74,7 @@ const ICON = {
   stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2c.6 3.4 5.9 6 5.9 11.6A6.5 6.5 0 0 1 12 20.5a6.5 6.5 0 0 1-6.5-6.7c0-2.7 1.4-4.6 2.9-6 .1 2 .9 3.2 2.2 3.5C10 8.200 10.600 4.600 12.600 2z"/></svg>',
   check: `<svg ${SV}><path d="M20 6 9 17l-5-5"/></svg>`,
+  save: `<svg ${SV}><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>`,
   sheet: `<svg ${SV}><rect x="4" y="3" width="16" height="18" rx="1"/><circle cx="9" cy="8" r="1.3"/><circle cx="15" cy="8" r="1.3"/><circle cx="9" cy="13" r="1.3"/><circle cx="15" cy="13" r="1.3"/><path d="M8 18h8"/></svg>`,
   replay: `<svg ${SV}><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
   mic: `<svg ${SV}><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>`,
@@ -131,7 +132,7 @@ function mergeLevelData(x, y) {
     r.mocks[p] = o;
   });
   const seenH = new Set();
-  r.hist = (y.hist || []).concat(x.hist || []).filter(e => { const k = [e.p, e.s, e.sc, e.d, e.m].join('|'); if (seenH.has(k)) return false; seenH.add(k); return true; }).slice(-300);
+  r.hist = (y.hist || []).concat(x.hist || []).filter(e => { const k = e.t || [e.p, e.s, e.sc, e.d, e.m].join('|'); if (seenH.has(k)) return false; seenH.add(k); return true; }).sort((a, b) => (a.d === b.d ? (a.t || 0) - (b.t || 0) : a.d < b.d ? -1 : 1)).slice(-300);
   r.ts = {};
   keys(x.ts, y.ts).forEach(t => { const u = (x.ts || {})[t], v = (y.ts || {})[t]; r.ts[t] = (!v || (u && u[1] >= v[1]) ? u : v).slice(); });
   r.seen = {};

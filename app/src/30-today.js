@@ -18,7 +18,7 @@ function openTask(x) {
     case 'listen': return go('listenset', { type: 'mix', task: 1 });
     case 'read': return go('readset', { type: pick(READ_TYPES()), task: 1 });
     case 'talk': return go('talkdaily', { task: 1 });
-    case 'mock': return go('exam', x.full ? { p: x.p, s: 1, mode: 'exam', full: /^nat/.test(S.set.exam) ? 'nat' : 'jlpt' } : { p: x.p, s: x.s, mode: 'exam' });
+    case 'mock': return go('exam', x.full ? { p: x.p, s: 1, mode: 'exam', full: /^nat/.test(S.set.exam) ? 'nat' : 'jlpt' } : { p: x.p, s: x.s });
     case 'vault': return x.id === 'all' ? go('vault', { task: 1 }) : go('vaultset', { id: x.id, task: 1 });
     case 'script': return go('script');
   }
@@ -34,19 +34,21 @@ function nextTaskButtons() {
   return [nx ? h('button', { class: 'btn pink block', type: 'button', onclick: () => { NAV.stack = [{ name: 'home', p: {} }]; openTask(nx); } }, 'Next: ' + taskLabel(nx)[0]) : null,
     h('button', { class: nx ? 'btn ghost' : 'btn pink block', type: 'button', onclick: () => tab('home') }, 'Back to Today')];
 }
+/* the forecast: the last three attempts at each section, scored in the parts of the real exam */
 function predict() {
-  const rec = s => S.hist.filter(x => x.s === s).slice(-3);
-  const avg = a => a.length ? sum(a, x => x.sc / x.mx) / a.length : null;
-  const tsAvg = sec => { let r = 0, n = 0; Object.keys(TYPES).filter(t => TYPES[t][0] === sec).forEach(t => { const v = S.ts[t]; if (v) { r += v[0]; n += v[1]; } }); return n >= 6 ? r / n : null; };
-  let a1 = avg(rec(1)), a2 = avg(rec(2)), a3 = avg(rec(3));
-  if (a1 == null) a1 = tsAvg(1);
-  if (a2 == null) a2 = tsAvg(2);
-  if (a3 == null) a3 = tsAvg(3);
-  const known = [a1, a2, a3].filter(x => x != null);
+  const rec = s => S.hist.filter(x => x.s === s && !x.o).slice(-3), got = { l: [0, 0], r: [0, 0], c: [0, 0] }, add = (k, a, b) => { got[k][0] += a; got[k][1] += b; };
+  [1, 2, 3].forEach(s => {
+    const list = rec(s), kept = list.filter(x => x.a != null && PAPERS[x.p - 1]);
+    kept.forEach(x => { const ans = ansOf(x.p, s, x.a); model(x.p, s).flat.forEach(q => add(s === 3 ? 'c' : READING[q.type] ? 'r' : 'l', ans[q.k] === q.a ? q.pts : 0, q.pts)); });
+    if (!kept.length) list.forEach(x => add(s === 3 ? 'c' : s === 2 ? 'r' : 'l', x.sc, x.mx));      // attempts from before version 3 have a score but no answers
+    if (!list.length) Object.keys(TYPES).filter(t => TYPES[t][0] === s && S.ts[t] && S.ts[t][1] >= 6).forEach(t => add(s === 3 ? 'c' : READING[t] ? 'r' : 'l', S.ts[t][0], S.ts[t][1]));      // drills only
+  });
+  const ratio = k => (got[k][1] ? got[k][0] / got[k][1] : null), known = ['l', 'r', 'c'].map(ratio).filter(x => x != null);
   if (!known.length) return null;
-  const fb = sum(known) / known.length, partial = known.length < 3;
-  const s12 = Math.round((a1 != null ? a1 : fb) * 42 + (a2 != null ? a2 : fb) * 78), s3 = Math.round((a3 != null ? a3 : fb) * 60), tot = s12 + s3;
-  return { s12, s3, tot, partial, pass: s12 >= 38 && s3 >= 19 && tot >= PASSMARK, safe: s12 >= 60 && s3 >= 30 && tot >= Math.max(100, PASSMARK + 10) };
+  const fb = sum(known) / known.length, of = k => { const x = ratio(k); return x == null ? fb : x; };
+  const c = ['Listening', of('c') * 60, 60, 19], parts = LVN <= 3 ? [['Vocabulary and grammar', of('l') * 60, 60, 19], ['Reading', of('r') * 60, 60, 19], c] : [['Vocabulary, grammar and reading', of('l') * 68 + of('r') * 52, 120, 38], c];
+  const tot = sum(parts, x => x[1]);
+  return { parts, tot, partial: known.length < 3, pass: tot >= PASSMARK && parts.every(x => x[1] >= x[3]), safe: tot >= Math.max(100, PASSMARK + 10) && parts.every(x => x[1] >= x[3] * 1.5) };
 }
 function mbar(label, v, max, min) {
   return h('div', { class: 'mbar' }, h('span', {}, label), h('span', { class: 'num' }, v + ' of ' + max),
@@ -56,7 +58,7 @@ function predictorCard() {
   const P = predict(), card = h('div', { class: 'card stack' }, h('h2', {}, 'Pass forecast'));
   if (!P) { card.append(h('p', { class: 'mute', style: 'margin:0' }, 'Take one mock section and you get a forecast for each part of the exam, measured against the real pass lines.'), h('button', { class: 'btn small', type: 'button', style: 'justify-self:start', onclick: () => tab('mocks') }, 'Open the mock papers')); return card; }
   card.append(h('div', { class: 'verdict' }, P.safe ? h('span', { class: 'mk' }, 'On track to pass') : P.pass ? 'Just over the line' : 'Below the pass line for now'),
-    h('div', { class: 'math' }, mbar('Vocabulary, grammar and reading', P.s12, 120, 38), mbar('Listening', P.s3, 60, 19), mbar('Total', P.tot, 180, PASSMARK)),
+    partBars(P),
     h('div', { class: 'small mute' }, 'The red line is the minimum to pass. ' + (P.partial ? 'Take all three sections for a full forecast.' : 'Based on your last three attempts at each section.')));
   return card;
 }
