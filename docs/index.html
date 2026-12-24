@@ -4993,9 +4993,12 @@ const SOURCES = [
   ['JLPT Sensei', 'https://jlptsensei.com/jlpt-' + LV + '-grammar-list/', 'Cross-check for the ' + LVNAME + ' grammar list'],
   ['Tanos', 'http://www.tanos.co.uk/jlpt/jlpt' + LVN + '/', 'The classic ' + LVNAME + ' word and kanji lists'],
   ['KanjiVG', 'https://kanjivg.tagaini.net/', 'Stroke order for every kana and kanji (CC BY-SA 3.0)'],
-  ['JMdict and KANJIDIC', 'https://www.edrdg.org/', 'Dictionary data for the N4 to N1 packs (CC BY-SA 4.0)'],
+  ['JMdict and KANJIDIC', 'https://www.edrdg.org/', 'Meanings and readings for the N4 to N1 packs and the words you tap (CC BY-SA 4.0)'],
   ['Tatoeba and the Tanaka Corpus', 'https://tatoeba.org/', 'Example sentences for N4 to N1 words (CC BY)'],
-  ['NHK News Web Easy', 'https://www3.nhk.or.jp/news/easy/', 'News in simple Japanese, for extra reading']
+  ['NHK News Web Easy', 'https://www3.nhk.or.jp/news/easy/', 'News in simple Japanese, for extra reading'],
+  ['FSRS', 'https://github.com/open-spaced-repetition', 'The formula that times your reviews'],
+  ['LINE Seed JP, Klee One, Shippori Mincho', 'https://openfontlicense.org/', 'The typefaces (SIL Open Font License 1.1)'],
+  ['Claude', 'https://claude.ai/', 'Wrote the lessons, the notes and every exam question. No Japanese teacher has checked them, so trust your textbook if one looks wrong']
 ];
 const extLink = (url, label) => h('a', { href: url, target: '_blank', rel: 'noopener' }, label);
 const sourcesList = () => h('div', { class: 'list' }, SOURCES.map(s => h('div', { class: 'li' }, h('span', { class: 'body' }, h('b', {}, extLink(s[1], s[0])), h('span', {}, s[2])))));
