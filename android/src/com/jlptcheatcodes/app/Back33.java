@@ -1,4 +1,4 @@
-package com.n5cheatcodes.app;
+package com.jlptcheatcodes.app;
 
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;

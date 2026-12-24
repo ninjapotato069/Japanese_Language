@@ -1,19 +1,20 @@
 // Talk tab flows and level switching.  Run: node tests/talk.js   (after python3 tools/build.py)
 const { chromium } = require(process.env.PW || 'playwright');
 const path = require('path');
-const PAGE = 'file://' + path.resolve(__dirname, '..', 'dist', 'test.html');
+const serve = require('./serve'); let PAGE = '';
 let fails = 0;
 const ok = (c, m) => { console.log((c ? '  pass ' : '  FAIL ') + m); if (!c) fails++; };
 
 (async () => {
+  PAGE = await serve();
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 393, height: 851 } });
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
-  await page.route('**/*', r => r.request().url().startsWith('file:') ? r.continue() : r.abort());
+  await page.route('**/*', r => r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort());
   await page.addInitScript(() => {
-    if (!localStorage.getItem('n5cc.v1')) localStorage.setItem('n5cc.v1', JSON.stringify({ v: 1, setup: true, created: '2026-11-01', updated: 5, xp: 10, set: { lv: 'n5', love: false }, lv: { hello: '2099-01-01', st: 0, pp: {}, nAsk: 'x', ver: '2.0.0' } }));
+    if (!localStorage.getItem('n5cc.v1')) localStorage.setItem('n5cc.v1', JSON.stringify({ v: 1, setup: true, created: '2026-11-01', updated: 5, xp: 10, set: { lv: 'n5', love: false }, lv: { hello: '2099-01-01', st: 0, pp: {}, nAsk: 'x', ver: '3.0.0' } }));
     window.speechSynthesis && (window.speechSynthesis.speak = u => setTimeout(() => u.onend && u.onend(), 5));
   });
   await page.goto(PAGE);

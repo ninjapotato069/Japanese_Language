@@ -1,8 +1,10 @@
-package com.n5cheatcodes.app;
+package com.jlptcheatcodes.app;
 
 import android.app.Activity;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -24,10 +26,14 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.util.Base64;
 import android.widget.FrameLayout;
+import android.widget.Toast;
+import java.io.OutputStream;
 import java.util.Locale;
 
-/** N5 Cheat Codes: one WebView running the bundled app, a Japanese text-to-speech bridge, daily notes, edge-to-edge insets and back handling. */
+/** JLPT Cheat Codes: one WebView running the bundled app, with bridges for the Japanese voice, the microphone, daily notes,
+ *  saving reports, the clipboard, edge-to-edge insets and back handling. */
 public class MainActivity extends Activity {
     private FrameLayout root;
     private WebView web;
@@ -35,7 +41,13 @@ public class MainActivity extends Activity {
     private volatile boolean ttsReady = false;
     private SharedPreferences prefs;
     private static final String POST = "android.permission.POST_NOTIFICATIONS";
-    private static final int REQ_NOTIFY = 7;
+    private static final int REQ_NOTIFY = 7, REQ_SAVE = 9;
+    private static final int PAPER = 0xFFFFFFFF, BOARD = 0xFF17322A;      // white exam paper, green blackboard
+    private static final String PDF = "application/pdf";
+    private Ear ear;
+    private ClipboardManager clipboard;
+    private byte[] unsaved;      // a report waiting for the person to pick a folder (Android 9 and older)
+    private volatile Uri lastFile;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -45,7 +57,9 @@ public class MainActivity extends Activity {
         root = new FrameLayout(this);
         setContentView(root);
         if (Build.VERSION.SDK_INT >= 30) Edge.enable(getWindow(), root);
-        applyBars(night ? 0xFF181E39 : 0xFFFFFFFF, !night);
+        applyBars(night ? BOARD : PAPER, !night);
+        clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        ear = new Ear(this);
         createWeb(night);
         tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
             @Override
@@ -66,7 +80,7 @@ public class MainActivity extends Activity {
 
     private void createWeb(boolean night) {
         web = new WebView(this);
-        web.setBackgroundColor(night ? 0xFF0F1328 : 0xFFF3F5FA);
+        web.setBackgroundColor(night ? BOARD : PAPER);
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -86,12 +100,13 @@ public class MainActivity extends Activity {
             @Override
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
                 // the page's process died (low memory): rebuild it from saved progress instead of closing the app
-                if (view == web) { root.removeView(web); web.destroy(); web = null; createWeb(false); }
+                if (view == web) { root.removeView(web); web.destroy(); web = null; createWeb((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES); }
                 return true;
             }
         });
         web.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
         web.addJavascriptInterface(new AppBridge(), "AndroidApp");
+        web.addJavascriptInterface(ear, "AndroidEar");
         web.loadUrl("file:///android_asset/www/index.html");
     }
 
@@ -100,7 +115,7 @@ public class MainActivity extends Activity {
         if (root != null) root.setBackgroundColor(color);
         Window w = getWindow();
         if (Build.VERSION.SDK_INT >= 30) { Edge.appearance(w, light); return; }
-        w.setStatusBarColor(Build.VERSION.SDK_INT >= 23 || !light ? color : 0xFF1B2140);
+        w.setStatusBarColor(Build.VERSION.SDK_INT >= 23 || !light ? color : 0xFF17322A);
         if (Build.VERSION.SDK_INT >= 26 || !light) w.setNavigationBarColor(color);
         if (Build.VERSION.SDK_INT >= 23) {
             View d = w.getDecorView();
@@ -129,6 +144,28 @@ public class MainActivity extends Activity {
         runOnUiThread(new Runnable() {
             @Override public void run() { if (web != null) web.evaluateJavascript("window.__ttsDone && window.__ttsDone('" + safe + "')", null); }
         });
+    }
+
+    /** Run a line of script in the page, from any thread. */
+    void js(final String code) {
+        runOnUiThread(new Runnable() { @Override public void run() { if (web != null) web.evaluateJavascript(code, null); } });
+    }
+
+    private void saved(boolean ok, String where) { js("window.__pdfSaved&&window.__pdfSaved(" + ok + "," + Ear.quote(where) + ")"); }
+
+    @Override
+    protected void onActivityResult(int code, int result, Intent data) {
+        if (code != REQ_SAVE) { super.onActivityResult(code, result, data); return; }
+        byte[] b = unsaved;
+        unsaved = null;
+        Uri u = result == RESULT_OK && data != null ? data.getData() : null;
+        if (u == null || b == null) return;      // no folder picked: nothing to report
+        try {
+            OutputStream o = getContentResolver().openOutputStream(u);
+            try { o.write(b); } finally { o.close(); }
+            lastFile = u;
+            saved(true, "the folder you picked");
+        } catch (Exception e) { saved(false, ""); }
     }
 
     private void openExternal(String url) {
@@ -163,6 +200,7 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         if (code == REQ_NOTIFY) permResult();
+        if (code == Ear.REQ_MIC && ear != null) ear.permission(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
     }
 
     /** Tells the page whether notes can show now. */
@@ -216,6 +254,42 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() { @Override public void run() { requestNotify(); } });
         }
         @JavascriptInterface public boolean testNotify(String slot) { return Reminders.post(MainActivity.this, Reminders.slotIndex(slot)); }
+        /** Save a report: straight into Downloads on Android 10 and later, through the system's "Save to" screen before that. */
+        @JavascriptInterface public void savePdf(final String name, String base64) {
+            final byte[] b;
+            try { b = Base64.decode(base64, Base64.DEFAULT); } catch (Exception e) { saved(false, ""); return; }
+            if (Build.VERSION.SDK_INT >= 29) {
+                try { lastFile = Downloads29.save(MainActivity.this, name, PDF, b); saved(true, "Downloads"); } catch (Exception e) { saved(false, ""); }
+                return;
+            }
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    unsaved = b;
+                    try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(PDF).putExtra(Intent.EXTRA_TITLE, name), REQ_SAVE); }
+                    catch (Exception e) { unsaved = null; saved(false, ""); }
+                }
+            });
+        }
+        /** Open or share the report saved last. */
+        @JavascriptInterface public void openFile(final boolean share) {
+            final Uri u = lastFile;
+            if (u == null) return;
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    Intent i = share ? new Intent(Intent.ACTION_SEND).setType(PDF).putExtra(Intent.EXTRA_STREAM, u) : new Intent(Intent.ACTION_VIEW).setDataAndType(u, PDF);
+                    i.setClipData(ClipData.newRawUri("", u));
+                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    try { startActivity(share ? Intent.createChooser(i, null) : i); }
+                    catch (Exception e) { Toast.makeText(MainActivity.this, "No app on this phone opens PDF files. The report is in Downloads.", Toast.LENGTH_LONG).show(); }
+                }
+            });
+        }
+        @JavascriptInterface public void copy(String text) { clipboard.setPrimaryClip(ClipData.newPlainText("JLPT Cheat Codes", text == null ? "" : text)); }
+        @JavascriptInterface public String clip() {
+            ClipData c = clipboard.getPrimaryClip();
+            CharSequence t = c == null || c.getItemCount() == 0 ? null : c.getItemAt(0).getText();
+            return t == null ? "" : t.toString();
+        }
         @JavascriptInterface public void setBars(final String color, final boolean light) {
             runOnUiThread(new Runnable() {
                 @Override public void run() { try { applyBars(Color.parseColor(color.trim()), light); } catch (Exception e) { } }
@@ -227,6 +301,7 @@ public class MainActivity extends Activity {
         if (web != null) web.evaluateJavascript("window.__flush && window.__flush()", null);
         super.onPause();
         if (tts != null) tts.stop();
+        if (ear != null) ear.halt();
         if (web != null) web.onPause();
     }
     @Override protected void onResume() {
@@ -236,6 +311,7 @@ public class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         if (tts != null) { tts.stop(); tts.shutdown(); tts = null; }
+        if (ear != null) ear.close();
         if (web != null) { root.removeView(web); web.destroy(); web = null; }
         super.onDestroy();
     }

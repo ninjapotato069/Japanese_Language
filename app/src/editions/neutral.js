@@ -120,7 +120,7 @@ const ED = {
 const NOTIFY = {
   title: 'Daily reminders',
   channel: 'Daily study reminders',
-  glyph: '合', color: '#E0A800',
+  glyph: '合', color: '#D4212A',
   names: () => [],
   ask: { eyebrow: 'Reminders', title: 'Want daily reminders?',
     body: 'A good-morning note, an evening nudge if today’s session is still waiting, and a good-night check before bed.',

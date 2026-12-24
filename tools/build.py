@@ -25,6 +25,8 @@ GRIM = re.compile('自殺|セックス|死刑|死ぬ覚悟|死んでいた|悲�
 MISFIT = {'うん': '', 'あ': '', 'それに': '', 'すると': '', 'なお': '', 'そこで': '', '何で': '', 'マイク': '', 'それと': '', 'ばね': '', 'いかに': '', 'ヤング': '',
           'グレー': '', 'さも': '', 'はまる': '', 'もてる': '', 'とって': '', 'だと': '', 'こう': '行こう', '様': '本当に様', 'ビル': 'トムもビル', 'ベル': 'ベル氏',
           'それで': 'それで(?:した|は)', 'と': 'とる', 'ほっと': 'ほっとき', 'うんと': 'うんと言', 'まして': '(?:あり|会い)まして'}
+# shown by "Check for updates" in the installed app, before the download link
+UPDATE_NOTE = 'It installs as a new app with a yellow icon, next to this one. Tap “Copy progress code” here first, then paste it in the new app under Settings. Remove this app only after that.'
 SEARCH = ('A Japanese study app for the JLPT and NAT-TEST, levels N5 to N1. It plans every day until the exam, teaches kana, kanji with stroke order, words '
           'and grammar, reviews them with spaced repetition, and has mock papers, listening drills, cheat sheets with a red sheet and speaking practice. '
           'White paper with a yellow highlighter by day, a green blackboard by night.')
@@ -70,6 +72,8 @@ def build():
             if w.get('x'):
                 bad = MISFIT.get(w['k'] or w['r'])
                 w['x'] = [x for x in w['x'] if not GRIM.search(pack['sent'][x[0]][0]) and (bad is None or not re.search(bad, pack['sent'][x[0]][0]))]
+                if not w['x']:
+                    del w['x']
             fix = fixes.get(lv, {}).get(w['k'] or w['r'])
             w['m'] = fix or tidy_gloss(w['m'])
             w.pop('h', None); w.pop('s', None)      # look-alike kanji and synonyms: the papers are hand-written now
@@ -109,16 +113,21 @@ def build():
     www = ROOT / 'android' / 'apkdir' / 'assets' / 'www'
     www.mkdir(parents=True, exist_ok=True)
     (www / 'index.html').write_text(full('', fontcss))
+    # the outlines for PDF reports: loaded only when someone saves one
+    pdffont = (APP / 'fonts' / 'pdffont.js').read_text()
+    for d in (www, ROOT / 'dist', ROOT / 'docs'):
+        d.mkdir(exist_ok=True)
+        (d / 'pdffont.js').write_text(pdffont)
     pwa_head = ('<meta name="theme-color" content="#FFE600"><link rel="manifest" href="manifest.webmanifest">'
                 '<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png">' + FONTS)
     pwa_tail = "<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>\n"
     docs = ROOT / 'docs'
     docs.mkdir(exist_ok=True)
     (docs / 'index.html').write_text(full(pwa_head, '', pwa_tail))
-    (docs / 'version.json').write_text(json.dumps({'version': version, 'apk': f'releases/JLPT-Cheat-Codes-v{version}.apk', 'notes': 'See CHANGELOG.md'}, indent=1) + '\n')
+    (docs / 'version.json').write_text(json.dumps({'version': version, 'apk': f'releases/JLPT-Cheat-Codes-v{version}.apk', 'notes': UPDATE_NOTE}, indent=1, ensure_ascii=False) + '\n')
     sw = (APP / 'shell' / 'sw.js').read_text().replace('__VERSION__', version)
     (docs / 'sw.js').write_text(sw)
-    hook = ('window.__T={recordAttempt:recordAttempt,reportPDF:reportPDF,latestThree:latestThree,predict:predict,go:go,tab:tab,swap:swap,back:back,model:model,render:render,get S(){return S},set S(v){S=v},LESSONS:LESSONS,GAMES:GAMES,TTS:TTS,'
+    hook = ('window.__T={INK:INK,CLAUDE:CLAUDE,restoreProgress:restoreProgress,attemptOf:attemptOf,partsOf:partsOf,recordAttempt:recordAttempt,reportPDF:reportPDF,latestThree:latestThree,predict:predict,go:go,tab:tab,swap:swap,back:back,model:model,render:render,get S(){return S},set S(v){S=v},LESSONS:LESSONS,GAMES:GAMES,TTS:TTS,'
             'genPlan:genPlan,todaySession:todaySession,planOrder:planOrder,sessionPop:sessionPop,streakPop:streakPop,paperPassPop:paperPassPop,'
             'helloSheet:helloSheet,pepTalk:pepTalk,PEP:PEP,checkSession:checkSession,NOTIFY:NOTIFY,Notify:Notify,ED:ED,EDITION:EDITION,notifyAsk:notifyAsk,'
             'LV:LV,PAPERS:PAPERS,ITEMS:ITEMS,VOCAB:VOCAB,KANJI:KANJI,GRAMMAR:GRAMMAR,testQs:testQs,qFor:qFor,setLevel:setLevel,mergeStates:mergeStates,switchLevelState:switchLevelState,TALK:TALK,FREQ:FREQ,VIEWS:VIEWS,VSET:VSET,DECK:DECK,qFreq:qFreq,ITEM:ITEM,dueKeys:dueKeys,INK:INK,Glyph:Glyph,WritePad:WritePad,strokeOk:strokeOk,toKana:toKana,soundOf:soundOf,heardScore:heardScore,srsGrade:srsGrade,srsAdd:srsAdd,srsDue:srsDue,dueSoonest:dueSoonest,rb:rb,bare:bare,jx:jx,find5:find5,WORDS:WORDS,dropOldPapers:dropOldPapers,PAPERPLAN:PAPERPLAN,EXAMS:EXAMS,examInfo:examInfo,daySteps:daySteps,CLAUDE:CLAUDE,Hear:Hear,TYPES:TYPES,setS:x=>{S=x;}};')

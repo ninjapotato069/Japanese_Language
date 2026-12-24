@@ -26,7 +26,7 @@ function setLevel(lv) {
   S.updated = Date.now();
   persist();
   if (typeof flushAll === 'function') { try { flushAll(); } catch (e) {} }
-  location.reload();
+  reopen();
 }
 
 /* seeded random numbers, so that paper 7 is the same paper every time it is opened */

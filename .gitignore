@@ -5,3 +5,6 @@ android/classes/
 __pycache__/
 android/apkdir/classes.dex
 android/apkdir/assets/www/index.html
+android/apkdir/assets/www/pdffont.js
+keys/
+*.keystore

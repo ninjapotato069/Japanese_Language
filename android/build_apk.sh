@@ -12,9 +12,9 @@ set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 APK_TOOLS="${APK_TOOLS:-/home/claude/apk/tools}"
-ANDROID_JAR="${ANDROID_JAR:-/home/claude/apk/dl36/android-36.jar}"
-KEYSTORE="${KEYSTORE:-/home/claude/apk/build/n5-release.jks}"
-KS_ALIAS="${KS_ALIAS:-n5}"
+ANDROID_JAR="${ANDROID_JAR:-/home/claude/apk/plat/android-36.jar}"
+KEYSTORE="${KEYSTORE:-/home/claude/apk/keys/jlpt-cheat-codes.jks}"
+KS_ALIAS="${KS_ALIAS:-jlpt}"
 : "${KS_PASS:?set KS_PASS to the keystore password}"
 KS_KEY_PASS="${KS_KEY_PASS:-$KS_PASS}"
 VERSION="$(grep -o "versionName: .*" "$HERE/apkdir/apktool.yml" | cut -d' ' -f2)"
@@ -23,7 +23,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 # Java: Java 8 bytecode against API 36, then dex
 mkdir -p "$WORK/classes"
-javac -nowarn -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$WORK/classes" "$HERE"/src/com/n5cheatcodes/app/*.java 2>&1 | grep -E "error" || true
+javac -nowarn -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$WORK/classes" "$HERE"/src/com/jlptcheatcodes/app/*.java 2>&1 | grep -E "error" || true
 (cd "$WORK/classes" && jar cf "$WORK/classes.jar" com)
 "$APK_TOOLS"/dex/dex-tools-*/d2j-jar2dex.sh -f -o "$WORK/classes.dex" "$WORK/classes.jar" 2>&1 | grep -iE "error|exception" || true
 

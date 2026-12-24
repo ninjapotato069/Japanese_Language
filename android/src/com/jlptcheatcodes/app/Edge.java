@@ -1,4 +1,4 @@
-package com.n5cheatcodes.app;
+package com.jlptcheatcodes.app;
 
 import android.graphics.Color;
 import android.graphics.Insets;

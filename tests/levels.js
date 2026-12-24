@@ -2,18 +2,19 @@
 // Run: node tests/levels.js   (after python3 tools/build.py)
 const { chromium } = require(process.env.PW || 'playwright');
 const path = require('path');
-const PAGE = 'file://' + path.resolve(__dirname, '..', 'dist', 'test.html');
+const serve = require('./serve'); let PAGE = '';
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.log('  FAIL ' + m); } else if (process.env.V) console.log('  pass ' + m); };
 
 (async () => {
+  PAGE = await serve();
   const browser = await chromium.launch();
   for (const lv of ['n5', 'n4', 'n3', 'n2', 'n1']) {
     const ctx = await browser.newContext({ viewport: { width: 393, height: 851 } });
     const page = await ctx.newPage();
     const errs = [];
     page.on('pageerror', e => errs.push(e.message));
-    await page.route('**/*', r => r.request().url().startsWith('file:') ? r.continue() : r.abort());
+    await page.route('**/*', r => r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort());
     await page.addInitScript(lv => {
       if (!localStorage.getItem('n5cc.v1')) localStorage.setItem('n5cc.v1', JSON.stringify({ v: 1, setup: true, created: '2026-11-01', updated: 5, xp: 10, set: { lv, love: false }, lv: { hello: '2099-01-01', st: 0, pp: {}, nAsk: 'x' } }));
     }, lv);
@@ -56,7 +57,7 @@ const ok = (c, m) => { if (!c) { fails++; console.log('  FAIL ' + m); } else if 
     ok(pap.badN === 0, lv + ' papers: ' + pap.n + ' questions, ' + pap.badN + ' bad ' + JSON.stringify(pap.bad));
     // every view opens without an error
     const params = await page.evaluate(() => { const L = __T.LESSONS; const by = k => (L.find(l => l.kind === k) || {}).id; return { lessons: ['kana', 'vocab', 'kanji', 'grammar', 'core'].map(by).filter(Boolean), deck: __T.VOCAB.decks[0].id, vset: Object.keys(__T.VSET)[0] }; });
-    const P0 = { deck: { id: params.deck }, vaultset: { id: params.vset }, drill: { type: 'kanji' } };
+    const P0 = { deck: { id: params.deck }, vaultset: { id: params.vset }, drill: { type: 'kanji' }, recess: { p: 1, full: 'jlpt', after: 2 }, dayresult: { p: 1, full: 'jlpt' } };
     const visits = info.views.filter(v => !/^(lesson|exam|result|paper|game)$/.test(v)).map(v => [v, P0[v] || {}]);
     params.lessons.forEach(id => visits.push(['lesson', { id }]));
     visits.push(['paper', { p: 1 }], ['exam', { p: 1, s: 1, mode: 'practice' }], ['exam', { p: 2, s: 2, mode: 'practice' }], ['exam', { p: 1, s: 3, mode: 'practice' }]);

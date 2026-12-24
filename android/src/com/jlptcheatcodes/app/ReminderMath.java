@@ -1,4 +1,4 @@
-package com.n5cheatcodes.app;
+package com.jlptcheatcodes.app;
 
 import java.util.Calendar;
 import java.util.Locale;

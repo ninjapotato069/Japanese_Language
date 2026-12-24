@@ -281,7 +281,11 @@ async function saveFile(name, bytes) {
   const a = h('a', { href: URL.createObjectURL(blob), download: name, hidden: true }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   return 'web';
 }
-window.__pdfSaved = (ok, where) => toast(ok ? 'Saved to ' + (where || 'Downloads') : 'Could not save the PDF. Check the free space on your phone.');
+window.__pdfSaved = (ok, where) => {
+  if (!ok) { toast('Could not save the PDF. Check the free space on your phone.'); return; }
+  if (!AndroidApp.openFile) { toast('Saved to ' + (where || 'Downloads')); return; }
+  sheet(close => [h('h2', {}, 'Report saved'), h('p', { style: 'margin:0' }, 'It is in ' + (where || 'Downloads') + '.'), h('div', { class: 'row' }, h('button', { class: 'btn pink', type: 'button', onclick: () => { close(); AndroidApp.openFile(false); } }, 'Open it'), h('button', { class: 'btn', type: 'button', onclick: () => { close(); AndroidApp.openFile(true); } }, 'Share'), h('button', { class: 'btn ghost', type: 'button', onclick: close }, 'Close'))]);
+};
 /* the button's sheet: which questions go in */
 function pdfSheet(list) {
   const miss = sum(list, a => model(a.P, a.sec).flat.filter(q => a.ans[q.k] !== q.a).length), all = sum(list, a => model(a.P, a.sec).flat.length);

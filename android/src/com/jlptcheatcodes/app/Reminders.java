@@ -1,4 +1,4 @@
-package com.n5cheatcodes.app;
+package com.jlptcheatcodes.app;
 
 import android.app.AlarmManager;
 import android.app.Notification;
@@ -141,7 +141,7 @@ final class Reminders {
         }
         b.setContentTitle(title).setContentText(body).setStyle(new Notification.BigTextStyle().bigText(body))
             .setAutoCancel(true).setShowWhen(true).setWhen(System.currentTimeMillis())
-            .setContentIntent(openApp(c, i)).setColor(color(cfg.optString("color", "#D63F6B")));
+            .setContentIntent(openApp(c, i)).setColor(color(cfg.optString("color", "#D4212A")));
         if (Build.VERSION.SDK_INT >= 23) b.setSmallIcon(Icon.createWithBitmap(glyph(cfg.optString("glyph", "合"))));
         else b.setSmallIcon(c.getApplicationInfo().icon);
         try {
@@ -181,7 +181,7 @@ final class Reminders {
     }
 
     static int color(String hex) {
-        try { return Color.parseColor(hex); } catch (Exception e) { return 0xFFD63F6B; }
+        try { return Color.parseColor(hex); } catch (Exception e) { return 0xFFD4212A; }
     }
 
     static String[] strings(JSONArray a) {

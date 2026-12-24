@@ -134,7 +134,7 @@ function updateRow() {
       const r = await fetch(UPDATE_URL, { cache: 'no-store' }), v = await r.json();
       if (v && v.version && newer(v.version, APP_VERSION)) {
         out.innerHTML = '';
-        out.append(h('b', {}, 'Version ' + v.version + ' is out. '), extLink('https://github.com/ninjapotato069/Japanese_Language/raw/main/' + v.apk, 'Download it'), ' and install it over this one. Your progress stays.');
+        out.append(h('b', {}, 'Version ' + v.version + ' is out. '), v.notes ? v.notes + ' ' : 'Install it over this one; your progress stays. ', extLink('https://github.com/ninjapotato069/Japanese_Language/raw/main/' + v.apk, 'Download it'));
       } else out.textContent = 'You have the latest version.';
     } catch (e) { out.innerHTML = ''; out.append('Could not check right now. ', extLink(RELEASES_URL, 'Open the releases page')); }
   } }, 'Check for updates');
@@ -200,7 +200,7 @@ function restoreProgress(text) {
   let s = null;
   try { s = JSON.parse(String(text).trim()); } catch (e) {}
   if (!s || s.v !== 1) { toast('That is not a progress code. Copy the whole code and try again.'); return; }
-  const put = () => { SHEETS.slice().forEach(cl => cl()); S = normalize(s); S.setup = true; S.lv.ver = APP_VERSION; S.resetAt = Date.now(); save(); if (levelOf(S) !== LV) { location.reload(); return; } applyTheme(); Notify.sync(); tab('home'); toast('Progress restored: ' + S.xp.toLocaleString('en') + ' XP'); };
+  const put = () => { SHEETS.slice().forEach(cl => cl()); S = normalize(s); S.setup = true; S.lv.ver = APP_VERSION; S.resetAt = Date.now(); save(); if (levelOf(S) !== LV) { reopen(); return; } applyTheme(); Notify.sync(); tab('home'); toast('Progress restored: ' + S.xp.toLocaleString('en') + ' XP'); };
   if (pristine()) put(); else confirmSheet('Replace the progress on this device?', 'The code holds ' + (s.xp || 0).toLocaleString('en') + ' XP. This device has ' + S.xp.toLocaleString('en') + ' XP.', 'Replace', put);
 }
 function moveSheet() {

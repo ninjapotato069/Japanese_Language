@@ -1,5 +1,5 @@
 {
  "version": "3.0.0",
  "apk": "releases/JLPT-Cheat-Codes-v3.0.0.apk",
- "notes": "See CHANGELOG.md"
+ "notes": "It installs as a new app with a yellow icon, next to this one. Tap “Copy progress code” here first, then paste it in the new app under Settings. Remove this app only after that."
 }

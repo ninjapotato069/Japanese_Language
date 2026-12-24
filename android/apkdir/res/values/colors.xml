@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="paper">#FFF3F5FA</color>
+    <color name="paper">#FFFFFFFF</color>
     <color name="card">#FFFFFFFF</color>
-    <color name="sheet">#FFD63F6B</color>
+    <color name="sheet">#FF111111</color>
+    <color name="icon">#FFFFE600</color>
 </resources>

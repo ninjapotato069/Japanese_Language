@@ -231,6 +231,8 @@ function persist() {
 }
 let S = loadLocal();
 // quiet saves (things the app does on its own, like planning today) never make this device's copy look newer than the synced one
+/* reload the page once the browser has had time to put the new state on disk: some browsers start the new page in another process, which can miss a write made in the same instant */
+function reopen() { persist(); setTimeout(() => location.reload(), 180); }
 function save(quiet) {
   if (!quiet) S.updated = Date.now();
   if (S.hist.length > 300) S.hist = S.hist.slice(-300);
@@ -296,7 +298,7 @@ const Cloud = {
         S = normalize(pristine() ? remote : mergeStates(S, remote));
         migrate();
         persist();
-        if (levelMismatch()) { location.reload(); return; }   // the synced copy is on another level: reopen at that level
+        if (levelMismatch()) { reopen(); return; }   // the synced copy is on another level: reopen at that level
         this.base = remote.updated || 0;
         if (JSON.stringify(S) !== before) { SHEETS.slice().forEach(cl => cl()); applyTheme(); TTS.pickVoice(); render(true); }
         if ((S.updated || 0) > this.base) this.queue(true);

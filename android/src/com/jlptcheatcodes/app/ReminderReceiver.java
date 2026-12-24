@@ -1,4 +1,4 @@
-package com.n5cheatcodes.app;
+package com.jlptcheatcodes.app;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -6,7 +6,7 @@ import android.content.Intent;
 
 /** Shows a daily note when its alarm fires, and puts all alarms back after a restart, an app update or a clock change. */
 public class ReminderReceiver extends BroadcastReceiver {
-    static final String FIRE = "com.n5cheatcodes.app.NOTE";
+    static final String FIRE = "com.jlptcheatcodes.app.NOTE";
 
     @Override
     public void onReceive(Context c, Intent it) {
