@@ -19,8 +19,8 @@ view('learn', 'learn', () => {
     row('読', 'Reading', READ_TYPES().length > 2 ? 'Short texts, passages and notices' : 'Short texts and passages', () => go('read')),
     n5 ? row('書', 'Writing', 'Stroke order: trace it, then write it from memory', () => go('write')) : null,
     row('暗', 'Cheat sheets', 'Tables to learn by heart, with the red sheet', () => go('vault')),
-    row('動', 'Verbs and adjectives', 'Every form of every ' + LVNAME + ' verb', () => go('verbs')),
-    row('数', 'Numbers, time and dates', 'Prices, clock times, counters', () => go('numbers')),
+    row('動', 'Verbs, adjectives', 'Every form of every ' + LVNAME + ' verb', () => go('verbs')),
+    row('数', 'Numbers and dates', 'Prices, clock times, counters', () => go('numbers')),
     row('助', 'Particles', n5 ? 'は が を に で decide half the grammar marks' : 'The 16 basic particles, for reference', () => go('particles')),
     row('遊', 'Games', 'One-minute drills', () => go('arcade')),
     due ? null : row('復', 'Review deck', 'Nothing due right now', () => go('review')))));
@@ -40,7 +40,7 @@ const DECK_NOTES = {
   naadj: 'な-adjectives take な before a noun (しずかな へや) and です / じゃ ありません at the end. きれい, きらい and ゆうめい look like い-adjectives but are な-adjectives.',
   katakana: 'Loanwords: sound out the katakana, then say it with an English accent. ー makes a long vowel: コーヒー = coffee.',
   question: 'Question words are tested head-on in listening. Know なに/なん, だれ, どこ, いつ, いくら, いくつ and どうして cold.',
-  time: 'Learn these in sets: きのう / きょう / あした, せんしゅう / こんしゅう / らいしゅう. The vault has the full tables.',
+  time: 'Learn these in sets: きのう / きょう / あした, せんしゅう / こんしゅう / らいしゅう. The cheat sheets have the full tables.',
   phrases: 'Set phrases are the whole of listening part 3 (what do you say?) and much of part 4 (quick reply). Say each one out loud.',
   adverbs: 'Some adverbs only go with negatives: あまり たべません (I don’t eat much), ぜんぜん わかりません (I don’t understand at all).',
   people: 'Family words have two sets: plain for your own family (はは), polite for someone else’s (おかあさん). See the Family cheat sheet.',
@@ -155,8 +155,8 @@ function adjExplorer() {
   return h('div', { class: 'card explore' }, h('h3', {}, 'Adjective lab'), sel, h('div', { class: 'table-wrap' }, tbl));
 }
 function particleTable() {
-  return h('div', { class: 'card stack' }, h('h3', {}, 'The 16 N5 particles'), h('div', { class: 'table-wrap' }, h('table', { class: 't' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Job'), h('th', {}, 'Example')),
-    CORE.PARTICLES.map(p => h('tr', {}, h('td', {}, h('b', { class: 'mid-ja' }, p[0]), h('div', { class: 'small mute' }, p[1])), h('td', { class: 'small' }, p[2]), h('td', {}, p[3], ' ', sayBtn(p[3].split('/')[0])))))));
+  return h('div', { class: 'card stack' }, h('h3', {}, 'The 16 N5 particles'), h('div', {}, CORE.PARTICLES.map(p => h('div', { class: 'prow' }, h('div', { class: 'pk' }, h('b', {}, p[0]), h('span', {}, p[1])),
+    h('div', { style: 'min-width:0' }, h('div', { class: 'small' }, p[2]), p[3].split('/').map(x => x.trim()).filter(Boolean).map(x => h('div', { class: 'gex' }, h('div', { class: 'jp grow' }, x), sayBtn(x))))))));
 }
 function underCore(L) {
   const sets = (L.sets || []).map(id => h('div', { class: 'card stack' }, h('h3', {}, VSET[id].title), h('p', { class: 'small mute', style: 'margin:0' }, VSET[id].why), vaultTable(VSET[id])));
@@ -164,8 +164,8 @@ function underCore(L) {
     case 'c-part': return [h('div', { class: 'note' }, 'Read the words right before and after the blank. Place where something happens → で. Place where something is, time, destination → に. Thing acted on → を.'), particleTable()];
     case 'c-num': return [h('div', { class: 'note' }, 'Big numbers are built left to right: 3,600 = さんぜん + ろっぴゃく. Only 300, 600, 800, 3,000 and 8,000 change their sound. 10,000 is one unit: いちまん.'), numExplorer(), sets];
     case 'c-time': return [h('div', { class: 'note' }, 'Hours: watch 4 よじ, 7 しちじ, 9 くじ. Minutes switch between ふん and ぷん: 1, 3, 4, 6, 8, 10 take ぷん. Half past is はん.'), timeExplorer(), sets];
-    case 'c-dates': return [h('div', { class: 'note' }, 'Days 1 to 10, 14, 20 and 24 are irregular (pink). Every other day is number + にち. Weekdays are the elements: 月 moon, 火 fire, 水 water, 木 tree, 金 gold, 土 earth, 日 sun.'), h('div', { class: 'card stack' }, h('h3', {}, 'Tap a date to hear it'), dateGrid()), sets];
-    case 'c-count': return [h('div', { class: 'note' }, 'Counters attach to the number. The sound changes (pink) follow a pattern: 1, 6, 8 and 10 double up with っ; with ほん/ひき/はい, 3 turns soft: さんぼん, さんびき, さんばい.'), counterCards()];
+    case 'c-dates': return [h('div', { class: 'note' }, 'Days 1 to 10, 14, 20 and 24 are irregular (highlighted). Every other day is number + にち. Weekdays are the elements: 月 moon, 火 fire, 水 water, 木 tree, 金 gold, 土 earth, 日 sun.'), h('div', { class: 'card stack' }, h('h3', {}, 'Tap a date to hear it'), dateGrid()), sets];
+    case 'c-count': return [h('div', { class: 'note' }, 'Counters attach to the number. The sound changes (highlighted) follow a pattern: 1, 6, 8 and 10 double up with っ; with ほん/ひき/はい, 3 turns soft: さんぼん, さんびき, さんばい.'), counterCards()];
     case 'c-verbs1': case 'c-verbs2': return [h('div', { class: 'note' }, L.id === 'c-verbs1' ? 'Find the group first, then the form follows. Group 1 swaps the final u-sound for an i-sound before ます (かう → かいます). Group 2 just drops る. する → します, くる → きます.' : 'Group 2 verbs drop る and add て. Group 1 verbs follow the song in the table: う・つ・る → って, む・ぶ・ぬ → んで, く → いて, ぐ → いで, す → して. た-form is the て-form with た/だ. The one exception: いく → いって.'), verbExplorer(), sets];
     case 'c-adj': return [h('div', { class: 'note' }, 'い-adjectives change their い: たかい → たかくない → たかかった. な-adjectives never change; the ending after them does: しずかです → しずかじゃ ありません → しずかでした.'), adjExplorer(), sets];
     default: return sets;
@@ -295,7 +295,7 @@ view('grammar', 'learn', p => {
 });
 view('numbers', 'learn', () => {
   const root = h('div', { class: 'stack' });
-  root.append(head('Numbers, time and dates', 'Listening is full of prices, times and dates. Learn the sound changes by heart.'));
+  root.append(head('Numbers and dates', 'Listening is full of prices, times and dates. Learn the sound changes by heart.'));
   if (LMAP['c-num']) root.append(lessonCard('Lessons', ['c-num', 'c-time', 'c-dates', 'c-count'].map(id => LMAP[id])));
   root.append(numExplorer(), timeExplorer(), h('div', { class: 'card stack' }, h('h2', {}, 'Dates'), dateGrid()), h('h2', {}, 'Counters'), counterCards());
   root.append(h('button', { class: 'btn pink block', type: 'button', onclick: () => go('game', { id: 'num' }) }, 'Play Number Ninja'));
@@ -303,7 +303,7 @@ view('numbers', 'learn', () => {
 });
 view('verbs', 'learn', () => {
   const root = h('div', { class: 'stack' });
-  root.append(head('Verbs and adjectives', 'Pick any ' + LVNAME + ' verb or adjective and see every form the test uses.'));
+  root.append(head('Verbs, adjectives', 'Pick any ' + LVNAME + ' verb or adjective and see every form the test uses.'));
   if (LMAP['c-verbs1']) root.append(lessonCard('Lessons', ['c-verbs1', 'c-verbs2', 'c-adj'].map(id => LMAP[id])));
   root.append(verbExplorer(), adjExplorer(), h('div', { class: 'card stack' }, h('h2', {}, VSET.te.title), vaultTable(VSET.te)));
   root.append(h('button', { class: 'btn pink block', type: 'button', onclick: () => go('game', { id: 'verb' }) }, 'Play Verb Forge'));

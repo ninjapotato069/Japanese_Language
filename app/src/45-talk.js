@@ -229,7 +229,7 @@ view('core', 'talk', () => {
   root.append(head('Core 1,000 words', 'Ranked by how often they are used. Twenty at a time: listen, say, check.'), coverageBand(coreCoverage()));
   for (let b = 0; b < coreBatches(); b++) {
     const keys = coreKeys(b), got = keys.filter(k => S.srs[k]).length, done = (tkPart('cb')[b] || 0) || got === keys.length;
-    list.append(h('button', { class: 'li', type: 'button', onclick: () => go('coreset', { b }) }, markEl(String(b * CORE_BATCH + 1), true), h('span', { class: 'body' }, h('b', { style: 'font:600 19px/1.4 var(--f-glyph)' }, FREQ.slice(b * CORE_BATCH, b * CORE_BATCH + 5).map(w => w.w).join('　')), got && !done ? h('span', {}, got + ' of ' + keys.length + ' learned') : null), h('span', { class: 'end' }, done ? Sumi() : ico('next'))));
+    list.append(h('button', { class: 'li', type: 'button', onclick: () => go('coreset', { b }) }, markEl(String(b * CORE_BATCH + 1), true), h('span', { class: 'body' }, h('b', { style: 'font:600 19px/1.4 var(--f-glyph)' }, FREQ.slice(b * CORE_BATCH, b * CORE_BATCH + 4).map(w => w.w).join('　')), got && !done ? h('span', {}, got + ' of ' + keys.length + ' learned') : null), h('span', { class: 'end' }, done ? Sumi() : ico('next'))));
   }
   root.append(list);
   return root;
@@ -309,7 +309,7 @@ view('tdrills', 'talk', () => {
 view('tdrill', 'talk', p => {
   const i = clamp(+p.i || 0, 0, TALK.drills.length - 1), d = TALK.drills[i], root = h('div', { class: 'stack' });
   root.append(head(frameJp(d)), Anticipate(shuffle(drillLines(d)).map(l => ({ cue: l.en, jp: l.jp })), { onDone: () => { tkPart('drl')[i] = 1; save(); return [i + 1 < TALK.drills.length ? h('button', { class: 'btn pink block', type: 'button', onclick: () => swap('tdrill', { i: i + 1 }) }, 'Next drill') : null, h('button', { class: 'btn ghost', type: 'button', onclick: () => back() }, 'All drills')]; } }));
-  root.append(h('details', { class: 'card' }, h('summary', {}, 'All five sentences, hands-free'), ShadowPlayer(drillLines(d))));
+  root.append(h('details', { class: 'card' }, h('summary', {}, 'Hear them all, hands-free'), ShadowPlayer(drillLines(d))));
   return root;
 }, FOCUS);
 const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -421,7 +421,7 @@ view('talkdaily', 'talk', p => {
   function finish() {
     const d = dayRec();
     dots.querySelectorAll('li').forEach(li => { li.classList.remove('on'); li.classList.add('ok'); });
-    if (!d.tk) { d.tk = 1; gainXP(15); save(); toast('Talk workout done · +15 XP', 'xp'); checkSession(); }
+    if (!d.tk) { d.tk = 1; gainXP(15); save(); toast('Speaking workout done. +15 XP', 'xp'); checkSession(); }
   }
   run(0);
   return root;

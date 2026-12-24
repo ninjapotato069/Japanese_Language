@@ -218,7 +218,7 @@ window.CORE = (function () {
   const CODES = [
     ["Kana in 8 days, then never again", "Everything else sits on kana. Learn hiragana in 4 days and katakana in 4. Don't learn romaji spellings of words; read kana from day one."],
     ["Vocabulary is the big lever", "Words decide vocabulary questions, most grammar blanks, all reading and all listening. Fifteen to twenty-five new words a day with spaced reviews beats long weekend sessions."],
-    ["Learn kanji inside words", "There are only about 100. Learn 日曜日, 一人, 三日 as words with readings. Skip stroke order: the test never asks you to write."],
+    ["Learn kanji inside words", "There are only about 100. Learn 日曜日, 一人, 三日 as words with readings. The test never asks you to write, but ten minutes with the writing pad stops look-alikes from tripping you."],
     ["Grammar: patterns, not theory", "75 patterns cover N5. Learn each as a template with two example sentences. Particles と で に を は が are half the grammar marks."],
     ["Pass maths: you only need 44%", "Pass = 80/180 overall, plus at least 38/120 in sections 1 and 2 together and 19/60 in listening. A safe target is 60% in each section."],
     ["Listening has its own minimum", "Fail listening (under 19/60) and you fail the test, whatever your total. Ten minutes of listening every day from week 2."],
@@ -228,9 +228,9 @@ window.CORE = (function () {
     ["Small daily beats big weekly", "30 to 45 focused minutes a day, every day, is the minimum-effort route. The streak counter is there to keep you honest."]
   ];
   const SECTIONS = [
-    ["Vocabulary · 20 min · 21 questions", ["Part 1 kanji reading: watch for small っ, long vowels and the special dates/counters.", "Part 2 writing: check every stroke of similar kanji and katakana (シ/ツ, ソ/ン).", "Part 3 context: read the whole sentence, the answer is usually a collocation.", "Part 4 paraphrase: translate the underlined sentence in your head, then find its twin."]],
-    ["Grammar & reading · 40 min · 22 questions", ["Grammar part 1: look at the words right before and after the blank first.", "Part 2 (★): build the full sentence on scrap paper, then pick the ★ piece.", "Part 3 passage: read the sentence before and after each box.", "Reading: read the question first, then hunt for the answer in the text. Information search (part 6): only read the rows the question needs."]],
-    ["Listening · 30 min · 24 questions", ["Parts 1-2: read the printed options before the talk starts; listen for changes of plan: でも, じゃあ, 〜では なくて.", "Part 3: choose what the arrow person SAYS (requests ください, offers ましょうか, greetings).", "Part 4: quick replies; trust your first instinct and move on.", "You cannot replay audio in the real test: practise in Exam mode with one play only."]]
+    ["Vocabulary: 21 questions in 20 minutes", ["Part 1 kanji reading: watch for small っ, long vowels and the special dates/counters.", "Part 2 writing: check every stroke of similar kanji and katakana (シ/ツ, ソ/ン).", "Part 3 context: read the whole sentence, the answer is usually a collocation.", "Part 4 paraphrase: translate the underlined sentence in your head, then find its twin."]],
+    ["Grammar and reading: 22 questions in 40 minutes", ["Grammar part 1: look at the words right before and after the blank first.", "Part 2 (★): build the full sentence on scrap paper, then pick the ★ piece.", "Part 3 passage: read the sentence before and after each box.", "Reading: read the question first, then hunt for the answer in the text. Information search (part 6): only read the rows the question needs."]],
+    ["Listening: 24 questions in 30 minutes", ["Parts 1-2: read the printed options before the talk starts; listen for changes of plan: でも, じゃあ, 〜では なくて.", "Part 3: choose what the arrow person SAYS (requests ください, offers ましょうか, greetings).", "Part 4: quick replies; trust your first instinct and move on.", "You cannot replay audio in the real test: practise in Exam mode with one play only."]]
   ];
   return { num, minutes, time, HOUR, DAYS, MONTHS, WEEK, COUNTERS, conj, teStem, FORMS, adj, PARTICLES, PDRILL, VAULT, CODES, SECTIONS };
 })();

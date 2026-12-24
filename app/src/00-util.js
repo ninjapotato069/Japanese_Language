@@ -524,7 +524,7 @@ function gainXP(n, quiet) {
   save();
   if (!quiet) { xpBuf += n; clearTimeout(xpTimer); xpTimer = setTimeout(() => { toast('+' + xpBuf + ' XP', 'xp'); xpBuf = 0; }, 350); }
   const lv = level();
-  if (lv.n > before) { setTimeout(() => { toast('Level ' + lv.n + ': ' + lv.jp + ' · ' + lv.en + (loveOn() ? ED.levelUp() : '')); celebrate(); SFX.win(); }, 500); }
+  if (lv.n > before) { setTimeout(() => { toast('Rank ' + lv.n + ': ' + lv.jp + ', ' + lv.en + (loveOn() ? ED.levelUp() : '')); celebrate(); SFX.win(); }, 500); }
   updateChips();
 }
 

@@ -82,14 +82,14 @@ GRAMMAR.forEach((u, i) => addL({ id: 'g-' + u.id, kind: 'grammar', unit: u, stre
   sub: plural(u.points.length, 'pattern'), mark: u.kanji, items: u.points.map((p, j) => 'g:' + u.id + ':' + j), min: 8 + u.points.length * 2 }));
 [['c-part', 'Particles', 'は が を に で へ と も の や から まで', '助', 0.03, { parts: true }],
  ['c-num', 'Numbers to 99,999', 'Prices and the sound changes', '数', 0.09, { sets: ['nums'], gen: 'num' }],
- ['c-kosoado', 'こそあど and question words', 'これ それ あれ どれ · なに だれ どこ', '何', 0.15, { sets: ['kosoado', 'qwords'] }],
+ ['c-kosoado', 'こそあど and question words', 'これ それ あれ どれ, なに だれ どこ', '何', 0.15, { sets: ['kosoado', 'qwords'] }],
  ['c-time', 'Telling the time', 'よじ, くじ, ろっぷん, はん', '時', 0.21, { sets: ['time'], gen: 'time' }],
  ['c-verbs1', 'Verb groups and ます forms', 'ます ません ました ませんでした ましょう たい', '動', 0.27, { sets: ['groups', 'masu'], gen: 'verb', forms: ['masu', 'masen', 'mashita', 'masendeshita', 'mashou', 'tai'] }],
  ['c-adj', 'Adjective endings', 'い and な adjectives in every tense', '形', 0.36, { sets: ['adj'], gen: 'adj' }],
  ['c-dates', 'Dates, months and weekdays', 'ついたち, はつか, らいしゅう', '日', 0.44, { sets: ['dates', 'months', 'timewords'], gen: 'date' }],
  ['c-verbs2', 'て, た and ない forms', 'The て-form song and plain forms', 'て', 0.49, { sets: ['te'], gen: 'verb', forms: ['te', 'ta', 'nai', 'nakatta'] }],
  ['c-count', 'Counters', '本 枚 人 つ 回 階 and their sound changes', '本', 0.6, { counters: true, gen: 'count' }],
- ['c-family', 'Family and position words', 'ちち or おとうさん · うえ した なか', '家', 0.7, { sets: ['family', 'position'] }],
+ ['c-family', 'Family and position words', 'ちち or おとうさん, うえ した なか', '家', 0.7, { sets: ['family', 'position'] }],
  ['c-instr', 'Read the test instructions', 'Know every instruction before exam day', '試', 0.9, { sets: ['instructions'] }]
 ].filter(() => LV === 'n5').forEach(c => {
   const x = c[5], items = [];

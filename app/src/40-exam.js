@@ -348,13 +348,14 @@ view('result', 'mocks', p => {
 /* ---------- exam day: a whole paper in one sitting, in the order and with the breaks of the real thing ----------
    The NAT-TEST puts listening second. Its times come from the official December 2026 timetable (5Q and 4Q start with reception at 9:00 and 13:00);
    on papers shorter than the real exam the sections are shorter too, but the order and the breaks stay. */
-const DAY = { jlpt: { name: 'JLPT order', order: [1, 2, 3], gaps: [10, 15] }, nat: { name: 'NAT-TEST order', order: [1, 3, 2], gaps: [15, 20] } };
+const TWOSIT = LVN <= 2;      // N2 and N1: vocabulary, grammar and reading are one sitting, then listening
+const DAY = TWOSIT ? { jlpt: { order: [1, 2, 3], gaps: [0, 20] }, nat: { order: [1, 2, 3], gaps: [0, 15] } } : { jlpt: { order: [1, 2, 3], gaps: [10, 15] }, nat: { order: [1, 3, 2], gaps: [15, 20] } };
 const dayOf = f => DAY[f === 'nat' ? 'nat' : 'jlpt'];
 function daySteps(full, P, after) { const o = dayOf(full).order, i = o.indexOf(after); return i >= 0 && i < 2 ? { next: o[i + 1], gap: dayOf(full).gaps[i] } : null; }
 function timetable(kind, curSec) {
-  const D = dayOf(kind), rows = []; let t = 10 * 60 + (kind === 'nat' && LVN % 2 === 0 ? 240 : 0);
+  const D = dayOf(kind), rows = []; let t = (kind === 'nat' && LVN !== 3 && LVN !== 5 ? 14 : 10) * 60;      // 1Q, 2Q and 4Q sit in the afternoon
   const at = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
-  D.order.forEach((s, i) => { rows.push(['x', at(t), SECSHORT[s], SEC[s][2] + ' min', s]); t += SEC[s][2]; if (i < 2) { rows.push(['', at(t), 'Break', D.gaps[i] + ' min']); t += D.gaps[i]; } });
+  D.order.forEach((s, i) => { rows.push(['x', at(t), SECSHORT[s], SEC[s][2] + ' min', s]); t += SEC[s][2]; if (i < 2 && D.gaps[i]) { rows.push(['', at(t), 'Break', D.gaps[i] + ' min']); t += D.gaps[i]; } });
   rows.push(['', at(t), 'Pencils down', '']);
   return h('div', { class: 'tt' }, rows.map(r => h('div', { class: r[0] + (r[4] && r[4] === curSec ? ' cur' : '') }, h('span', { class: 'num' }, r[1]), h('span', {}, r[2]), h('span', { class: 'num' }, r[3]))));
 }
@@ -362,14 +363,15 @@ view('examday', 'mocks', p => {
   const kind = p.k || (/^nat/.test(S.set.exam) ? 'nat' : 'jlpt'), root = h('div', { class: 'stack' });
   const fresh = PAPERS.map((x, i) => i + 1).filter(P => ![1, 2, 3].some(s => mockDone(P, s))), P = +p.p || fresh[0] || 1, mins = sum([1, 2, 3], s => SEC[s][2]);
   root.append(head('Exam day', 'A whole paper in one sitting, with real breaks and no scores until the end.'), seg([['jlpt', 'JLPT'], ['nat', 'NAT-TEST']], kind, k => swap('examday', { k, p: p.p })), timetable(kind),
-    h('p', { style: 'margin:0' }, kind === 'nat' ? 'The NAT-TEST puts listening second, before grammar and reading. Practise that switch.' : 'The JLPT puts listening last, when you are most tired. Keep some focus for it.'),
-    h('p', { class: 'small mute', style: 'margin:0' }, 'Paper ' + P + ', ' + mins + ' minutes of exam time.' + (kind === 'nat' ? ' Order and breaks follow the official December 2026 timetable.' : ' Break lengths differ from one test centre to another.')),
+    h('p', { style: 'margin:0' }, TWOSIT ? 'Vocabulary, grammar and reading run together with no break. Watch the clock: reading carries the most marks.' : kind === 'nat' ? 'The NAT-TEST puts listening second, before grammar and reading. Practise that switch.' : 'The JLPT puts listening last, when you are most tired. Keep some focus for it.'),
+    h('p', { class: 'small mute', style: 'margin:0' }, 'Paper ' + P + ', ' + mins + ' minutes of exam time.' + (kind === 'nat' ? ' Order and breaks follow the official December 2026 timetable.' : ' Start times and breaks differ from one test centre to another.')),
     h('button', { class: 'btn pink block', type: 'button', onclick: () => { [1, 2, 3].forEach(s => { delete S.drafts[P + '-' + s]; }); save(); go('exam', { p: P, s: 1, mode: 'exam', full: kind, fresh: 1 }); } }, 'Start paper ' + P), h('div', { class: 'list' }, row('当', 'Exam-day script', 'What to pack and how to pace yourself', () => go('script'))));
   return root;
 });
 view('recess', 'mocks', p => {
   const nx = daySteps(p.full, +p.p, +p.after), root = h('div', { class: 'result' });
   if (!nx) { later(0, () => swap('dayresult', { p: p.p }), root); return root; }
+  if (!nx.gap) { later(0, () => swap('exam', { p: p.p, s: nx.next, mode: 'exam', full: p.full, fresh: 1 }), root); return root; }
   const end = Date.now() + nx.gap * 60e3, clock = h('div', { class: 'score' }, mmss(nx.gap * 60)), start = () => swap('exam', { p: p.p, s: nx.next, mode: 'exam', full: p.full, fresh: 1 });
   head('Break');
   root.append(h('h2', {}, 'きゅうけい'), clock, h('p', { style: 'margin:0' }, 'Next: ' + SECSHORT[nx.next].toLowerCase() + ', ' + SEC[nx.next][2] + ' minutes.'), timetable(p.full, nx.next), h('p', { class: 'mute', style: 'margin:0' }, 'Stand up, drink some water, look at something far away.'), h('button', { class: 'btn pink block', type: 'button', onclick: start }, 'Start the next section now'));
@@ -398,11 +400,11 @@ view('paper', 'mocks', p => {
   kid(root, paperTotal(P));
   [1, 2, 3].forEach(s => {
     const m = model(P, s), r = S.mocks[P] && S.mocks[P][s];
-    root.append(h('div', { class: 'card stack', style: 'gap:10px' }, h('div', { class: 'sechead' }, h('h2', {}, SECSHORT[s]), secStatus(P, s)), h('div', { class: 'small mute' }, m.flat.length + ' questions, ' + SEC[s][2] + ' minutes' + (r && r.n > 1 ? '. Best ' + fmtPts(r.b) : '')),
+    root.append(h('div', { class: 'card stack', style: 'gap:10px' }, h('div', { class: 'sechead' }, h('h2', {}, SECSHORT[s]), secStatus(P, s)), h('div', { class: 'small mute' }, m.flat.length + ' questions' + (r && r.n > 1 ? '. Best ' + fmtPts(r.b) : '')),
       h('div', { class: 'row' }, h('button', { class: 'btn primary small', type: 'button', onclick: () => go('exam', { p: P, s, mode: 'exam' }) }, 'Exam mode'), h('button', { class: 'btn small', type: 'button', onclick: () => go('exam', { p: P, s, mode: 'practice' }) }, 'Practise'),
         r ? h('button', { class: 'btn small ghost', type: 'button', onclick: () => go('result', { p: P, s }) }, 'Last result') : null)));
   });
-  root.append(h('button', { class: 'btn block', type: 'button', onclick: () => go('examday', { p: P }) }, 'Take the whole paper as an exam day'));
+  root.append(h('button', { class: 'btn block', type: 'button', onclick: () => go('examday', { p: P }) }, 'Take it all as an exam day'));
   return root;
 });
 const DRILL_TYPES = ['kanji', 'hyoki', 'goi', 'bunmyaku', 'iikae', 'yoho', 'bunpo', 'kumitate', 'bunsho'];

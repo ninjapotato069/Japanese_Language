@@ -104,13 +104,13 @@ def talk():
         if s.startswith('='):
             c = cells(s[1:])
             if sec == 'islands':
-                cur = {'id': c[0], 'title': c[1], 'why': c[2], 'slots': [], 'lines': []}
+                cur = {'id': c[0], 'title': c[1], 'why': c[2], 'mark': c[3], 'slots': [], 'lines': []}
             elif sec == 'tactics':
-                cur = {'id': c[0], 'title': c[1], 'why': c[2], 'lines': []}
+                cur = {'id': c[0], 'title': c[1], 'why': c[2], 'mark': c[3], 'lines': []}
             elif sec == 'drills':
                 cur = {'f': c[0], 'en': c[1], 'subs': []}
             elif sec == 'missions':
-                cur = {'id': c[0], 'title': c[1], 'set': c[2], 'lv': int(c[3]), 'lines': []}
+                cur = {'id': c[0], 'title': c[1], 'set': c[2], 'lv': int(c[3]), 'mark': c[4], 'lines': []}
             T[sec].append(cur)
             continue
         if cur is None:
