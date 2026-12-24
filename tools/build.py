@@ -119,7 +119,9 @@ def build():
         d.mkdir(exist_ok=True)
         (d / 'pdffont.js').write_text(pdffont)
     pwa_head = ('<meta name="theme-color" content="#FFE600"><link rel="manifest" href="manifest.webmanifest">'
-                '<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png">' + FONTS)
+                '<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png">' + FONTS
+                # installed on an iPhone, the page also covers the strip under the clock (claude.ai adds the same padding itself)
+                + '<style>:root{box-sizing:border-box;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}</style>')
     pwa_tail = "<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>\n"
     docs = ROOT / 'docs'
     docs.mkdir(exist_ok=True)
