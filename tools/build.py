@@ -58,8 +58,9 @@ def build():
         pack['exam'] = content['exam'][lv]
         levels[lv] = pack
     strokes = json.loads((DATA / 'levels' / 'strokes.json').read_text())
+    words = json.loads((DATA / 'levels' / 'words.json').read_text())
     freq = json.loads((DATA / 'levels' / 'freq.json').read_text())
-    extra = 'window.LEVELS=' + jdump(levels) + ';\nwindow.TALK=' + jdump(content['talk']) + ';\nwindow.FREQ=' + jdump(freq) + ';\nwindow.STROKES=' + jdump(strokes) + ';'
+    extra = 'window.LEVELS=' + jdump(levels) + ';\nwindow.TALK=' + jdump(content['talk']) + ';\nwindow.FREQ=' + jdump(freq) + ';\nwindow.STROKES=' + jdump(strokes) + ';\nwindow.WORDS=' + jdump(words) + ';'
     fontcss = (APP / 'fonts' / 'fonts.css').read_text() if (APP / 'fonts' / 'fonts.css').exists() else ''
     app = app_js()
     version = re.search(r"APP_VERSION = '([^']+)'", app).group(1)
@@ -95,7 +96,7 @@ def build():
     hook = ('window.__T={go:go,tab:tab,swap:swap,back:back,model:model,render:render,get S(){return S},set S(v){S=v},LESSONS:LESSONS,GAMES:GAMES,TTS:TTS,'
             'genPlan:genPlan,todaySession:todaySession,planOrder:planOrder,sessionPop:sessionPop,streakPop:streakPop,paperPassPop:paperPassPop,'
             'helloSheet:helloSheet,pepTalk:pepTalk,PEP:PEP,checkSession:checkSession,NOTIFY:NOTIFY,Notify:Notify,ED:ED,EDITION:EDITION,notifyAsk:notifyAsk,'
-            'LV:LV,PAPERS:PAPERS,ITEMS:ITEMS,VOCAB:VOCAB,KANJI:KANJI,GRAMMAR:GRAMMAR,testQs:testQs,qFor:qFor,setLevel:setLevel,mergeStates:mergeStates,switchLevelState:switchLevelState,TALK:TALK,FREQ:FREQ,VIEWS:VIEWS,VSET:VSET,DECK:DECK,qFreq:qFreq,ITEM:ITEM,dueKeys:dueKeys,INK:INK,Glyph:Glyph,WritePad:WritePad,strokeOk:strokeOk,toKana:toKana,soundOf:soundOf,heardScore:heardScore,srsGrade:srsGrade,srsAdd:srsAdd,srsDue:srsDue,dueSoonest:dueSoonest,EXAMS:EXAMS,examInfo:examInfo,daySteps:daySteps,CLAUDE:CLAUDE,Hear:Hear,TYPES:TYPES,setS:x=>{S=x;}};')
+            'LV:LV,PAPERS:PAPERS,ITEMS:ITEMS,VOCAB:VOCAB,KANJI:KANJI,GRAMMAR:GRAMMAR,testQs:testQs,qFor:qFor,setLevel:setLevel,mergeStates:mergeStates,switchLevelState:switchLevelState,TALK:TALK,FREQ:FREQ,VIEWS:VIEWS,VSET:VSET,DECK:DECK,qFreq:qFreq,ITEM:ITEM,dueKeys:dueKeys,INK:INK,Glyph:Glyph,WritePad:WritePad,strokeOk:strokeOk,toKana:toKana,soundOf:soundOf,heardScore:heardScore,srsGrade:srsGrade,srsAdd:srsAdd,srsDue:srsDue,dueSoonest:dueSoonest,rb:rb,bare:bare,jx:jx,find5:find5,WORDS:WORDS,dropOldPapers:dropOldPapers,PAPERPLAN:PAPERPLAN,EXAMS:EXAMS,examInfo:examInfo,daySteps:daySteps,CLAUDE:CLAUDE,Hear:Hear,TYPES:TYPES,setS:x=>{S=x;}};')
     test = page.replace('\n})();</script>', '\n' + hook + '\n})();</script>').replace(FONTS, '<style>' + fontcss + '</style>')
     (ROOT / 'dist' / 'test.html').write_text(test)
     (ROOT / 'dist' / 'app.js').write_text(data + '\nwindow.PAPERS=' + pj + ';\n' + extra + '\n(function(){"use strict";\n' + app + '\n})();\n')

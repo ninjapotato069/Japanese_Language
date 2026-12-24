@@ -2,6 +2,9 @@
 """Parse the hand-written content in content/ into app/data/levels/content.json."""
 import json, pathlib, re, sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import jp      # furigana and look-up marks
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = ROOT / 'content'
 errors = []
@@ -16,6 +19,21 @@ def lines(path):
 
 def cells(s, sep='|'):
     return [c.strip() for c in s.split(sep)]
+
+
+def cut(marked, start, end):
+    """replace plain characters start..end of an annotated sentence with a blank"""
+    idx, k, i = [], 0, 0
+    while i < len(marked):
+        c = marked[i]
+        if c == '《':
+            i = marked.index('》', i) + 1; continue
+        idx.append(i); k += 1; i += 1
+    idx.append(len(marked))
+    a, z = idx[start], idx[end]
+    while a > 0 and marked[a - 1] == '》' and False:
+        a -= 1
+    return marked[:a] + '（　）' + marked[z:]
 
 
 def grammar(lv):
@@ -36,12 +54,17 @@ def grammar(lv):
             if len(c) != 5 or not m:
                 errors.append(f'{path.name}:{n}: need "sentence with {{answer}} | en | wrong | wrong | wrong"')
                 continue
-            ans = m.group(1)
-            opts = [ans] + c[2:]
+            opts = [m.group(1)] + c[2:]
             if len(set(opts)) != 4:
                 errors.append(f'{path.name}:{n}: duplicate options')
-            pt['ex'].append([c[0].replace('{', '').replace('}', ''), c[1]])
-            pt['q'].append([c[0][:m.start()] + '（　）' + c[0][m.end():], opts, 0])
+            full = c[0].replace('{', '').replace('}', '')
+            pt['ex'].append([jp.annotate(full, lv), c[1]])
+            shown = jp.annotate(full, lv, False)
+            q = cut(shown, m.start(), m.end() - 2)
+            want = c[0][:m.start()] + '（　）' + c[0][m.end():]
+            if jp.plain(q) != want:
+                errors.append(f'{path.name}:{n}: blank landed inside a reading: {q}')
+            pt['q'].append([q, [jp.annotate(o, lv, False) for o in opts], 0])
     for u in units:
         for p in u['points']:
             if len(p['ex']) < 1:
@@ -49,46 +72,102 @@ def grammar(lv):
     return units
 
 
+SECTIONS = ('kumi', 'bunsho', 'tanbun', 'chubun', 'joho', 'kadai', 'point', 'gaiyou', 'hatsuwa', 'sokuji', 'goi')
+
+
 def exam(lv):
     path = C / 'exam' / f'n{lv}.txt'
-    out = {'kumi': [], 'tanbun': [], 'chubun': [], 'sokuji': [], 'point': []}
-    sec = None
+    out = {k: [] for k in SECTIONS}
+    sec, seen = None, set()
+    R = lambda t: jp.annotate(t, lv, False)      # furigana only
+    W = lambda t: jp.annotate(t, lv)             # furigana and look-up marks
     for n, s in lines(path):
-        if s.startswith('['):
+        if s.startswith('[') and s.endswith(']'):
             sec = s.strip('[]')
+            if sec not in out:
+                errors.append(f'{path.name}:{n}: unknown section {sec}'); sec = None
+            continue
+        if not sec:
             continue
         where = f'{path.name}:{n}'
+        if s in seen:
+            errors.append(where + ': duplicate line')
+        seen.add(s)
+
+        def options(o, k=4):
+            if len(o) != k or len(set(o)) != k or not all(o):
+                errors.append(where + f': needs {k} different options: {o}')
+            return [R(x) for x in o]
         if sec == 'kumi':
             c = cells(s)
             if len(c) != 7:
-                errors.append(where + ': kumi needs 7 fields'); continue
-            out['kumi'].append({'pre': c[0], 'p': c[1:5], 'post': c[5], 'en': c[6]})
-        elif sec in ('tanbun', 'chubun'):
+                errors.append(where + f': kumi needs 7 fields, has {len(c)}'); continue
+            if len(set(c[1:5])) != 4:
+                errors.append(where + ': kumi pieces repeat')
+            out['kumi'].append({'pre': R(c[0]), 'p': [R(x) for x in c[1:5]], 'post': R(c[5]), 'en': c[6]})
+        elif sec in ('tanbun', 'chubun', 'bunsho'):
             parts = [x.strip() for x in s.split('||')]
-            text = [t for t in parts[0].split('／') if t]
+            text = [W(t.strip()) for t in parts[0].split('／') if t.strip()]
             qs = []
             for qp in parts[1:]:
                 c = cells(qp)
-                if len(c) != 6:
-                    errors.append(where + ': question needs "q | right | w | w | w | note"'); continue
-                qs.append({'q': c[0], 'o': c[1:5], 'w': c[5]})
+                if sec == 'bunsho':
+                    if len(c) != 5:
+                        errors.append(where + ': blank needs "right | w | w | w | note"'); continue
+                    qs.append({'o': options(c[:4]), 'w': c[4]})
+                else:
+                    if len(c) != 6:
+                        errors.append(where + f': question needs "q | right | w | w | w | note", has {len(c)}'); continue
+                    qs.append({'q': R(c[0]), 'o': options(c[1:5]), 'w': c[5]})
             if not qs:
                 errors.append(where + ': no questions'); continue
+            if sec == 'bunsho':
+                nums = re.findall(r'［(\d)］', parts[0])
+                if nums != [str(i + 1) for i in range(len(qs))]:
+                    errors.append(where + f': blanks {nums} do not match {len(qs)} questions')
             out[sec].append({'text': text, 'qs': qs})
+        elif sec == 'joho':
+            parts = [x.strip() for x in s.split('||')]
+            c = cells(parts[0])
+            if len(c) != 4:
+                errors.append(where + f': notice needs "title | lead | table | notes", has {len(c)}'); continue
+            table = [[W(re.sub(r'(?<=\d)，(?=\d)', ',', x.strip())) for x in re.split(r',(?!\d{3}(?!\d))', r)] for r in c[2].split(';')]
+            if len({len(r) for r in table}) != 1:
+                errors.append(where + f': table rows differ in length {[len(r) for r in table]}')
+            qs = []
+            for qp in parts[1:]:
+                q = cells(qp)
+                if len(q) != 6:
+                    errors.append(where + ': question needs 6 fields'); continue
+                qs.append({'q': R(q[0]), 'o': options(q[1:5]), 'w': q[5]})
+            out['joho'].append({'title': W(c[0]), 'lead': W(c[1]), 'table': table, 'notes': [W(x.strip()) for x in c[3].split('／') if x.strip()], 'qs': qs})
         elif sec == 'sokuji':
             c = cells(s)
-            if len(c) != 6:
-                errors.append(where + ': sokuji needs 6 fields'); continue
-            out['sokuji'].append({'spk': c[0], 'u': c[1], 'o': c[2:5], 'w': c[5]})
-        elif sec == 'point':
+            if len(c) != 6 or c[0] not in ('男', '女'):
+                errors.append(where + ': sokuji needs "男/女 | line | right | w | w | note"'); continue
+            out['sokuji'].append({'spk': c[0], 'u': W(c[1]), 'o': options(c[2:5], 3), 'w': c[5]})
+        elif sec == 'hatsuwa':
+            c = cells(s)
+            if len(c) != 5:
+                errors.append(where + ': hatsuwa needs "scene | right | w | w | note"'); continue
+            out['hatsuwa'].append({'scene': R(c[0]), 'o': options(c[1:4], 3), 'w': c[4]})
+        elif sec == 'goi':
+            c = cells(s)
+            m = re.search(r'\{(.+?)\}', c[0])
+            if len(c) != 6 or not m:
+                errors.append(where + ': goi needs "sentence with {answer} | en | w | w | w | note"'); continue
+            out['goi'].append({'s': c[0][:m.start()] + '（　）' + c[0][m.end():], 'o': options([m.group(1)] + c[2:5]), 'w': c[5] + '. ' + c[1]})
+        else:      # kadai, point, gaiyou
             c = cells(s)
             if len(c) != 8:
-                errors.append(where + ': point needs 8 fields'); continue
+                errors.append(where + f': {sec} needs 8 fields, has {len(c)}'); continue
             ls = []
             for l in c[2].split('／'):
                 sp, _, tx = l.partition(':')
-                ls.append([sp.strip(), tx.strip()])
-            out['point'].append({'set': c[0], 'q': c[1], 'lines': ls, 'o': c[3:7], 'w': c[7]})
+                if sp.strip() not in ('男', '女', '男A', '男B', '女A', '女B') or not tx:
+                    errors.append(where + f': bad speaker line {l[:20]}')
+                ls.append([sp.strip(), W(tx.strip())])
+            out[sec].append({'set': R(c[0]), 'q': R(c[1]), 'lines': ls, 'o': options(c[3:7]), 'w': c[7]})
     return out
 
 
@@ -147,10 +226,13 @@ def talk():
 out = {'grammar': {f'n{lv}': grammar(lv) for lv in (4, 3, 2, 1)}, 'exam': {f'n{lv}': exam(lv) for lv in (4, 3, 2, 1)}, 'talk': talk()}
 if errors:
     print('\n'.join(errors)); sys.exit(1)
-dst = ROOT / 'app' / 'data' / 'levels' / 'content.json'
-dst.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+DATA = ROOT / 'app' / 'data' / 'levels'
+(DATA / 'content.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+(DATA / 'words.json').write_text(json.dumps(dict(sorted(jp.WORDS.items())), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 for lv in ('n4', 'n3', 'n2', 'n1'):
     g, e = out['grammar'][lv], out['exam'][lv]
-    print(lv, 'grammar', sum(len(u['points']) for u in g), 'points /', sum(len(p['q']) for u in g for p in u['points']), 'items · exam', {k: len(v) for k, v in e.items()})
+    print(lv, 'grammar', sum(len(u['points']) for u in g), 'patterns,', sum(len(p['q']) for u in g for p in u['points']), 'questions; exam', {k: len(v) for k, v in e.items() if v})
 t = out['talk']
-print('talk', {k: len(v) for k, v in t.items()}, 'phrases', sum(len(x['lines']) for x in t['tactics']), 'drill lines', sum(len(x['subs']) for x in t['drills']), 'mission lines', sum(len(x['lines']) for x in t['missions']))
+print('talk', {k: len(v) for k, v in t.items()}, 'look-up words', len(jp.WORDS))
+if '--pairs' in sys.argv:      # every printed reading, for proofreading
+    print(' '.join(f'{k}={r}' for (k, r), n in sorted(jp.PAIRS.items())))

@@ -3,7 +3,7 @@
 # 〜ことができる | V-dictionary + ことができる | can do; it is possible to do | More formal than the potential form.
 このカードで買い物をする{ことができます}。 | You can shop with this card. | ものができます | ことをします | のがあります
 ここでは写真をとる{ことが}できません。 | You cannot take photos here. | ものが | ことに | のを
-# Potential form | group 1: u→e + る (書く→書ける) · group 2: られる · する→できる | can do | The object usually takes が.
+# Potential form | group 1: u→e + る (書く→書ける); group 2: られる; する→できる | can do | The object usually takes が.
 すみません、明日は用事があって{行けない}んです。 | Sorry, I have something on tomorrow and can't go. | 行かれて | 行こう | 行ける
 この漢字は難しくて、私には{読めません}。 | This kanji is hard; I can't read it. | 読みましょう | 読まれます | 読ませます
 # 〜(よ)うと思う | V-volitional + と思う | I think I will; I intend to | 〜と思っている = have been planning for a while.
@@ -41,7 +41,7 @@
 # 〜たら | V/A-た + ら | if; when (after something happens) | The most general conditional.
 駅に{着いたら}、電話してください。 | Please call me when you get to the station. | 着くと | 着けば | 着くなら
 雨が{降ったら}、試合は中止です。 | If it rains, the match is off. | 降って | 降るまで | 降りながら
-# 〜ば | V-ば · い-adj: ければ | if (condition for the result) |
+# 〜ば | V-ば; い-adj: ければ | if (condition for the result) |
 この薬を{飲めば}、すぐ治りますよ。 | If you take this medicine, you'll get better soon. | 飲んでも | 飲むのに | 飲むまで
 {安ければ}買いますが、高ければ買いません。 | If it's cheap I'll buy it; if it's expensive I won't. | 安くても | 安いのに | 安いまま
 # 〜と | V-dictionary + と | whenever; when (natural or automatic result) | Not used for requests or intentions.
@@ -50,17 +50,17 @@
 # 〜なら | plain form / N + なら | if it is the case that; as for | Used to give advice about what was just mentioned.
 日本料理を食べる{なら}、あの店がいいですよ。 | If you're going to eat Japanese food, that restaurant is good. | と | たら | ば
 A「温泉に行きたいんです。」B「温泉{なら}、箱根がいいですよ。」 | "I want to go to a hot spring." "For hot springs, Hakone is good." | でも | だけ | ので
-# 〜ても | V-て + も · い-adj: くても | even if; even though |
+# 〜ても | V-て + も; い-adj: くても | even if; even though |
 雨が{降っても}、出かけます。 | Even if it rains, I'll go out. | 降るので | 降るから | 降るように
 いくら{考えても}、答えがわかりません。 | However much I think, I don't know the answer. | 考えたら | 考えると | 考えれば
 # 〜のに | plain form + のに | although; even though (surprise or complaint) |
 約束をした{のに}、彼は来ませんでした。 | Even though he promised, he didn't come. | ので | から | ために
 三時間も待った{のに}、会えませんでした。 | I waited three whole hours, yet I couldn't meet them. | ので | ように | し
 == Passive, causative, respect | 受
-# Passive 〜(ら)れる | group 1: a-sound + れる · group 2: られる · する→される | be done (by に) | Often expresses being troubled by something.
+# Passive 〜(ら)れる | group 1: a-sound + れる; group 2: られる; する→される | be done (by に) | Often expresses being troubled by something.
 電車の中で、だれかに足を{ふまれました}。 | Someone stepped on my foot on the train. | ふみました | ふませました | ふめました
 私は先生に{ほめられました}。 | I was praised by my teacher. | ほめました | ほめさせました | ほめてあげました
-# Causative 〜(さ)せる | group 1: a-sound + せる · group 2: させる · する→させる | make or let someone do |
+# Causative 〜(さ)せる | group 1: a-sound + せる; group 2: させる; する→させる | make or let someone do |
 母は弟に「部屋をそうじしなさい」と言って、{そうじさせました}。 | Mother told my little brother to clean his room and made him do it. | そうじされていました | そうじできていました | そうじしてありました
 先生は学生に本を{読ませました}。 | The teacher had the students read a book. | 読まれました | 読めました | 読みたがりました
 # 〜(さ)せてください | V-causative て + ください | please let me do |
@@ -72,7 +72,7 @@ A「温泉に行きたいんです。」B「温泉{なら}、箱根がいいで�
 # Humble お〜する | お + V-ます stem + する | I (humbly) do for you |
 重そうですね。{お持ちします}。 | That looks heavy. Let me carry it for you. | お持ちになります | 持たれます | お持ちください
 後で、こちらから{お電話します}。 | I'll call you later. | お電話になります | 電話されます | お電話ください
-# Special honorifics | いらっしゃる (いる/行く/来る) · めしあがる (食べる) · おっしゃる (言う) · ごらんになる (見る) | respectful verbs |
+# Special honorifics | いらっしゃる (いる/行く/来る); めしあがる (食べる); おっしゃる (言う); ごらんになる (見る) | respectful verbs |
 どうぞ、たくさん{めしあがって}ください。 | Please, eat plenty. | いただいて | まいって | はいけんして
 先生は今、研究室に{いらっしゃいます}。 | The professor is in the lab now. | まいります | おります | うかがいます
 == States and results | 状
@@ -113,3 +113,145 @@ A「温泉に行きたいんです。」B「温泉{なら}、箱根がいいで�
 # 〜し、〜し | plain form + し | and what's more (listing reasons) |
 この店は安い{し}、おいしいし、いつもこんでいます。 | This place is cheap and tasty, so it's always crowded. | と | か | が
 頭も痛い{し}、熱もあるし、今日は休みます。 | I have a headache and a fever too, so I'll take today off. | で | に | のに
+== Advice, duty and permission | 規
+# 〜たほうがいい | V-た / V-ない + ほうがいい | had better; should | Positive advice uses the た-form.
+頭が痛いなら、早く{寝たほうが}いいですよ。 | If you have a headache, you should go to bed early. | 寝てほうが | 寝たことが | 寝るままが
+体に悪いから、たばこは{吸わないほうが}いいですよ。 | You'd better not smoke; it's bad for you. | 吸ったほうが | 吸わなくてほうが | 吸わないことに
+# 〜なさい | V-ます stem + なさい | do ... (an order to a child or student) | From parents and teachers. Never to equals or superiors.
+もう10時ですよ。早く{寝なさい}。 | It's already ten. Go to bed. | 寝るなさい | 寝たなさい | 寝ろなさい
+食べる前に、手を{洗いなさい}。 | Wash your hands before you eat. | 洗うなさい | 洗えなさい | 洗おなさい
+# Commands 〜ろ / 〜な | group 1: u→e (行く→行け); group 2: る→ろ; V-dictionary + な = don't | do! / don't! | Rough. You see it on signs and hear it in sport or emergencies.
+危ない！そこに{入るな}！ | Danger! Don't go in there! | 入れな | 入ろな | 入らないな
+火事だ！早く{逃げろ}！ | Fire! Run! | 逃げるな | 逃げるろ | 逃げう
+# 〜なければいけない / 〜なきゃ | V-ない stem + なければいけない (casual: なきゃ, なくちゃ) | must; have to |
+明日は試験なので、今晩は{勉強しなければ}いけません。 | I have an exam tomorrow, so I have to study tonight. | 勉強しなくても | 勉強したければ | 勉強しないで
+もうこんな時間だ。早く{帰らなきゃ}。 | Look at the time. I have to go home. | 帰りなきゃ | 帰るきゃ | 帰らなくて
+# 〜てはいけない / 〜ちゃだめ | V-て + はいけない (casual: ちゃだめ, じゃだめ) | must not | て + は → ちゃ, で + は → じゃ.
+お酒を飲んだら、車を運転{しては}いけません。 | If you've been drinking, you must not drive. | しなくては | しても | したら
+あ、その川で{泳いじゃ}だめだよ。 | Hey, you can't swim in that river. | 泳いちゃ | 泳ぐじゃ | 泳ぎちゃ
+# 〜てもかまわない | V-て + もかまわない | it's all right if; I don't mind if | A little more formal than 〜てもいい.
+ここに荷物を{置いても}かまいませんか。 | Would it be all right to put my bag here? | 置いては | 置いたら | 置けば
+時間がなければ、明日{でも}かまいません。 | If you don't have time, tomorrow is fine too. | には | しか | までに
+# 〜たらどうですか | V-た + らどうですか | why don't you ... | Friendly advice. Casual: 〜たら？
+疲れているなら、少し{休んだら}どうですか。 | If you're tired, why don't you rest a little? | 休むなら | 休んでも | 休むと
+わからないなら、先生に{聞いてみたら}どう？ | If you don't understand, why don't you ask the teacher? | 聞いてみても | 聞いてみると | 聞いてみたり
+== Actions that begin, continue and end | 続
+# 〜ながら | V-ます stem + ながら | while doing (two actions at once) | The main action comes last.
+音楽を{聞きながら}、宿題をします。 | I do my homework while listening to music. | 聞くながら | 聞いてながら | 聞いたながら
+スマートフォンを{見ながら}歩くのは危ないです。 | It's dangerous to walk while looking at your phone. | 見るながら | 見るまま | 見たり
+# 〜はじめる / 〜おわる / 〜つづける | V-ます stem + はじめる / おわる / つづける | start / finish / keep doing |
+急に雨が{降りはじめました}。 | It suddenly started to rain. | 降るはじめました | 降ってはじめました | 降りおわりました
+その本、{読みおわったら}貸してください。 | When you finish that book, please lend it to me. | 読んでおわったら | 読むおわったら | 読みはじめたら
+# 〜だす | V-ます stem + だす | suddenly start doing | Sudden and often unexpected.
+赤ちゃんが急に{泣きだしました}。 | The baby suddenly burst into tears. | 泣いてだしました | 泣くだしました | 泣きおわりました
+店を出たとき、雨が{降りだした}。 | It began to rain just as we left the shop. | 降るだした | 降っただした | 降ってだした
+# 〜まで / 〜までに | time / V-dictionary + まで = until; + までに = by | until / by (a deadline) | までに needs a one-time action.
+レポートは金曜日{までに}出してください。 | Please hand in the report by Friday. | まで | までが | までを
+兄が帰ってくる{まで}、ここで待っています。 | I'll wait here until my brother comes back. | までに | までで | までも
+# 〜てくる / 〜ていく | V-て + くる / いく | go and come back; a change up to now / from now on |
+飲み物を{買ってきます}から、ここで待っていてください。 | I'll go and buy some drinks, so please wait here. | 買いてきます | 買うきます | 買ってみます
+これから、もっと寒く{なっていきます}。 | It will keep getting colder from now on. | なってきました | なっておきます | なってあります
+== Questions and quotes inside sentences | 引
+# 〜か / 〜かどうか | plain form + か (with a question word) / かどうか | whether; what, when, who ... |
+田中さんが何時に来る{か}、知っていますか。 | Do you know what time Tanaka is coming? | かどうか | と | を
+この答えが正しい{かどうか}、わかりません。 | I don't know whether this answer is right. | どうか | かどう | ことか
+# 〜と言っていました | plain form + と言っていました | (someone) said that ... | Use it to pass on a message.
+田中さんは、明日は{来られない}と言っていました。 | Tanaka said he can't come tomorrow. | 来られないだ | 来られなく | 来られなくて
+店の人は、明日は{休みだ}と言っていました。 | The person in the shop said they're closed tomorrow. | 休みな | 休みで | 休みの
+# 〜ように言う | V-dictionary / V-ない + ように言う | tell someone to do |
+先生は学生に、早く{帰るように}言いました。 | The teacher told the students to go home early. | 帰ったように | 帰るために | 帰るそうに
+母に、夜おそく{出かけないように}言われました。 | My mother told me not to go out late at night. | 出かけなくように | 出かけないために | 出かけないそうに
+# 〜という | N + という + N | called; named |
+「さくら」{という}レストランを知っていますか。 | Do you know a restaurant called Sakura? | といって | といい | と
+これは日本語で何{という}花ですか。 | What is this flower called in Japanese? | といって | と | とか
+# 〜の (making a noun) | plain form + の + は / が / を | the act of doing; the one that | With 見る, 聞く, 手伝う and 待つ, use の, not こと.
+私は一人で旅行する{のが}好きです。 | I like travelling alone. | ものが | のに | とが
+子どもたちが公園で遊んでいる{のを}見ました。 | I saw children playing in the park. | ことを | ものを | のに
+# 〜んです | plain form (N and な-adj + な) + んです | explaining; asking for the reason |
+「どうして食べないんですか。」「おなかが{痛いんです}。」 | "Why aren't you eating?" "My stomach hurts." | 痛いなんです | 痛いでした | 痛いだんです
+「きれいな写真ですね。」「ええ、兄がとった{写真なんです}。」 | "What a lovely photo." "Yes, my brother took it." | 写真んです | 写真だんです | 写真のんです
+# 〜て / 〜なくて (reason) | V-て / V-なくて / adj-くて / N + で | because; so (a natural cause) | What follows is a feeling or a result, not a request.
+試験に{合格できなくて}、残念です。 | It's a pity I couldn't pass the exam. | 合格できないで | 合格できない | 合格できなくても
+そのニュースを{聞いて}、びっくりしました。 | I was surprised to hear that news. | 聞けば | 聞いても | 聞きに
+# 〜ので | plain form (N and な-adj + な) + ので | because; so (softer than から) |
+電車が{遅れたので}、会議に間に合いませんでした。 | The train was late, so I didn't make the meeting. | 遅れたのに | 遅れてので | 遅れたなので
+今日は{日曜日なので}、銀行は休みです。 | It's Sunday today, so the bank is closed. | 日曜日ので | 日曜日だので | 日曜日のに
+== Degree and comparison | 比
+# 〜すぎる | V-ます stem / adj stem + すぎる | too much; too ... |
+昨日は{食べすぎて}、おなかが痛くなりました。 | I ate too much yesterday and got a stomach ache. | 食べるすぎて | 食べてすぎて | 食べたすぎて
+このかばんは{大きすぎて}、持って歩けません。 | This bag is too big to carry around. | 大きいすぎて | 大きくすぎて | 大きさすぎて
+# 〜やすい / 〜にくい | V-ます stem + やすい / にくい | easy to / hard to |
+この辞書は字が大きくて{見やすい}です。 | The print in this dictionary is large and easy to read. | 見にくい | 見るやすい | 見てやすい
+この道は人が多くて、{歩きにくい}。 | This street is crowded and hard to walk along. | 歩きやすい | 歩くにくい | 歩いてにくい
+# 〜ほど〜ない | N / plain form + ほど + negative | not as ... as |
+今年の夏は、去年{ほど}暑くないです。 | This summer isn't as hot as last year's. | まで | だけ | ばかり
+日本語は、{思ったほど}難しくなかった。 | Japanese wasn't as hard as I had thought. | 思うまで | 思っただけ | 思いほど
+# 〜しか〜ない | N + しか + negative | only (and that isn't enough) |
+さいふの中に百円{しか}ありません。 | I only have a hundred yen in my wallet. | だけ | まで | ばかり
+昨日は三時間しか{寝ませんでした}。 | I only slept three hours last night. | 寝ました | 寝られました | 寝ています
+# 〜も (as many as) | number + も | as many as; a whole ... |
+駅で一時間{も}待ちました。 | I waited at the station for a whole hour. | しか | までに | でも
+このかばんは五万円{も}しました。 | This bag cost as much as fifty thousand yen. | しか | でも | へ
+# 〜さ | adj stem + さ | -ness (something you can measure) | 高い → 高さ, 便利 → 便利さ.
+この川の{深さ}は三メートルです。 | This river is three metres deep. | 深い | 深く | 深くて
+送る前に、荷物の{重さ}をはかってください。 | Please weigh the parcel before you send it. | 重い | 重く | 重くて
+# 〜でも | N + でも | or something; even |
+お茶{でも}飲みませんか。 | Would you like some tea or something? | にも | では | までも
+これは子ども{でも}わかる問題です。 | Even a child can understand this question. | では | しか | までに
+# 〜とか〜とか | N / V-dictionary + とか | things like ... and ... |
+週末は、掃除する{とか}買い物に行くとかして、あまり休めません。 | At weekends I do things like cleaning and shopping, so I don't get much rest. | ても | より | まで
+ラーメン{とか}カレーとか、安い料理が好きです。 | I like cheap food such as ramen and curry. | も | を | が
+== Wishes, choices and results | 願
+# 〜といい | plain form + といい | I hope; it would be good if |
+明日、晴れる{と}いいですね。 | I hope it's sunny tomorrow. | が | て | を
+早く元気に{なるといい}ですね。 | I hope you get well soon. | なりといい | なってといい | なるがいい
+# 〜ばよかった | V-ば + よかった | I should have; I wish I had |
+電車に乗れなかった。もっと早く家を{出れば}よかった。 | I missed the train. I should have left home earlier. | 出ると | 出るなら | 出たり
+こんなに高い物は、{買わなければ}よかった。 | I shouldn't have bought something this expensive. | 買わないと | 買わないなら | 買いながら
+# 〜てよかった | V-て + よかった | I'm glad that |
+いい先生に{会えて}よかったです。 | I'm glad I was able to meet a good teacher. | 会えると | 会えるなら | 会えたり
+雨が降ってきた。かさを{持ってきて}よかった。 | It's started to rain. I'm glad I brought an umbrella. | 持ってくるなら | 持ってきたり | 持ってくるのに
+# 〜にする | N + にする | decide on; go for |
+「何を飲みますか。」「私はコーヒー{にします}。」 | "What will you have?" "I'll have coffee." | になります | がします | をなります
+今年の旅行は、北海道{にしよう}。 | Let's make it Hokkaido for this year's trip. | がしよう | をなろう | へしよう
+# 〜ようにする | V-dictionary / V-ない + ようにする | make sure to; try to (as a habit) |
+体のために、毎日野菜を{食べるように}しています。 | For my health I try to eat vegetables every day. | 食べように | 食べたように | 食べるそうに
+明日は{遅れないように}してください。 | Please make sure you're not late tomorrow. | 遅れなくように | 遅れないために | 遅れないそうに
+# 〜がする | N (音, におい, 声, 味) + がする | there is a (sound, smell, voice, taste) |
+台所から、いいにおい{がします}。 | There's a nice smell coming from the kitchen. | をします | にします | でします
+となりの部屋で、変な音{が}しました。 | There was a strange noise in the next room. | を | に | で
+# 〜させられる / 〜される | group 1: a-sound + される (待つ→待たされる); group 2: させられる; する→させられる | be made to do (against your will) |
+子どものころ、毎日ピアノを{練習させられました}。 | As a child I was made to practise the piano every day. | 練習されました | 練習させました | 練習しられました
+友だちに一時間も{待たされました}。 | My friend kept me waiting for a whole hour. | 待たせました | 待ちました | 待てられました
+== Guessing and likening | 似
+# 〜らしい | plain form / N + らしい | I hear that; it seems; typical of |
+ニュースによると、昨日大きい地震が{あったらしい}です。 | According to the news, there was a big earthquake yesterday. | あるらしかった | あってらしい | ありらしい
+今日は、春{らしい}暖かい日です。 | It's a warm day, just as spring should be. | そうな | みたいの | ようの
+# 〜ような / 〜みたいな | N + のような / みたいな + N | like; such as |
+将来は、母の{ような}先生になりたいです。 | I want to become a teacher like my mother. | ように | そうな | ようだ
+ここは夢{みたいな}所ですね。 | This place is like a dream. | みたいに | みたいの | のみたいな
+# 〜だろう | plain form + だろう | probably; I suppose | The casual and written form of でしょう.
+明日は雪が{降るだろう}。 | It will probably snow tomorrow. | 降りだろう | 降っただろう | 降ろう
+この仕事は、今日中には{終わらないだろう}。 | This work probably won't be finished today. | 終わらなだろう | 終わりないだろう | 終わらなくだろう
+# 〜かな | plain form + かな | I wonder | Talking to yourself, or a soft question.
+明日のパーティー、何を着て{行こうかな}。 | I wonder what I should wear to the party tomorrow. | 行くな | 行けかな | 行こうだな
+田中さん、今日は{来ないかな}。 | I wonder if Tanaka isn't coming today. | 来なくかな | 来ないだかな | 来なかな
+# 〜ずに | V-ない stem + ずに | without doing | する → せずに. The spoken form is 〜ないで.
+今朝は何も{食べずに}学校へ行きました。 | This morning I went to school without eating anything. | 食べなくて | 食べずで | 食べるずに
+昨日は電気を{消さずに}寝てしまった。 | Last night I fell asleep without turning off the light. | 消さなくて | 消しずに | 消すずに
+== Polite speech at work and school | 敬
+# 〜(ら)れる (respect) | the same form as the passive | (a respected person) does | Softer than お〜になる.
+先生は、いつ日本へ{来られました}か。 | When did you come to Japan, sir? | 来させました | 来ていただきました | お来ました
+部長は、毎朝何時に{起きられます}か。 | What time do you get up each morning, sir? | お起きます | 起きさせます | 起きてさしあげます
+# いただく / くださる / さしあげる | polite forms of もらう / くれる / あげる | receive / give me / give (to a superior) |
+誕生日に、社長から時計を{いただきました}。 | I received a watch from the company president for my birthday. | くださいました | さしあげました | いらっしゃいました
+先生が、私に辞書を{くださいました}。 | My teacher gave me a dictionary. | いただきました | さしあげました | おっしゃいました
+# Special humble verbs | まいる (行く/来る), 申す (言う), いたす (する), うかがう (聞く/訪ねる), 拝見する (見る) | I (humbly) go, say, do ... | Only for yourself and people on your side.
+明日の3時に、私がそちらへ{うかがいます}。 | I'll visit you at three tomorrow. | いらっしゃいます | おいでになります | めしあがります
+はじめまして。リンと{申します}。 | How do you do. My name is Rin. | おっしゃいます | いたします | 拝見します
+# ございます / でございます | polite forms of ある / です | there is / it is (in shops and announcements) |
+お手洗いは、二階に{ございます}。 | The restroom is on the second floor. | いらっしゃいます | いたします | でございます
+はい、さくら銀行{でございます}。 | Hello, this is Sakura Bank. | がございます | にございます | をございます
+# 〜てくださいませんか | V-て + くださいませんか | would you please ... |
+すみません、塩を{取ってくださいませんか}。 | Excuse me, would you pass the salt? | 取っていただきませんか | 取ってさしあげませんか | 取りてくださいませんか
+もう少しゆっくり{話してくださいませんか}。 | Would you please speak a little more slowly? | 話してもらいませんか | 話してあげませんか | 話しくださいませんか

@@ -124,7 +124,7 @@ function mk(q) {
   const opts = q.fixed ? q.o.map(String) : shuffle([right].concat(wrong.slice(0, (q.n || 4) - 1)));
   return Object.assign({}, q, { o: opts, a: q.fixed ? ai : opts.indexOf(right) });
 }
-const blankify = s => esc(s).replace(/（　）/g, '<span class="blank">（　　　）</span>').replace(/＿/g, '<span class="blank">（　　　）</span>');
+const blankify = s => rb(esc(s)).replace(/（　）/g, '<span class="blank">（　　　）</span>').replace(/＿/g, '<span class="blank">（　　　）</span>');
 const firstSentence = m => { const i = m.indexOf('. '); return i > 0 ? m.slice(0, i + 1) : m; };
 const isJP = s => /[぀-ヿ一-鿿]/.test(s || '');
 function jpPart(s) { if (!isJP(s)) return ''; const t = String(s).split(/[（(]/)[0].replace(/[〜~]/g, '').trim(); return isJP(t) ? t : ''; }
@@ -194,12 +194,12 @@ function qKanji(it, mode) {
 function gExplain(it) { return '<b>' + esc(it.t) + '</b>: ' + esc(it.m) + (it.n ? '<br><span class="mute">' + esc(it.n) + '</span>' : ''); }
 function qGrammarFrom(it, qq) {
   const stem = qq[0], sent = /^Choose the correct sentence/.test(stem), arrow = stem.indexOf('→') > 0;
-  return mk({ k: 'g:' + it.unit.id + ':' + it.i, ask: sent ? 'Choose the correct sentence' : arrow ? 'Change the form' : 'Fill the blank', q: sent ? '' : blankify(stem), qh: true, qc: 'stem', o: qq[1], a: qq[2], oc: 'jp', w: gExplain(it), wh: true, say: stem.indexOf('（　）') >= 0 ? stem.replace('（　）', qq[1][qq[2]]) : '' });
+  return mk({ k: 'g:' + it.unit.id + ':' + it.i, ask: sent ? 'Choose the correct sentence' : arrow ? 'Change the form' : 'Fill the blank', q: sent ? '' : blankify(stem), qh: true, qc: 'stem', o: qq[1], a: qq[2], oc: 'jp', oh: !!PACK, w: gExplain(it), wh: true, say: stem.indexOf('（　）') >= 0 ? stem.replace('（　）', qq[1][qq[2]]) : '' });
 }
 function qGrammar(it, mode) {
   if (it.q.length && mode !== 'mean') return qGrammarFrom(it, pick(it.q));
   const others = GPTS.filter(g => g !== it).map(g => firstSentence(g.m));
-  return mk({ k: 'g:' + it.unit.id + ':' + it.i, ask: 'What does this pattern mean?', q: esc(it.t) + '<div class="meta">' + esc(it.ex[0][0]) + '</div>', qh: true, qc: 'stem', o: [firstSentence(it.m)].concat(fillP(firstSentence(it.m), [others], 3)), w: gExplain(it), wh: true, say: it.ex[0][0] });
+  return mk({ k: 'g:' + it.unit.id + ':' + it.i, ask: 'What does this pattern mean?', q: esc(it.t) + '<div class="meta">' + jxPlain(it.ex[0][0]) + '</div>', qh: true, qc: 'stem', o: [firstSentence(it.m)].concat(fillP(firstSentence(it.m), [others], 3)), w: gExplain(it), wh: true, say: it.ex[0][0] });
 }
 function qVault(it) {
   return mk({ k: 'vt:' + it.set.id + ':' + it.i, ask: it.set.title, q: it.f, qc: isJP(it.f) ? 'large' : 'mid', o: [it.b].concat(fillP(it.b, [it.set.rows.map(r => r[1])], 3)), oc: 'jp', w: it.f + ' → ' + it.b, say: jpPart(it.b) || jpPart(it.f) });

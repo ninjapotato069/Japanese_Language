@@ -664,3 +664,26 @@ pre.diag { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px
 
 /* the strip under a phone's status bar takes the colour of what is below it */
 body.herotop::before { background: var(--hero); }
+
+/* ---------- look-up card and readings above kanji ---------- */
+rt { font: 400 .5em/1.1 var(--f-ui); color: var(--mute); user-select: none; }
+.pbox p:has(ruby), .stem:has(ruby), .gex .jp:has(ruby), .script div:has(ruby) { line-height: 2.05; }
+body.nofuri rt { display: none; }
+.w { border-radius: 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nolook .w { cursor: inherit; }
+.w.on { background: var(--mark); color: var(--markink); box-shadow: 0 0 0 2px var(--mark); }
+.w.on rt { color: inherit; }
+#wtip { position: fixed; z-index: 45; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(88px + env(safe-area-inset-bottom, 0px)); max-width: 560px; margin: 0 auto; background: var(--ink); color: var(--paper); border-radius: 10px; padding: 13px 14px 13px 16px; display: flex; gap: 12px; align-items: center; animation: tipin .16s ease-out; }
+body.focus #wtip { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+#wtip .wt { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+#wtip .wt b { font: 600 25px/1.25 var(--f-glyph); }
+#wtip .wt span { font-size: 15px; opacity: .78; }
+#wtip .wm { font-size: 15px; line-height: 1.4; }
+#wtip .btn { background: transparent; color: inherit; border-color: currentColor; flex: none; max-width: 112px; white-space: normal; line-height: 1.2; }
+#wtip .btn:disabled { opacity: .6; border-color: transparent; padding: 0; }
+#wtip .say { background: transparent; color: inherit; border-color: currentColor; }
+@keyframes tipin { from { transform: translateY(10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #wtip { animation: none; } }
+
+.exambar b { font-size: 15px; line-height: 1.25; display: block; }
+.result .tt { text-align: left; }

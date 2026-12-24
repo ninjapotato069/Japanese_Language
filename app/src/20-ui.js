@@ -18,6 +18,7 @@ function back() {
 }
 window.__back = back;
 function render(keep, y, dir) {
+  hideTip();
   runLeave(); TTS.stop(); Hear.stop();
   const c = cur(), V = VIEWS[c.name] || VIEWS.home, main = $('#view'), deep = NAV.stack.length > 1, bk = $('#bar-back');
   const sy = keep ? window.scrollY : (y || 0);
@@ -159,7 +160,8 @@ function Cards(cards, onDone, doneLabel, onComplete) {
 
 /* ---------- multiple-choice quiz: tests, reviews, drills ---------- */
 const PRAISE = ['Correct.', 'Yes.', 'Right.', 'そうです！', 'いいですね。', '正解！'];
-function optText(t, oc) {
+function optText(t, oc, oh) {
+  if (oh) return h('span', { html: rb(t) });
   if (oc === 'jpbig') return h('span', { style: 'font:600 26px/1.2 var(--f-glyph)' }, t);
   if (oc === 'glyphbig') return h('span', { style: 'font:600 36px/1.2 var(--f-glyph)' }, t);
   return h('span', {}, t);
@@ -218,9 +220,9 @@ function Quiz(qs, o) {
     st.locked = false;
     root.append(h('div', { class: 'qhead' }, bar(st.i / qs.length), Q._retry ? h('span', { class: 'pill gold' }, 'Again') : null, h('span', { class: 'cnt' }, (st.i + 1) + ' of ' + qs.length), st.combo >= 3 ? h('span', { class: 'combo' }, st.combo + '×') : null));
     card = promptEl(Q);
-    const short = Q.o.every(t => String(t).length <= 7);
+    const short = Q.o.every(t => strip(t).length <= 7);
     opts = h('div', { class: 'opts' + (short ? ' two' : '') });
-    Q.o.forEach((t, i) => opts.append(h('button', { class: 'opt', type: 'button', onclick: () => choose(i) }, h('span', { class: 'o' }, String(i + 1)), Q.hide ? h('span', { class: 'hidden-opt' }, 'Option ' + (i + 1)) : optText(t, Q.oc))));
+    Q.o.forEach((t, i) => opts.append(h('button', { class: 'opt', type: 'button', onclick: () => choose(i) }, h('span', { class: 'o' }, String(i + 1)), Q.hide ? h('span', { class: 'hidden-opt' }, 'Option ' + (i + 1)) : optText(t, Q.oc, Q.oh))));
     fb = h('div');
     nextBtn = h('button', { class: 'btn primary', type: 'button', hidden: true, onclick: next }, st.i + 1 < qs.length ? 'Next' : 'See result');
     root.append(card, opts, fb, h('div', { class: 'foot' }, nextBtn), o.quit ? h('button', { class: 'btn ghost small', type: 'button', onclick: () => { st.i = qs.length; finish(true); } }, 'End early') : '');

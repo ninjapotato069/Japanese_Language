@@ -110,7 +110,7 @@ function underKanji(L) {
   return [h('p', { style: 'margin:0' }, 'On-readings (in katakana) are used in compounds: 学校 がっこう. Kun-readings (in hiragana) are used when the kanji stands alone or has kana after it: 大きい おおきい.'), writeBtn(L.items.map(k => ITEMS[k].k)), L.items.map(k => kanjiBlock(ITEMS[k]))];
 }
 function gptBlock(g) {
-  return h('div', { class: 'gpt' }, h('div', { class: 'gt' }, h('span', { class: 'mk' }, g.t)), h('div', { class: 'mean' }, g.m), h('div', { class: 'pat' }, g.p), g.ex.map(e => h('div', { class: 'gex' }, sayBtn(e[0]), h('div', {}, h('div', { class: 'jp' }, e[0]), h('div', { class: 'en' }, e[1])))), g.n ? h('div', { class: 'tip' }, g.n) : null);
+  return h('div', { class: 'gpt' }, h('div', { class: 'gt' }, h('span', { class: 'mk' }, g.t)), h('div', { class: 'mean' }, g.m), h('div', { class: 'pat' }, g.p), g.ex.map(e => h('div', { class: 'gex' }, sayBtn(e[0]), h('div', {}, h('div', { class: 'jp', html: jx(e[0]) }), h('div', { class: 'en' }, e[1])))), g.n ? h('div', { class: 'tip' }, g.n) : null);
 }
 const vaultRows = set => set.rows.map(r => ({ a: r[0], b: r[1], say: jpPart(r[1]) || jpPart(r[0]) }));
 const vaultTable = set => RedSheet(vaultRows(set));
@@ -187,7 +187,7 @@ function cardFor(k) {
     case 'kana': return { key: k, cls: 'kana', front: h('div', { class: 'big', style: it.k.length > 1 ? 'font-size:min(33vw,140px)' : null }, it.k), back: () => [it.k.length > 1 ? null : written(it.k), mid(it.r, 'font:800 46px/1.2 var(--f-ui)'), it.h ? sub(it.h) : null], say: it.k };
     case 'vocab': return { key: k, front: [mid(it.kanji || it.kana, (it.kanji || it.kana).length > 6 ? 'font-size:32px' : null), it.kanji ? sub(it.kana) : null], back: [mid(it.en, 'font:800 26px/1.3 var(--f-ui)'), sub((it.kanji ? it.kanji + ' ' : '') + it.kana + (it.g ? ', group ' + it.g + ' verb' : '')), PACK && it.x ? h('div', { class: 'ctx', style: 'margin-top:14px;font-size:16px', html: contextFor(it) }) : null], say: it.kana };
     case 'kanji': return { key: k, cls: 'kanji', front: big(it.k), back: () => [written(it.k), mid(it.m, 'font:800 25px/1.3 var(--f-ui)'), sub('On ' + it.on + '  Kun ' + it.kun), sub(it.ex.slice(0, 2).map(e => e.w + ' ' + e.r).join('　'))], say: it.ex[0].r };
-    case 'grammar': return { key: k, front: [h('div', { style: 'font-size:25px;font-weight:800;line-height:1.35' }, it.t), sub(it.ex[0][0], 'font-size:18px;margin-top:14px;color:var(--ink)')], back: [h('div', { style: 'font-size:20px;font-weight:700;line-height:1.4' }, firstSentence(it.m)), sub(it.ex[0][1], 'margin-top:10px'), it.n ? sub(it.n, 'font-size:14px;margin-top:10px') : null], say: it.ex[0][0] };
+    case 'grammar': return { key: k, front: [h('div', { style: 'font-size:25px;font-weight:800;line-height:1.35' }, it.t), h('div', { class: 'sub', style: 'font-size:18px;margin-top:14px;color:var(--ink)', html: jxPlain(it.ex[0][0]) })], back: [h('div', { style: 'font-size:20px;font-weight:700;line-height:1.4' }, firstSentence(it.m)), sub(it.ex[0][1], 'margin-top:10px'), it.n ? sub(it.n, 'font-size:14px;margin-top:10px') : null], say: it.ex[0][0] };
     case 'vault': return { key: k, front: mid(it.f, 'font-size:' + (it.f.length > 12 ? 21 : 34) + 'px'), back: [mid(it.b, 'font-size:' + (it.b.length > 14 ? 19 : 28) + 'px'), sub(it.set.title, 'font-size:14px')], say: jpPart(it.b) || jpPart(it.f) };
     case 'part': return { key: k, front: big(it.p), back: [mid(it.use, 'font:700 19px/1.45 var(--f-ui)'), sub(it.ex)], say: it.ex.split('/')[0] };
     case 'freq': return freqCard(k);

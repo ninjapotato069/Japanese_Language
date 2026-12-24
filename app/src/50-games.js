@@ -15,7 +15,7 @@ function timedMC(cfg) {
     stage.innerHTML = '';
     pr = promptEl(Q);
     const opts = h('div', { class: 'opts two' });
-    btns = Q.o.map((t, i) => h('button', { class: 'opt', type: 'button', onclick: () => answer(i) }, h('span', { class: 'o' }, String(i + 1)), optText(t, Q.oc)));
+    btns = Q.o.map((t, i) => h('button', { class: 'opt', type: 'button', onclick: () => answer(i) }, h('span', { class: 'o' }, String(i + 1)), optText(t, Q.oc, Q.oh)));
     btns.forEach(b => opts.append(b));
     fuseMs = typeof cfg.fuse === 'function' ? cfg.fuse(score) : (cfg.fuse || 0); fuseLeft = fuseMs;
     if (fuseMs) { fuse.firstChild.style.width = '100%'; stage.append(fuse); }

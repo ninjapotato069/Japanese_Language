@@ -6,7 +6,7 @@
 # 〜ところだ | V-dictionary / ている / た + ところだ | be about to / in the middle of / have just |
 今、ちょうど出かける{ところ}です。 | I'm just about to go out right now. | ばかり | ままで | あいだ
 今、レポートを書いている{ところ}なので、後で電話します。 | I'm in the middle of writing a report, so I'll call later. | とおり | うち | ほど
-# 〜うちに | V-dictionary/ない · adj · N の + うちに | while (before the situation changes) |
+# 〜うちに | V-dictionary/ない; adj; N の + うちに | while (before the situation changes) |
 スープが冷めない{うちに}、どうぞ。 | Please have the soup before it gets cold. | あいだは | までに | ところに
 若い{うちに}、いろいろな国へ行きたい。 | I want to visit many countries while I'm young. | あとで | ばかりに | とおりに
 # 〜間に / 〜間 | plain form / N の + 間(に) | while; during | 間に = at some point during; 間 = all the time during.

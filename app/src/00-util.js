@@ -28,7 +28,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const uniq = a => Array.from(new Set(a));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const strip = s => String(s).replace(/<[^>]+>/g, '');
+const strip = s => String(s).replace(/<rt>.*?<\/rt>|<[^>]+>|《[^》]*》|¦[^〕]*|[〔〕]/g, '');
 const sum = (a, f) => a.reduce((t, x) => t + (f ? f(x) : x), 0);
 function chunks(arr, n) { const out = [], base = Math.floor(arr.length / n), extra = arr.length % n; let i = 0; for (let c = 0; c < n; c++) { const len = base + (c < extra ? 1 : 0); out.push(arr.slice(i, i + len)); i += len; } return out; }
 const plural = (n, w, p) => n + ' ' + (n === 1 ? w : (p || w + 's'));
@@ -150,6 +150,7 @@ function mergeStates(a, b) {
   if (!b || b.v !== 1) return a;
   if ((b.resetAt || 0) > (a.updated || 0)) return b;   // a reset or restore on one copy wins over older work
   if ((a.resetAt || 0) > (b.updated || 0)) return a;
+  if ((a.gen || 0) !== (b.gen || 0)) { a = dropOldPapers(JSON.parse(JSON.stringify(a))); b = dropOldPapers(JSON.parse(JSON.stringify(b))); }
   const nw = (a.updated || 0) >= (b.updated || 0) ? a : b;
   let od = nw === a ? b : a;
   if (levelOf(od) !== levelOf(nw)) od = switchLevelState(JSON.parse(JSON.stringify(od)), levelOf(nw));   // compare like with like
@@ -236,7 +237,20 @@ function save(quiet) {
   if (!quiet) Cloud.queue(false);
 }
 // one-time fix: a lesson whose test was already taken counts as complete (tests used to need 80%)
+/* The N4-N1 papers were rewritten in 3.0.0, so stored answers and "seen" marks for them no longer match the questions.
+   Scores stay in the history (marked as old papers); everything that points at a particular question goes. */
+const GEN = 3;
+function dropOldPapers(s) {
+  if ((s.gen || 0) >= GEN) return s;
+  const clean = d => { if (!d) return; d.mocks = {}; d.drafts = {}; d.seen = {}; d.pp = {}; d.hist = (d.hist || []).map(x => Object.assign({}, x, { o: 1 })); };
+  if (levelOf(s) !== 'n5') { clean(s); if (s.lv) s.lv.pp = {}; delete s.pp; }
+  Object.keys(s.L || {}).forEach(k => { if (k !== 'n5') clean(s.L[k]); });
+  Object.keys(s.srs || {}).forEach(k => { if (/^m[1-4]:/.test(k)) delete s.srs[k]; });
+  s.gen = GEN;
+  return s;
+}
 function migrate() {
+  if ((S.gen || 0) < GEN) { dropOldPapers(S); save(true); }
   if ((S.mig || 0) >= 3) return;
   Object.keys(S.les).forEach(id => { const r = S.les[id]; if (r && typeof r.t === 'number' && !r.p) { r.p = 1; r.m = 1; r.u = 1; r.d = r.d || today(); } });
   S.mig = 3; save(true);
@@ -375,6 +389,7 @@ const TTS = {
   speak(text, o) {
     o = o || {};
     const rate = o.rate || S.set.rate || 0.9, pitch = o.pitch || 1;
+    text = strip(text || '');
     return new Promise(res => {
       if (!text) return res();
       if (this.android) {

@@ -5,10 +5,10 @@ const LVS = ['n5', 'n4', 'n3', 'n2', 'n1'];
 const LVINFO = {
   // min = minutes for this app's mock sections; real = the real exam's sittings; pass = overall pass mark out of 180
   n5: { name: 'N5', nat: '5Q', pass: 80, min: [20, 40, 30], real: [20, 40, 30], blurb: 'Starting out: kana, 100 kanji, 700 words' },
-  n4: { name: 'N4', nat: '4Q', pass: 90, min: [25, 35, 15], real: [25, 55, 35], blurb: 'Everyday Japanese: 170 more kanji, 600 words' },
-  n3: { name: 'N3', nat: '3Q', pass: 95, min: [30, 40, 15], real: [30, 70, 40], blurb: 'The bridge level: 370 kanji, 2,000 words' },
-  n2: { name: 'N2', nat: '2Q', pass: 90, min: [30, 40, 15], real: [105, 50], blurb: 'Working Japanese: 370 kanji, 1,600 words' },
-  n1: { name: 'N1', nat: '1Q', pass: 100, min: [30, 40, 15], real: [110, 55], blurb: 'Advanced: 1,100 kanji, 2,600 words' }
+  n4: { name: 'N4', nat: '4Q', pass: 90, min: [25, 45, 25], real: [25, 55, 35], blurb: 'Everyday Japanese: 170 more kanji, 600 words' },
+  n3: { name: 'N3', nat: '3Q', pass: 95, min: [30, 55, 28], real: [30, 70, 40], blurb: 'The bridge level: 370 kanji, 2,000 words' },
+  n2: { name: 'N2', nat: '2Q', pass: 90, min: [25, 60, 30], real: [105, 50], blurb: 'Working Japanese: 370 kanji, 1,600 words' },
+  n1: { name: 'N1', nat: '1Q', pass: 100, min: [25, 65, 32], real: [110, 55], blurb: 'Advanced: 1,100 kanji, 2,600 words' }
 };
 const PACKS = window.LEVELS || {};
 const LV = S.set.lv && S.set.lv !== 'n5' && PACKS[S.set.lv] ? S.set.lv : 'n5';
@@ -38,6 +38,15 @@ function seeded(seed) {
   return r;
 }
 
+/* How many questions of each kind a paper has. The mix follows the real exam's; the reading and listening parts are a little shorter.
+   n is the number of papers: as many as the question bank fills without repeating a passage or a listening script. */
+const PAPERPLAN = {
+  n4: { n: 8, kanji: 7, hyoki: 5, goi: 0, bun: 8, iikae: 4, yoho: 4, bunpo: 13, kumi: 4, tanbun: 2, chubun: 1, kadai: 3, point: 3, gaiyou: 0, hatsuwa: 4, sokuji: 6 },
+  n3: { n: 8, kanji: 8, hyoki: 6, goi: 0, bun: 11, iikae: 5, yoho: 5, bunpo: 13, kumi: 5, tanbun: 2, chubun: 1, kadai: 3, point: 3, gaiyou: 2, hatsuwa: 3, sokuji: 6 },
+  n2: { n: 6, kanji: 5, hyoki: 5, goi: 3, bun: 7, iikae: 5, yoho: 5, bunpo: 12, kumi: 5, tanbun: 2, chubun: 2, kadai: 3, point: 3, gaiyou: 3, hatsuwa: 0, sokuji: 8 },
+  n1: { n: 6, kanji: 6, hyoki: 0, goi: 0, bun: 7, iikae: 6, yoho: 6, bunpo: 10, kumi: 5, tanbun: 2, chubun: 2, kadai: 3, point: 3, gaiyou: 3, hatsuwa: 0, sokuji: 8 }
+};
+
 if (PACK) {
   /* ---- vocabulary: decks by word class, most frequent words first ---- */
   const CLS = { verb: 'verbs', iadj: 'iadj', naadj: 'naadj', adv: 'adverbs', exp: 'exp' };
@@ -63,7 +72,7 @@ if (PACK) {
 }
 
 function makePapers(words) {
-  const N = 12, EX = PACK.exam || {}, sent = PACK.sent;
+  const C = PAPERPLAN[LV], N = C.n, EX = PACK.exam || {}, sent = PACK.sent;
   const base = seeded(1000 + LVN * 77);
   const ul = t => '<span class="ul">' + esc(t) + '</span>';
   const BLANK = '<span class="blank">（　　　）</span>';
@@ -108,9 +117,9 @@ function makePapers(words) {
   };
   const byClass = {};
   words.forEach(w => (byClass[w.c] = byClass[w.c] || []).push(w));
-  const COUNT = { n4: [7, 5, 9, 4, 3, 13, 4], n3: [8, 6, 11, 5, 5, 13, 5], n2: [6, 5, 9, 5, 4, 12, 5], n1: [6, 0, 8, 6, 6, 10, 5] }[LV];
   const take = (pool, P, n) => { const out = []; if (!pool.length) return out; for (let i = 0; i < n; i++) out.push(pool[((P - 1) * n + i) % pool.length]); return out; };
-  const rot = (arr, P, n) => { const out = []; for (let i = 0; i < Math.min(n, (arr || []).length); i++) out.push(arr[(P - 1 + i) % arr.length]); return out; };
+  // the bank is shuffled once, so neighbouring lines of the file do not land in the same paper
+  const bank = {}; Object.keys(EX).forEach(k => { bank[k] = base.shuffle(EX[k] || []); });
   // four options in a seeded order; returns { o, a } with a counted from 1
   const opts = (r, right, wrong) => { const o = r.shuffle([right].concat(wrong.slice(0, 3))); return { o, a: o.indexOf(right) + 1 }; };
   const others = (r, w, n, show) => { const seen = new Set([show(w)]), out = []; const pool = r.shuffle(byClass[w.c].length > 8 ? byClass[w.c] : words);
@@ -125,26 +134,26 @@ function makePapers(words) {
   }
   function build(P) {
     const r = seeded(P * 7919 + LVN * 104729), s1 = [];
-    take(pools.kanji, P, COUNT[0]).forEach((w, i) => {
+    take(pools.kanji, P, C.kanji).forEach((w, i) => {
       const o = opts(r, w.kana, readingWrong(r, w));
       s1.push({ t: 'kanji', s: w.x ? inSent(w, i, ul) : ul(w.kanji), o: o.o, a: o.a, w: w.kanji + ' = ' + w.kana + ' (' + w.en + ')' });
     });
-    take(pools.hyoki, P, COUNT[1]).forEach((w, i) => {
+    take(pools.hyoki, P, C.hyoki).forEach((w, i) => {
       const o = opts(r, w.kanji, r.shuffle(w.hy));
       s1.push({ t: 'hyoki', s: w.x ? inSent(w, i, () => ul(w.kana)) : ul(w.kana), o: o.o, a: o.a, w: w.kana + ' = ' + w.kanji + ' (' + w.en + ')' });
     });
-    take(pools.bun, P, COUNT[2]).forEach((w, i) => {
+    take(pools.bun, P, C.bun).forEach((w, i) => {
       const o = opts(r, form(w), others(r, w, 3, form).map(form));
       s1.push({ t: 'bunmyaku', s: inSent(w, i, () => BLANK), o: o.o, a: o.a, w: form(w) + (w.kanji ? '（' + w.kana + '）' : '') + ' = ' + w.en + '. ' + sent[w.x[i % w.x.length][0]][1] });
     });
-    take(pools.iikae, P, COUNT[3]).forEach((w, i) => {
+    take(pools.iikae, P, C.iikae).forEach((w, i) => {
       const sy = { kanji: w.sy, kana: w.sy, en: '' };
       const o = opts(r, w.sy, others(r, w, 6, form).filter(x => !related(sy, x)).map(form).filter(t => t !== w.sy));
       s1.push({ t: 'iikae', s: w.x ? inSent(w, i, ul) : ul(form(w)), o: o.o, a: o.a, w: form(w) + ' ≈ ' + w.sy + ' (' + w.en + ')' });
     });
     // a word that cannot get three good wrong sentences is skipped, and the next word in the pool takes its place
-    for (let k = 0, i = 0; i < COUNT[4] && k < pools.yoho.length; k++) {
-      const w = pools.yoho[((P - 1) * COUNT[4] + k) % pools.yoho.length];
+    for (let k = 0, i = 0; i < C.yoho && k < pools.yoho.length; k++) {
+      const w = pools.yoho[((P - 1) * C.yoho + k) % pools.yoho.length];
       const f = form(w), right = inSent(w, i, ul);
       // two wrong sentences from other する-nouns with an object (警察は彼女を［参照］した), the way the real distractors are built,
       // and one from a noun slot, preferring ～を over ～に/～で over ～が/～は (the last two accept more words)
@@ -158,22 +167,26 @@ function makePapers(words) {
       s1.push({ t: 'yoho', s: '<b>' + esc(f) + '</b>', o: o.o, a: o.a, w: f + (w.kanji ? '（' + w.kana + '）' : '') + ' = ' + w.en + '. Only one sentence uses it naturally.' });
       i++;
     }
-    const s2 = { bunpo: [], kumitate: [], tanbun: [], chubun: null };
-    take(pools.bunpo, P, COUNT[5]).forEach(x => {
+    take(bank.goi || [], P, C.goi).forEach(x => { const o = opts(r, x.o[0], x.o.slice(1)); s1.push({ t: 'goi', s: esc(x.s).replace('（　）', '<span class="blank">（　　）</span>'), o: o.o, a: o.a, w: bare(x.w) }); });
+    const s2 = { bunpo: [], kumitate: [], tanbun: [], chubun: [] }, ask = q => { const o = opts(r, q.o[0], q.o.slice(1)); return { q: q.q, o: o.o, a: o.a, w: q.w }; };
+    take(pools.bunpo, P, C.bunpo).forEach(x => {
       const o = opts(r, x.q[1][0], x.q[1].slice(1));
       s2.bunpo.push({ s: esc(x.q[0]).replace('（　）', BLANK), o: o.o, a: o.a, w: x.p.t + ': ' + x.p.m });
     });
-    rot(EX.kumi, P, COUNT[6]).forEach(k => {
+    take(bank.kumi, P, C.kumi).forEach(k => {
       const order = r.shuffle([0, 1, 2, 3]);
       s2.kumitate.push({ s: esc(k.pre) + ' <span class="sl"></span><span class="sl"></span><span class="sl star">★</span><span class="sl"></span> ' + esc(k.post), o: order.map(i => k.p[i]), a: order.indexOf(2) + 1,
-        w: k.pre + ' ［' + k.p[0] + '］［' + k.p[1] + '］［' + k.p[2] + '★］［' + k.p[3] + '］ ' + k.post + ' ' + k.en });
+        w: bare(k.pre + ' ［' + k.p[0] + '］［' + k.p[1] + '］［' + k.p[2] + '★］［' + k.p[3] + '］ ' + k.post) + ' ' + k.en });
     });
-    rot(EX.tanbun, P, 2).forEach(t => { const q = t.qs[0], o = opts(r, q.o[0], q.o.slice(1)); s2.tanbun.push({ lead: '', text: t.text, q: q.q, o: o.o, a: o.a, w: q.w }); });
-    const ch = rot(EX.chubun, P, 1)[0];
-    if (ch) s2.chubun = { text: ch.text, qs: ch.qs.map(q => { const o = opts(r, q.o[0], q.o.slice(1)); return { q: q.q, o: o.o, a: o.a, w: q.w }; }) };
-    const s3 = { point: [], sokuji: [] };
-    rot(EX.point, P, 3).forEach(x => { const o = opts(r, x.o[0], x.o.slice(1)); s3.point.push({ set: x.set, q: x.q, lines: x.lines, o: o.o, a: o.a, w: x.w }); });
-    rot(EX.sokuji, P * 3 - 2, 6).forEach(x => { const o = r.shuffle(x.o); s3.sokuji.push({ spk: x.spk, u: x.u, o, a: o.indexOf(x.o[0]) + 1, w: x.w }); });
+    const bs = take(bank.bunsho || [], P, 1)[0], jh = take(bank.joho || [], P, 1)[0];
+    if (bs) s2.bunsho = { text: bs.text, qs: bs.qs.map(ask) };
+    take(bank.tanbun, P, C.tanbun).forEach(t => s2.tanbun.push(Object.assign({ lead: '', text: t.text }, ask(t.qs[0]))));
+    take(bank.chubun, P, C.chubun).forEach(c => s2.chubun.push({ text: c.text, qs: c.qs.map(ask) }));
+    if (jh) s2.joho = { lead: jh.lead, title: jh.title, table: jh.table, notes: jh.notes, qs: jh.qs.map(ask) };
+    const s3 = {}, talk = x => { const o = opts(r, x.o[0], x.o.slice(1)); return { set: x.set, q: x.q, lines: x.lines, o: o.o, a: o.a, w: x.w }; };
+    ['kadai', 'point', 'gaiyou'].forEach(t => { s3[t] = take(bank[t] || [], P, C[t]).map(talk); });
+    s3.hatsuwa = take(bank.hatsuwa || [], P, C.hatsuwa).map(x => { const o = r.shuffle(x.o); return { scene: x.scene, o, a: o.indexOf(x.o[0]) + 1, w: x.w }; });
+    s3.sokuji = take(bank.sokuji, P, C.sokuji).map(x => { const o = r.shuffle(x.o); return { spk: x.spk, u: x.u, o, a: o.indexOf(x.o[0]) + 1, w: x.w }; });
     return { id: P, gen: true, s1, s2, s3 };
   }
   const arr = [], cache = {};
@@ -241,6 +254,13 @@ function examScript() {
 
 /* version history, newest first (also in CHANGELOG.md) */
 const CHANGES = [
+  ['3.0.0', ['A new look: white exam paper by day, a green blackboard by night, one yellow highlighter.',
+    'Writing pad: trace every kana and kanji in stroke order, then write it from memory and have it checked.',
+    'Smarter reviews: each card gets its own timing (FSRS), so you see it just before you would forget it.',
+    'Exam day: a whole paper in one sitting, in JLPT or NAT-TEST order, with real breaks. Exam dates for 2027 are in.',
+    'N4 to N1 papers rebuilt with five more question types and far more questions.',
+    'Say it out loud and have it checked by the microphone, and talk freely with Claude in the web version.',
+    'Red sheet for the cheat sheets, swipe cards, and a forecast of your exam score.']],
   ['2.0.0', ['All five levels: switch between N5, N4, N3, N2 and N1 at any time; each keeps its own plan, reviews and scores.',
     'N4 to N1 packs: about 6,900 words and 2,000 kanji, sorted by how often they are used, with example sentences.',
     'Mock papers for N4 to N1, generated from the real question types, plus a new “usage” question type.',
