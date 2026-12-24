@@ -1,0 +1,291 @@
+; N3 vocabulary questions. Formats as in n4.txt; [iikae] here is: sentence with {word} | same meaning | wrong x3 | note
+
+[kanji]
+{完成}した絵を友人に見せた。 | かんせい | かんぜい | がんせい | かんせ
+この道は{通勤}の車でいつも込んでいる。 | つうきん | つうぎん | とうきん | つきん
+店の{看板}が新しくなった。 | かんばん | かんはん | がんばん | かんぱん
+週末は{家事}をして過ごした。 | かじ | やじ | かごと | いえじ
+彼女は{笑顔}がとてもすてきだ。 | えがお | えかお | わらがお | しょうがお
+台風の{被害}は、思ったより大きかった。 | ひがい | ひかい | びがい | ひがん
+この美術館は、{平日}ならすいている。 | へいじつ | へいにち | びょうじつ | ひらび
+もっといい{方法}があるはずだ。 | ほうほう | ほほう | ほうほ | かたほう
+会議の{資料}を十部コピーした。 | しりょう | しりょ | しょりょう | ざいりょう
+両親が旅行に行くので、{留守番}を頼まれた。 | るすばん | りゅうすばん | るしゅばん | るすはん
+彼は毎日{努力}して、医者になった。 | どりょく | とりょく | どうりょく | どりき
+店には、新しい{商品}が並んでいる。 | しょうひん | しょひん | しょうしな | しょうびん
+最近、{物価}が上がって生活が大変だ。 | ぶっか | ものか | ぶつか | もっか
+ホテルに荷物を{預けて}、出かけた。 | あずけて | とどけて | かたづけて | たすけて
+部屋の{温度}を二十五度にする。 | おんど | おんと | おうど | うんど
+父は去年、会社を{退職}した。 | たいしょく | だいしょく | ていしょく | たいそく
+私の{希望}は、海外で働くことだ。 | きぼう | きもう | けぼう | きほう
+{疑問}に思ったことは、すぐに調べる。 | ぎもん | きもん | ぎぶん | ぎむん
+空港で、国へ帰る友人を{見送った}。 | みおくった | みまもった | みかけた | みつかった
+電車の中で{雑誌}を読んだ。 | ざっし | ざつし | ざっじ | ざし
+走ったので、{汗}をかいた。 | あせ | なみだ | ち | あわ
+映画を見て、{涙}が止まらなかった。 | なみだ | あせ | いき | ちから
+秋になると、木の{葉}が赤くなる。 | は | ね | め | み
+大きく{息}を吸ってください。 | いき | こえ | いぎ | くうき
+壁に大きな地図を{貼った}。 | はった | ぬった | かざった | うった
+最後に塩を少し{加える}。 | くわえる | かぞえる | つたえる | あたえる
+プレゼントなので、きれいに{包んで}ください。 | つつんで | つかんで | たたんで | つづんで
+説明書を見ながら、本棚を{組み立てた}。 | くみたてた | くみだてた | そみたてた | つみたてた
+{深夜}まで仕事をして、とても眠い。 | しんや | しんよ | しや | じんや
+電気を消して、電気代を{節約}する。 | せつやく | せつよく | せちやく | せやく
+{過去}のことは、もう忘れよう。 | かこ | かきょ | かっこ | かご
+{現在}、この道は工事中です。 | げんざい | げんさい | けんざい | げんぞん
+姉と私は、{性格}がまったく違う。 | せいかく | しょうかく | せいがく | せかく
+{健康}のために、野菜をたくさん食べる。 | けんこう | けんこ | げんこう | けんごう
+機械は{正常}に動いています。 | せいじょう | しょうじょう | せいじょ | せいしょう
+手伝ってくれた友人に{感謝}している。 | かんしゃ | かんじゃ | がんしゃ | かんさ
+みんなで選手を{応援}した。 | おうえん | おえん | おうへん | おうねん
+この本は、{一般的}な本屋では買えない。 | いっぱんてき | いちばんてき | いっぽんてき | いっぱてき
+もっと{具体的}に説明してください。 | ぐたいてき | くたいてき | ぐだいてき | ぐていてき
+この話には、有名な人物が{登場}する。 | とうじょう | とじょう | どうじょう | とうじょ
+荷物は{郵便}で送った。 | ゆうびん | ゆうべん | ゆびん | ゆうひん
+{空席}があれば、今日の便に乗りたい。 | くうせき | くせき | からせき | そらせき
+{複数}の人が、その音を聞いていた。 | ふくすう | ふくす | ふくかず | ふっすう
+このお菓子の{原料}は米です。 | げんりょう | げんりょ | はらりょう | げんろう
+兄はまだ{独身}だ。 | どくしん | どくじん | とくしん | どっしん
+彼が来なかったのには、何か{事情}があるのだろう。 | じじょう | じしょう | じじょ | ことじょう
+このバスは、病院を{経由}して駅へ行く。 | けいゆ | けいゆう | きょうゆ | けゆう
+駅の{改札}を出たところで待っています。 | かいさつ | かいざつ | がいさつ | かいふだ
+朝の電車は、たいへん{混雑}する。 | こんざつ | こんさつ | こんぞう | まんざつ
+妹は、絵をかくのが{得意}だ。 | とくい | どくい | とおい | とくえ
+雨のため、旅行の予定を{変更}した。 | へんこう | へんこ | べんこう | へんごう
+{個人}の情報は、大切に守らなければならない。 | こじん | こにん | こひと | かじん
+足をけがして、{外科}に行った。 | げか | がいか | げが | そとか
+話すときは、{相手}の目を見なさい。 | あいて | そうて | あいで | あいしゅ
+{頭痛}がするので、早く帰った。 | ずつう | とうつう | ずうつう | とつう
+雨のあとで、{地面}がぬれている。 | じめん | ちめん | つちめん | じおも
+{上司}に相談してから決めます。 | じょうし | しょうし | じょし | うえし
+祖父の{畑}で、野菜を作っている。 | はたけ | はやし | にわ | もり
+お客さんを{玄関}で迎えた。 | げんかん | けんかん | げんがん | げかん
+父は小さな店を{経営}している。 | けいえい | けいえ | きょうえい | けいざい
+毎日、花を{観察}して記録する。 | かんさつ | かんざつ | がんさつ | けんさつ
+二つの商品の値段を{比較}した。 | ひかく | ひかい | びかく | ひがく
+この川は{浅い}ので、子どもでも遊べる。 | あさい | ふかい | あらい | せまい
+書類に{印鑑}を押す。 | いんかん | いんがん | えんかん | いんけん
+
+[hyoki]
+授業の前に{よしゅう}をしておく。 | 予習 | 預習 | 予修 | 与習
+{けんこう}のために、毎朝歩いている。 | 健康 | 建康 | 健庫 | 健交
+結果は、明日までに{ほうこく}してください。 | 報告 | 服告 | 報吉 | 放告
+進学のことで、先生に{そうだん}した。 | 相談 | 想談 | 相話 | 総談
+明日、会社の{めんせつ}を受ける。 | 面接 | 面説 | 免接 | 面設
+駅の{かいさつ}で待ち合わせた。 | 改札 | 改礼 | 回札 | 解札
+注文した本が{とどいた}。 | 届いた | 着いた | 居いた | 屈いた
+落としたコップが{われた}。 | 割れた | 害れた | 破れた | 別れた
+母がケーキを{やいて}くれた。 | 焼いて | 煙いて | 燃いて | 熱いて
+一晩で雪が五十センチも{つもった}。 | 積もった | 績もった | 責もった | 種もった
+古い雑誌を{すてた}。 | 捨てた | 拾てた | 払てた | 投てた
+昨日から歯が{いたい}。 | 痛い | 病い | 疲い | 通い
+彼は{まずしい}家に生まれた。 | 貧しい | 貸しい | 貨しい | 費しい
+この部屋は二人で住むには{せまい}。 | 狭い | 挟い | 猟い | 独い
+けがをしたところに薬を{ぬる}。 | 塗る | 途る | 除る | 徐る
+この店の魚は、とても{しんせん}だ。 | 新鮮 | 親鮮 | 新選 | 真鮮
+高速道路が{じゅうたい}している。 | 渋滞 | 渋帯 | 従滞 | 渋待
+今学期は{せいせき}が上がった。 | 成績 | 成積 | 正績 | 成責
+{こまった}ときは、いつでも電話してください。 | 困った | 固った | 因った | 囲った
+駅まで父を{むかえ}に行った。 | 迎え | 仰え | 抑え | 迫え
+大学で{けいざい}を勉強している。 | 経済 | 経剤 | 軽済 | 経斉
+天気は、野菜の値段に{えいきょう}する。 | 影響 | 映響 | 景響 | 影郷
+出発の時間をもう一度{かくにん}した。 | 確認 | 確忍 | 各認 | 隔認
+この機械の使い方は{ふくざつ}だ。 | 複雑 | 復雑 | 腹雑 | 複難
+インターネットで{じょうほう}を集める。 | 情報 | 状報 | 情服 | 請報
+兄に、犬の世話を{たのんだ}。 | 頼んだ | 願んだ | 預んだ | 額んだ
+気持ちを言葉で{つたえる}のは難しい。 | 伝える | 転える | 云える | 任える
+父が、壊れた時計を{なおして}くれた。 | 直して | 治して | 正して | 修して
+寒い日は、{あたたかい}スープが飲みたい。 | 温かい | 暖かい | 湿かい | 湯かい
+昨日は十時まで{ざんぎょう}した。 | 残業 | 算業 | 残働 | 産業
+このレストランは{きんえん}です。 | 禁煙 | 禁園 | 禁塩 | 琴煙
+みんなの幸せを{いのる}。 | 祈る | 折る | 祝る | 析る
+ジュースに{こおり}を入れてください。 | 氷 | 永 | 水 | 泳
+ビールを冷蔵庫で{ひやす}。 | 冷やす | 令やす | 凍やす | 涼やす
+子どものころの{きおく}は、あまりない。 | 記憶 | 記億 | 紀憶 | 起憶
+この{どうろ}は、夜になると車が少ない。 | 道路 | 道露 | 動路 | 道絡
+{じゅんばん}に並んでお待ちください。 | 順番 | 準番 | 順晩 | 頂番
+地域のお祭りに{さんか}した。 | 参加 | 参課 | 賛加 | 産加
+昨日あまり寝ていないので、{ねむい}。 | 眠い | 眼い | 睡い | 寝い
+去年と{くらべる}と、今年は暖かい。 | 比べる | 北べる | 此べる | 並べる
+友だちとの{やくそく}を忘れてしまった。 | 約束 | 約速 | 訳束 | 役束
+新しい家は、とても{かいてき}だ。 | 快適 | 快的 | 決適 | 回適
+この国は、自然が{ゆたか}だ。 | 豊か | 富か | 農か | 登か
+今月の{きゅうりょう}で、くつを買った。 | 給料 | 給科 | 供料 | 級料
+みんなが平和を{のぞんで}いる。 | 望んで | 臨んで | 忘んで | 盟んで
+申込書に{じゅうしょ}と名前を書く。 | 住所 | 住処 | 往所 | 重所
+この山の{けしき}は、とても美しい。 | 景色 | 影色 | 景式 | 計色
+姉は来月{けっこん}する。 | 結婚 | 結昏 | 給婚 | 結根
+
+[bun]
+この服は、値段は高いが、{品質}がいい。 | 種類 | 商売 | 順番 | These clothes are expensive, but the quality is good.
+雨が降ったので、遠足は来週に{延期}された。 | 中止 | 遅刻 | 停電 | It rained, so the trip was put off until next week.
+新しい仕事には慣れたが、{責任}が重くて大変だ。 | 原因 | 関係 | 効果 | I'm used to the new job, but it carries a lot of responsibility.
+このくつは{きつくて=tight}、歩くと足が痛い。 | ゆるくて=loose | かゆくて=itchy | くやしくて=frustrating | These shoes are tight and hurt when I walk.
+急に犬が飛び出してきて、{びっくり=surprised}した。 | がっかり=disappointed | すっきり=refreshed | ぐっすり=sound asleep | A dog suddenly jumped out and startled me.
+昨日は疲れていたので、朝まで{ぐっすり=soundly}眠った。 | がっかり=disappointed | はっきり=clearly | うっかり=carelessly | I was tired yesterday and slept soundly until morning.
+{うっかり=carelessly}して、電車にかさを忘れてしまった。 | ぐっすり=soundly | すっきり=refreshed | ぴったり=exactly | I carelessly left my umbrella on the train.
+この店は、夜遅くまで{営業}している。 | 残業 | 作業 | 卒業 | This shop is open until late at night.
+お客さんの{希望}に合わせて、部屋を用意します。 | 自慢 | 成功 | 記念 | We prepare the room to suit the guest's wishes.
+セーターを洗ったら、{縮んで=to shrink}しまった。 | 破って=to tear | 折れて=to snap | 枯れて=to wither | The sweater shrank when I washed it.
+水をやらなかったので、花が{枯れて=to wither}しまった。 | 縮んで=to shrink | 溶けて=to melt | 割れて=to break; to crack | I didn't water the flowers and they withered.
+暑さで、アイスクリームが{溶けて=to melt}しまった。 | 枯れて=to wither | 折れて=to snap | 縮んで=to shrink | The ice cream melted in the heat.
+会議で、自分の意見を{主張}した。 | 営業 | 出張 | 案内 | I put forward my opinion at the meeting.
+父は仕事で、よく海外へ{出張}する。 | 主張 | 営業 | 出場 | My father often travels abroad on business.
+スーパーで、チーズを{試食}した。 | 食事 | 試合 | 食欲 | I tasted some cheese at the supermarket.
+熱があって、{食欲}がない。 | 食事 | 試食 | 栄養 | I have a fever and no appetite.
+野菜は、{栄養}があるので、体にいい。 | 食欲 | 食器 | 味方 | Vegetables are nutritious and good for you.
+使ったお金を{計算}したら、五千円足りなかった。 | 計画 | 観察 | 想像 | When I added up what I'd spent, five thousand yen was missing.
+写真を見て、昔のことを{懐かしく=nostalgic}思った。 | 詳しく=in detail | 激しく=violently | まぶしく=dazzling | The photo made me feel nostalgic for the old days.
+夜中に電話がかかってくるなんて、{怪しい=suspicious}。 | 懐かしい=nostalgic | 眩しい=dazzling | 詳しい=detailed | A phone call in the middle of the night is suspicious.
+太陽の光が{まぶしくて=dazzling}、目を開けていられない。 | くわしくて=detailed | はげしくて=violent | かゆくて=itchy | The sunlight is so dazzling that I can't keep my eyes open.
+詳しいことは、{直接}会って話しましょう。 | 正直 | 直線 | 率直=frank | Let's meet in person and talk about the details.
+友だちとけんかをしたが、すぐに{仲直り}した。 | 仲間 | 乗り換え | 引っ越し | I fought with my friend, but we soon made up.
+部屋の{家具}を動かして、そうじをした。 | 道具 | 食器 | 家事 | I moved the furniture and cleaned the room.
+チケットは、一人二枚までに{制限}されている。 | 解決 | 発展 | 実現 | Tickets are limited to two per person.
+話し合って、問題を{解決}した。 | 制限 | 成長 | 想像 | We talked and solved the problem.
+子どものころの夢が、ついに{実現}した。 | 解決 | 発展 | 制限 | My childhood dream finally came true.
+{将来}のことを考えて、毎月貯金している。 | 過去 | 途中 | 最初 | I save every month with the future in mind.
+家へ帰る{途中}で、友だちに会った。 | 最中 | 将来 | 中間 | I met a friend on the way home.
+食事の{最中}に、電話が鳴った。 | 夜中 | 中間 | 空中 | The phone rang right in the middle of dinner.
+この映画は、本当にあった話を{もと=basis}に作られた。 | つい=unintentionally | かぎ=key | わけ=reason | This film was made from a true story.
+新しい{アイデア=idea}が、なかなか浮かばない。 | アンケート=questionnaire | スピード=speed | カロリー=calories | I can't come up with a new idea.
+商品について、客に{アンケート=questionnaire}をとった。 | アイデア=idea | サイン=signature | キャンセル=cancellation | We gave customers a questionnaire about the product.
+熱が出たので、ホテルの予約を{キャンセル=cancellation}した。 | リサイクル=recycling | チェック=check | サービス=service | I had a fever, so I cancelled the hotel booking.
+書類のここに{サイン=signature}をお願いします。 | デザイン=design | スピーチ=speech | アナウンス=announcement | Please sign here on the document.
+空きびんは、集めて{リサイクル=recycling}する。 | キャンセル=cancellation | サイン=signature | スタート=start | Empty bottles are collected and recycled.
+このかばんは、{デザイン=design}がいいので人気がある。 | サイン=signature | スタート=start | アナウンス=announcement | This bag is popular for its good design.
+電車が遅れているという{アナウンス=announcement}があった。 | アンケート=questionnaire | デザイン=design | スピーチ=speech | There was an announcement that the train was late.
+部屋の空気が悪いので、窓を開けて{換気}した。 | 乾燥 | 冷凍 | 暖房 | The air was stale, so I opened the window to let fresh air in.
+冬は空気が{乾燥}して、のどが痛くなる。 | 換気 | 冷凍 | 沸騰=boiling | In winter the air is dry and my throat gets sore.
+余った肉は、{冷凍}しておこう。 | 乾燥 | 換気 | 冷房 | Let's freeze the leftover meat.
+両親は、私の留学に{賛成}してくれた。 | 感謝 | 成長 | 出席 | My parents agreed to my studying abroad.
+彼は、私たちの{期待}どおり、試合に勝った。 | 心配 | 賛成 | 感謝 | He won the match, just as we'd hoped.
+この子は、一年で五センチも{成長}した。 | 成功 | 完成 | 賛成 | This child has grown five centimetres in a year.
+新しい薬の{効果}は、すぐに出た。 | 目的 | 成績 | 原因 | The new medicine worked right away.
+テストの{結果}は、来週分かる。 | 効果 | 原因 | 目的 | We'll know the test results next week.
+旅行の{目的}は、古い寺を見ることだ。 | 効果 | 結果 | 原因 | The purpose of the trip is to see old temples.
+今年の{目標}は、本を五十冊読むことだ。 | 目次=table of contents | 結果 | 理由 | My goal this year is to read fifty books.
+大きな荷物は{じゃま=in the way}になるので、ロッカーに入れた。 | むだ=waste | うそ=lie | けち=stingy | The big bag gets in the way, so I put it in a locker.
+使わない部屋の電気をつけておくのは、{むだ=a waste}だ。 | じゃま=in the way | にがて=weak point | まし=better | Leaving lights on in rooms you don't use is a waste.
+あの人は、お金があるのに{けち=stingy}で、何も買ってくれない。 | むだ=wasteful | らく=easy | ひま=free | He has money, but he's stingy and never buys anything for us.
+彼女は、自分の意見を{はっきり=clearly}言う人だ。 | ぐっすり=soundly | うっかり=carelessly | そっくり=exactly alike | She says clearly what she thinks.
+弟は、父に{そっくり=exactly alike}だ。 | はっきり=clearly | すっきり=refreshed | ぴったり=a perfect fit | My brother looks just like our father.
+このくつは、私の足に{ぴったり=a perfect fit}だ。 | そっくり=exactly alike | しっかり=firmly | のんびり=in a relaxed way | These shoes fit my feet perfectly.
+休みの日は、家で{のんびり=in a relaxed way}過ごしたい。 | うっかり=carelessly | がっかり=disappointed | ぴったり=exactly | On my day off I want to relax at home.
+待っている間、みんな{いらいら=irritated}していた。 | きらきら=sparkling | ぺらぺら=fluent | がらがら=empty | Everyone was getting irritated while waiting.
+夜空に、星が{きらきら=sparkling}光っている。 | いらいら=irritated | ばらばら=scattered | ぺらぺら=fluent | The stars are twinkling in the night sky.
+彼は、英語が{ぺらぺら=fluent}だ。 | きらきら=sparkling | ぎりぎり=just barely | がらがら=empty | He speaks fluent English.
+走って、{ぎりぎり=just in time}電車に間に合った。 | どきどき=nervously | ばらばら=scattered | ぺらぺら=fluently | I ran and just made the train.
+面接の前は、胸が{どきどき=pounding}した。 | ぎりぎり=just barely | がらがら=empty | ばらばら=scattered | My heart was pounding before the interview.
+日曜日の朝の電車は、{がらがら=almost empty}だった。 | どきどき=pounding | ぺらぺら=fluent | いらいら=irritated | The Sunday morning train was almost empty.
+この本は難しいが、{何度も}読むうちに分かってきた。 | 今にも=at any moment | めったに=rarely | 少しも=not at all | The book is hard, but I came to understand it by reading it many times.
+彼は、{めったに=rarely}会社を休まない。 | しばしば=often | たびたび=many times | ついに=finally | He hardly ever takes a day off work.
+空が暗くて、{今にも=at any moment}雨が降りそうだ。 | 何度も=many times | さっき=a moment ago | めったに=rarely | The sky is dark and it looks like rain any minute.
+その話は、{すでに=already}みんな知っている。 | さらに=furthermore | たとえ=even if | まさか=no way | Everyone already knows that story.
+雨が降ってきた。{しかも=what's more}、風も強くなった。 | または=or | つまり=in other words | ところで=by the way | It started to rain. What's more, the wind got up.
+父の兄、{つまり=in other words}私のおじは、医者だ。 | しかも=what's more | または=or | すると=then | My father's elder brother, that is, my uncle, is a doctor.
+この道具は、使い方が簡単なので、{初心者}でも使える。 | 参加者 | 歩行者 | 経営者 | This tool is simple, so even a beginner can use it.
+車を運転するときは、{歩行者}に気をつけましょう。 | 初心者 | 参加者 | 司会者 | When you drive, watch out for pedestrians.
+結婚式の{司会}を、友人に頼んだ。 | 面接 | 受験 | 出張 | I asked a friend to be the master of ceremonies at the wedding.
+この川の{深さ}は、二メートルぐらいだ。 | 重さ | 明るさ | 若さ | This river is about two metres deep.
+電車が{混雑}しているので、次のを待とう。 | 感動 | 集中 | 中止 | The train is packed, so let's wait for the next one.
+うるさくて、勉強に{集中}できない。 | 混雑 | 感動 | 成長 | It's so noisy that I can't concentrate on my studies.
+彼の音楽に{感動}して、涙が出た。 | 参加 | 集中 | 反対 | His music moved me to tears.
+先輩に{感謝}の気持ちを伝えたい。 | 我慢 | 期待 | 自慢 | I want to tell my senior how grateful I am.
+彼は、新しい車をみんなに{自慢}している。 | 感謝 | 期待 | 我慢 | He's showing off his new car to everyone.
+歯が痛かったが、仕事が終わるまで{我慢}した。 | 自慢 | 遠慮 | 満足 | My tooth hurt, but I put up with it until work was over.
+今の生活に、とても{満足}している。 | 我慢 | 完成 | 成功 | I'm very satisfied with my life now.
+地震で、棚から本が{落ちて=to fall}きた。 | 倒して=to knock over | 折れて=to snap | 枯れて=to wither | Books fell off the shelf in the earthquake.
+スープが熱いので、少し{冷まして=to let cool}から飲む。 | 凍って=to freeze | 溶かして=to melt | 乾かして=to dry | The soup is hot, so I let it cool a little first.
+ぬれた服を{乾かす=to dry}。 | 冷ます=to let cool | 溶かす=to melt | 焦がす=to burn | I dry the wet clothes.
+牛乳を火にかけたまま忘れて、なべを{焦がして=to burn}しまった。 | 乾かして=to dry | 冷まして=to let cool | 凍らせて=to freeze | I forgot the milk on the stove and burnt the pan.
+重い荷物を持ち上げて、{腰}を痛めた。 | 髪=hair | 涙 | 汗 | I hurt my back lifting something heavy.
+部屋が{散らかって=to be messy}いるので、片づけよう。 | 片づいて=to be tidy | 散って=to scatter (petals) | 重なって=to pile up | The room is a mess, so let's tidy up.
+桜の花が{散って=to fall (petals)}しまった。 | 散らかって=to be messy | 転んで=to fall over | 沈んで=to sink | The cherry blossoms have fallen.
+階段で{転んで=to fall over}、足をけがした。 | 沈んで=to sink | 散って=to scatter | 飛んで=to fly | I fell on the stairs and hurt my leg.
+太陽が、西の海に{沈んだ=to sink}。 | 転んだ=to fall over | 溶けた=to melt | 枯れた=to wither | The sun sank into the western sea.
+切符を{なくして=to lose}しまい、駅員に相談した。 | 余って=to be left over | こわれて=to break | 外れて=to come off | I lost my ticket and talked to the station staff.
+
+[iikae]
+この{単語}の意味を調べた。 | 言葉 | 文章 | 記号 | 発音 | 単語 is a single word.
+彼の話は{退屈だった}。 | つまらなかった | 短かった | 難しかった | 楽しかった | 退屈 means boring.
+来週までに書類を{提出して}ください。 | 出して | 見せて | 直して | 読んで | 提出する is the formal word for handing something in.
+駅で{偶然}先生に会った。 | たまたま | やっと | 久しぶりに | すぐに | 偶然 and たまたま both mean by chance.
+この町は{年々}人口が増えている。 | 毎年 | 今年 | 最近 | 急に | 年々 means year after year.
+彼女は{ほがらかな}人だ。 | 明るい | まじめな | やさしい | おとなしい | ほがらか describes a cheerful person.
+今日の練習は、ここで{おしまい}にしましょう。 | 終わり | 休み | 始まり | 秘密 | おしまい is the end.
+この方法は{不可能}だ。 | できない | 安くない | 簡単だ | 新しい | 不可能 means impossible.
+{うっかりして}、かぎを忘れた。 | 不注意で | 急いでいて | 疲れていて | わざと | うっかり means through carelessness.
+彼は{勝手に}私の本を持っていった。 | 許可をもらわずに | 楽しそうに | 静かに | 急いで | 勝手に means without asking.
+{さっき}電話があった。 | 少し前に | 昨日 | 何回も | 朝早く | さっき means a little while ago.
+この道は{カーブ}が多い。 | 曲がったところ | 坂 | 信号 | 細いところ | カーブ comes from “curve”.
+飛行機が{遅れた}理由を聞いた。 | 時間どおりに来なかった | 飛ばなかった | 早く着いた | 混んでいた | 遅れる means to be late.
+今日は{くたくただ}。 | とても疲れた | とても暑い | とてもうれしい | とても忙しい | くたくた means worn out.
+彼は{約}一時間後に来る。 | だいたい | ちょうど | たった | 必ず | 約 comes before numbers: about.
+{あらゆる}方法を試した。 | すべての | 新しい | 簡単な | いろいろな人の | あらゆる means every possible.
+会議の時間を{変更した}。 | 変えた | 決めた | 知らせた | 確かめた | 変更する is the formal word for change.
+彼女の{長所}は、だれにでも親切なところだ。 | いいところ | 悪いところ | 変なところ | 強いところ | 長所 is a good point; 短所 is a bad one.
+その話を聞いて、{ほっとした}。 | 安心した | 驚いた | 悲しくなった | 腹が立った | ほっとする means to feel relieved.
+このレストランは{いつも満員だ}。 | いつも客でいっぱいだ | いつもすいている | いつも料理がおいしい | いつも静かだ | 満員 means full of people.
+兄は、来月{引っ越す}。 | 住む所を変える | 仕事を変える | 旅行に行く | 国へ帰る | 引っ越す means to move house.
+彼は{冗談}を言うのが好きだ。 | 面白いこと | 難しいこと | 悪口 | 本当のこと | 冗談 is a joke.
+この辞書は、とても{役に立つ}。 | 便利だ | 重い | 高い | 厚い | 役に立つ means to be useful.
+雨は、{次第に}強くなった。 | だんだん | 急に | 少しだけ | また | 次第に means gradually.
+{単純な}問題なのに、間違えてしまった。 | 簡単な | 大事な | 同じ | 難しい | 単純 means simple.
+彼の態度に{腹が立った}。 | 怒りを感じた | 驚いた | 感心した | 安心した | 腹が立つ means to get angry.
+この機械を{使用する}ときは、注意してください。 | 使う | 運ぶ | 直す | 買う | 使用する is the formal word for use.
+彼は、{ようやく}仕事を見つけた。 | やっと | すぐに | 自分で | もう一度 | ようやく means at last.
+{当然}、宿題は自分でするべきだ。 | もちろん | たぶん | なるべく | 毎日 | 当然 means naturally, of course.
+このかばんは{手ごろな}値段だ。 | 高すぎない | とても高い | 決まった | 前と同じ | 手ごろ means reasonable, just right.
+友人に旅行に{誘われた}。 | 一緒に行こうと言われた | 行くなと言われた | 連れていけと言われた | 行ったと言われた | 誘う means to invite someone along.
+彼女は{おしゃべりだ}。 | よく話す | あまり話さない | 話が上手だ | 声が大きい | おしゃべり is a chatterbox.
+この薬は{すぐに効く}。 | 飲むとすぐによくなる | すぐになくなる | すぐに買える | すぐに苦くなる | 効く means to work, to have an effect.
+作文の{テーマ}を決めた。 | 中心になる内容 | 全体の長さ | 書く順番 | 字の大きさ | テーマ is what a piece is about.
+彼は、{まったく}お酒を飲まない。 | 全然 | あまり | めったに | 最近 | まったく～ない means not at all.
+明日の試合は{きっと}勝てる。 | 必ず | もしかしたら | 簡単に | 今度も | きっと shows you are sure.
+電車の中では、{さわがないで}ください。 | うるさくしないで | 立たないで | 食べないで | 走らないで | さわぐ means to be noisy.
+彼は、私の{あこがれの}先輩だ。 | あのようになりたいと思う | よく一緒に遊ぶ | 昔から知っている | 同じ会社で働く | あこがれ is admiration and longing.
+道に迷って、{あわてた}。 | どうしたらいいか分からず急いだ | ゆっくり歩いた | 面白いと思った | 静かに待った | あわてる means to panic, to be flustered.
+このスープは、{味が薄い}。 | 味があまりしない | 味がとても濃い | 味が変だ | 味がおいしい | 味が薄い means weakly flavoured.
+
+[yoho]
+発生=to occur | 高速道路で大きな事故が{発生}した。 | 庭に、きれいな花が{発生}した。 > 咲いた | 今年も、畑にいい野菜が{発生}した。 > できた | 新しい本が、来週{発生}する。 > 発売される
+募集=to recruit; to invite applications | あの店では、アルバイトを{募集}している。 | 兄は、古い切手を{募集}している。 > 集めて | 会議室に、社員を{募集}した。 > 集合させた | 毎月、三万円ずつ{募集}している。 > 貯金して
+身につける=to acquire (a skill) | 留学して、英語を{身につけた}。 | 冷蔵庫に、野菜を{身につけた}。 > 入れた | 駅で、落とし物を{身につけた}。 > 見つけた | 壁に、カレンダーを{身につけた}。 > かけた
+断る=to refuse | 用事があったので、友だちの誘いを{断った}。 | 部屋が暑いので、窓を{断った}。 > 開けた | 毎朝、七時に{断って}、顔を洗う。 > 起きて | 借りた本を、図書館に{断った}。 > 返した
+緊張 | 大勢の前で話すときは、いつも{緊張}する。 | 冬になると、空気が{緊張}する。 > 乾燥 | 朝の道路は、車で{緊張}している。 > 渋滞 | 旅行の前の夜は、荷物を{緊張}する。 > 準備
+中古 | お金がないので、{中古}の車を買った。 | {中古}の友だちと、十年ぶりに会った。 > 昔 | 祖母は、もう八十歳で{中古}だ。 > 高齢 | この町には、{中古}な寺が多い。 > 古い
+内緒=a secret | このことは、母には{内緒}にしてください。 | 部屋の{内緒}は、とても広かった。 > 中 | この本の{内緒}を、短く説明してください。 > 内容 | 図書館では、{内緒}にしてください。 > 静か
+落ち着く=to calm down | 地震のときは、まず{落ち着いて}行動しましょう。 | 木の葉が、地面に{落ち着いた}。 > 落ちた | 電車は、九時に東京駅に{落ち着く}。 > 着く | かばんを、いすの上に{落ち着いた}。 > 置いた
+あふれる=to overflow | おふろのお湯が{あふれて}、床がぬれてしまった。 | 砂糖が水に{あふれて}、見えなくなった。 > 溶けて | 駅で、財布から百円が{あふれた}。 > 落ちた | この夏は、気温が三十五度を{あふれた}。 > 超えた
+植える=to plant | 庭に、桜の木を{植えた}。 | 壁に、新しい電話を{植えた}。 > 取り付けた | 銀行に、お金を{植えた}。 > 預けた | 引き出しに、手紙を{植えた}。 > しまった
+外食 | 今日は料理をしたくないので、{外食}しよう。 | 天気がいいから、公園でお弁当を{外食}しよう。 > 食べよう | この料理は、{外食}の人にも人気がある。 > 外国 | 夏休みは、海へ{外食}に行った。 > 旅行
+発展=development | この町は、駅ができてから大きく{発展}した。 | 子どもの身長が、一年で十センチ{発展}した。 > 伸びた | 練習して、ピアノが{発展}した。 > 上達 | 昨日より、熱が{発展}した。 > 上がった
+期限 | レポートを出す{期限}は、金曜日です。 | 映画の{期限}は、二時間ぐらいです。 > 長さ | 待ち合わせの{期限}に、三十分遅れた。 > 時間 | 夏の{期限}は、海の近くで過ごした。 > 間
+訪問 | 先生のお宅を{訪問}した。 | 忘れ物をして、家に{訪問}した。 > 戻った | 毎朝八時に、会社に{訪問}する。 > 出勤 | 分からないことを、駅員に{訪問}した。 > 質問
+受け取る=to receive | 受付で、荷物を{受け取った}。 | かぜを{受け取って}、学校を休んだ。 > ひいて | 先生の説明を、よく{受け取って}ください。 > 聞いて | 去年、大学の試験を{受け取った}。 > 受けた
+ふらふら=dizzy; unsteady | 熱があって、頭が{ふらふら}する。 | 星が、空で{ふらふら}光っている。 > きらきら | 姉は、英語を{ふらふら}話す。 > ぺらぺら | 新しいくつは、{ふらふら}で気持ちがいい。 > ぴったり
+指示 | 地震のときは、係員の{指示}に従ってください。 | 花が咲いて、春の{指示}を感じた。 > 気配 | 駅までの{指示}を、友だちにかいてもらった。 > 地図 | 友人の誕生日の{指示}に、花を贈った。 > お祝い
+重ねる=to pile up; to repeat | 使ったお皿を、テーブルに{重ねて}置いた。 | 駅前に、大勢の人が{重ねて}いる。 > 集まって | 電車を{重ねて}、海まで行った。 > 乗り継いで | 赤と青を{重ねる}と、どちらが好きですか。 > 比べる
+もったいない=wasteful | まだ食べられるのに、捨てるのは{もったいない}。 | 約束を忘れるなんて、友だちに{もったいない}。 > 申し訳ない | このかばんは、軽くて{もったいない}。 > 使いやすい | 一人で夜道を歩くのは、{もったいない}。 > 危ない
+活動=activity | 休みの日は、ボランティア{活動}をしている。 | 毎朝、公園で軽い{活動}をしている。 > 運動 | 電池がなくて、時計が{活動}しなくなった。 > 動く | 台風が、北へ{活動}している。 > 移動して
+似る=to look like | 弟は、父によく{似て}いる。 | その服は、あなたによく{似て}いる。 > 似合って | 兄の身長は、父の身長に{似た}。 > 追いついた | 二つの答えが{似て}、正解だった。 > 合って
+想像 | 百年後の町を{想像}して、絵をかいた。 | 明日の天気は、雨だと{想像}されている。 > 予想 | 駅で、昔の友だちの名前を{想像}した。 > 思い出した | 来年、大学に行くことを{想像}している。 > 計画
+消費 | 夏は、電気の{消費}が増える。 | 古い服を、ごみの日に{消費}した。 > 捨てた | 雨で、道の雪が{消費}した。 > 消えた | この道は、朝、車で{消費}する。 > 混雑
+性格 | 妹は、明るい{性格}だ。 | この薬は、苦い{性格}がある。 > 味 | この部屋の{性格}は、六畳だ。 > 広さ | 兄は、背が高い{性格}だ。 > ほう
+済ませる=to finish; to get done | 宿題を{済ませて}から、遊びに行った。 | 雨が{済ませた}ので、出かけよう。 > やんだ | 二つの会社を{済ませて}、大きい会社にした。 > 合わせて | 駅の前で、車を{済ませて}ください。 > 止めて
+詳しい=detailed; well informed | 彼は、日本の歴史に{詳しい}。 | この布は、とても{詳しい}ので、すぐ破れる。 > 薄い | 砂糖の粒が{詳しい}。 > 細かい | 今日は、空が青くて{詳しい}。 > 美しい
+突然 | {突然}電気が消えて、びっくりした。 | {突然}空港に着いたら、電話してください。 > 無事に | 毎週日曜日は、{突然}そうじをする。 > 必ず | あと十分で、{突然}映画が始まる。 > いよいよ
+通り過ぎる=to go past | 考えごとをしていて、家の前を{通り過ぎて}しまった。 | この本は、字が{通り過ぎて}読めない。 > 小さすぎて | 昨日は、ビールを{通り過ぎた}。 > 飲み過ぎた | 試験に{通り過ぎて}、うれしかった。 > 合格して
+交換 | 電池が切れたので、新しいのに{交換}した。 | 駅で、地下鉄に{交換}した。 > 乗り換えた | 日本語を、英語に{交換}した。 > 翻訳 | 会議の時間を、三時に{交換}した。 > 変更
+迷う=to hesitate; to get lost | どちらの色にするか{迷って}いる。 | 大事な書類が{迷って}しまった。 > なくなって | 友だちの名前を{迷って}しまった。 > 忘れて | 計算を{迷って}、答えが違った。 > 間違えて
+経つ=to pass (time) | 日本に来てから、もう三年が{経った}。 | 電車が、目の前を{経った}。 > 通った | 毎朝、公園を三十分{経つ}。 > 歩く | 夕方、太陽が西の海に{経った}。 > 沈んだ
+確かめる=to check | 出かける前に、かぎをかけたか{確かめた}。 | 友だちに会う日を、来週に{確かめた}。 > 決めた | 辞書を{確かめて}、本を読んだ。 > 引いて | 先生に、間違いを{確かめられた}。 > 直された
+代表 | クラスの{代表}として、あいさつをした。 | 今日は、部長の{代表}に私が来ました。 > 代わり | 電気の{代表}を、銀行で払った。 > 代金 | 牛乳がないので、水を{代表}に使った。 > 代わり
+苦手 | 私は、人の前で話すのが{苦手}だ。 | この薬は{苦手}で、飲みにくい。 > 苦くて | 重い荷物で、手が{苦手}だ。 > 痛い | 彼は病気で、今とても{苦手}だ。 > 苦しそう
+量 | 最近、食べる{量}を減らしている。 | この箱の{量}は、三十センチだ。 > 高さ | 教室にいる学生の{量}を数えた。 > 数 | この荷物の{量}は、五キロだ。 > 重さ
+あきる=to get tired of | 毎日カレーでは、{あきて}しまう。 | 一日中歩いて、足が{あきた}。 > 疲れた | 店が{あきる}のは、十時だ。 > 開く | お金が{あきて}、何も買えない。 > なくなって
+完成 | 新しい橋が、ついに{完成}した。 | 夏休みの旅行が、{完成}した。 > 終わった | 兄は、今年大学を{完成}した。 > 卒業 | 話し合って、二人の意見が{完成}した。 > 一致
+なつかしい=nostalgic; dear old | {なつかしい}歌を聞いて、子どものころを思い出した。 | 外は雪で、とても{なつかしい}。 > 寒い | {なつかしい}ニュースを聞いて、泣いてしまった。 > 悲しい | 祖父は、{なつかしい}ころから体が弱い。 > 若い
+配る=to hand out | 先生は、学生にプリントを{配った}。 | 友だちに、誕生日のプレゼントを{配った}。 > 贈った | 車の鍵を、母に{配った}。 > 渡した | 会社に、休むことを{配った}。 > 伝えた
+守る=to keep; to protect | 交通のルールを{守りましょう}。 | 借りた本は、来週までに{守りましょう}。 > 返しましょう | 出かけるとき、電気を{守りましょう}。 > 消しましょう | 新しい言葉を、毎日{守りましょう}。 > 覚えましょう

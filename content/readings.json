@@ -1,4 +1,605 @@
 {
-  "fix": { "私": "わたし", "日本": "にほん", "明日": "あした", "昨日": "きのう", "今日": "きょう", "今朝": "けさ", "今晩": "こんばん", "一人": "ひとり", "二人": "ふたり", "何": "なに", "家": "いえ", "角": "かど" },
-  "gloss": {}
+"fix": {
+"私": "わたし",
+"日本": "にほん",
+"明日": "あした",
+"昨日": "きのう",
+"今日": "きょう",
+"今朝": "けさ",
+"今晩": "こんばん",
+"一人": "ひとり",
+"二人": "ふたり",
+"何": "なに",
+"家": "いえ",
+"角": "かど"
+},
+"gloss": {
+"あれ": [
+"あれ",
+"that (over there); hey?"
+],
+"いちご": [
+"いちご",
+"strawberry"
+],
+"いったん": [
+"いったん",
+"once; for the moment"
+],
+"いっぱい": [
+"いっぱい",
+"full; a lot"
+],
+"いとう": null,
+"いる": [
+"いる",
+"to need; to be (living things)"
+],
+"うえ": [
+"うえ",
+"above; on top of that"
+],
+"おく": [
+"おく",
+"to put; to leave as is"
+],
+"あと": [
+"あと",
+"after; later; the rest"
+],
+"かく": [
+"かく",
+"to write"
+],
+"かん": [
+"かん",
+"can (tin)"
+],
+"けんか": [
+"けんか",
+"quarrel; fight"
+],
+"こう": [
+"こう",
+"like this"
+],
+"ここ": [
+"ここ",
+"here"
+],
+"さく": [
+"さく",
+"to bloom"
+],
+"しかり": null,
+"しがい": [
+"しがい",
+"being worth doing"
+],
+"しょう": null,
+"せい": [
+"せい",
+"fault; because of"
+],
+"そう": [
+"そう",
+"so; in that way"
+],
+"そこ": [
+"そこ",
+"there"
+],
+"そろそろ": [
+"そろそろ",
+"soon; about time"
+],
+"ため": [
+"ため",
+"for the sake of; because of"
+],
+"つく": [
+"つく",
+"to be attached; to come on"
+],
+"つい": [
+"つい",
+"without meaning to"
+],
+"どう": [
+"どう",
+"how"
+],
+"なか": [
+"なか",
+"inside; middle"
+],
+"なし": [
+"なし",
+"without; none"
+],
+"なれ": null,
+"はう": null,
+"はく": [
+"はく",
+"to put on (shoes, trousers)"
+],
+"はる": [
+"はる",
+"to stick on"
+],
+"はっと": [
+"はっと",
+"with a start"
+],
+"ふり": [
+"ふり",
+"pretence"
+],
+"まつ": [
+"まつ",
+"to wait"
+],
+"もっとも": [
+"もっとも",
+"most; however"
+],
+"もの": [
+"もの",
+"thing; person"
+],
+"よう": [
+"よう",
+"way; like; so that"
+],
+"ようやく": [
+"ようやく",
+"at last"
+],
+"よく": [
+"よく",
+"often; well"
+],
+"よる": [
+"よる",
+"to depend on; to be based on"
+],
+"カラー": [
+"カラー",
+"colour"
+],
+"モモ": null,
+"ロット": null,
+"リン": null,
+"アリ": null,
+"みらい": null,
+"ひかり": null,
+"ソフト": [
+"ソフト",
+"software"
+],
+"フロント": [
+"フロント",
+"front desk"
+],
+"シール": [
+"シール",
+"sticker"
+],
+"ぴったり": [
+"ぴったり",
+"exactly"
+],
+"ひく": [
+"ひく",
+"to catch (a cold); to play; to pull"
+],
+"らち": null,
+"とも": null,
+"とれる": [
+"とれる",
+"to be taken; to come off"
+],
+"おかげ": [
+"おかげ",
+"thanks to"
+],
+"おとなしい": [
+"おとなしい",
+"quiet; gentle"
+],
+"けいたい": [
+"けいたい",
+"mobile phone"
+],
+"けっこう": [
+"けっこう",
+"fine; quite"
+],
+"こたえる": [
+"こたえる",
+"to answer; to hit hard"
+],
+"しばらく": [
+"しばらく",
+"for a while"
+],
+"すっかり": [
+"すっかり",
+"completely"
+],
+"せっかく": [
+"せっかく",
+"after all the trouble; specially"
+],
+"だいじょうぶ": [
+"だいじょうぶ",
+"all right"
+],
+"つまり": [
+"つまり",
+"in other words"
+],
+"ふしぎ": [
+"ふしぎ",
+"strange; mysterious"
+],
+"やさしい": [
+"やさしい",
+"kind; easy"
+],
+"わざわざ": [
+"わざわざ",
+"specially; going out of one's way"
+],
+"みやげ": [
+"みやげ",
+"souvenir"
+],
+"いかん": null,
+"まずい": [
+"まずい",
+"bad-tasting; awkward"
+],
+"ずっと": [
+"ずっと",
+"the whole time; by far"
+],
+"たび": [
+"たび",
+"each time; trip"
+],
+"いずれ": [
+"いずれ",
+"sooner or later"
+],
+"かかわる": [
+"かかわる",
+"to be involved"
+],
+"あたる": [
+"あたる",
+"to hit; to win"
+],
+"しれる": null,
+"わり": [
+"わり",
+"rate; considering"
+],
+"なお": [
+"なお",
+"furthermore; still"
+],
+"ただ": [
+"ただ",
+"just; only; but"
+],
+"かまう": [
+"かまう",
+"to mind"
+],
+"かしこまる": [
+"かしこまる",
+"certainly (polite reply)"
+],
+"ばらばら": [
+"ばらばら",
+"all different; scattered"
+],
+"まね": [
+"まね",
+"imitation"
+],
+"こつ": [
+"こつ",
+"knack"
+],
+"ひたすら": [
+"ひたすら",
+"single-mindedly"
+],
+"もと": [
+"もと",
+"origin; under"
+],
+"わけ": [
+"わけ",
+"reason; meaning"
+],
+"ずれ": [
+"ずれ",
+"gap; difference"
+],
+"ライト": [
+"ライト",
+"light"
+],
+"ファン": [
+"ファン",
+"fan"
+],
+"まし": [
+"まし",
+"better"
+],
+"どれ": [
+"どれ",
+"which one"
+],
+"ちそう": [
+"ごちそう",
+"a treat; a feast"
+],
+"もったい": [
+"もったいない",
+"wasteful"
+],
+"一方": [
+"いっぽう",
+"one side; on the other hand"
+],
+"一日": [
+"いちにち",
+"one day"
+],
+"一行": [
+"いちぎょう",
+"one line"
+],
+"丈夫": [
+"じょうぶ",
+"strong; sturdy"
+],
+"お世話": [
+"おせわ",
+"care; looking after someone"
+],
+"お召し": [
+"おめし",
+"wearing (polite)"
+],
+"人手": [
+"ひとで",
+"helping hands; manpower"
+],
+"何人": [
+"なんにん",
+"how many people"
+],
+"何時": [
+"なんじ",
+"what time"
+],
+"入り方": null,
+"係": [
+"かかり",
+"person in charge"
+],
+"前後": [
+"ぜんご",
+"before and after"
+],
+"堪える": [
+"たえる",
+"to bear; to be worth"
+],
+"方": [
+"かた",
+"person (polite); way"
+],
+"日間": [
+"にちかん",
+"days (a period)"
+],
+"昨夜": [
+"さくや",
+"last night"
+],
+"月中": null,
+"楽": [
+"らく",
+"easy; comfortable"
+],
+"正しく": [
+"ただしく",
+"correctly"
+],
+"空く": [
+"あく",
+"to become empty; to be free"
+],
+"筋": [
+"すじ",
+"reason; the proper way"
+],
+"若気": null,
+"連れ": [
+"つれ",
+"companion"
+],
+"降り": null,
+"雪下ろし": [
+"ゆきおろし",
+"clearing snow off the roof"
+],
+"額": [
+"がく",
+"amount; sum"
+],
+"館": [
+"かん",
+"building; hall"
+],
+"飲み込み": [
+"のみこみ",
+"grasp; quickness to learn"
+],
+"言い過ぎ": [
+"いいすぎ",
+"saying too much"
+],
+"先": [
+"さき",
+"ahead; first"
+],
+"工夫": [
+"くふう",
+"clever idea; ingenuity"
+],
+"例": [
+"れい",
+"example"
+],
+"気": [
+"き",
+"feeling; mind"
+],
+"否": null,
+"月": [
+"つき",
+"month; moon; Monday"
+],
+"火": [
+"ひ",
+"fire; Tuesday"
+],
+"水": [
+"みず",
+"water; Wednesday"
+],
+"木": [
+"き",
+"tree; Thursday"
+],
+"金": [
+"かね",
+"money; Friday"
+],
+"土": [
+"つち",
+"soil; Saturday"
+],
+"日": [
+"ひ",
+"day; Sunday"
+],
+"相まつ": [
+"あいまつ",
+"to be combined with"
+],
+"明く": [
+"あく",
+"to open"
+],
+"様": [
+"さま",
+"Mr, Ms (very polite)"
+],
+"君": [
+"きみ",
+"you (casual)"
+],
+"後": [
+"あと",
+"after; later"
+],
+"市場": [
+"しじょう",
+"market"
+],
+"恐れ入る": [
+"おそれいる",
+"to be sorry; to be impressed"
+],
+"話せる": [
+"はなせる",
+"to be able to speak"
+],
+"出": null,
+"取り": null,
+"引き": null,
+"条": [
+"じょう",
+"article (of rules)"
+],
+"点": [
+"てん",
+"point; mark"
+],
+"度": [
+"ど",
+"time; degree"
+],
+"名": [
+"めい",
+"counter for people"
+],
+"数": [
+"かず",
+"number"
+],
+"間": [
+"あいだ",
+"while; space between"
+],
+"当": [
+"とう",
+"this (our)"
+],
+"歩": [
+"ほ",
+"step"
+],
+"代": [
+"だい",
+"charge; generation"
+],
+"者": [
+"もの",
+"person"
+],
+"証": [
+"しょう",
+"certificate"
+],
+"会": [
+"かい",
+"meeting; society"
+],
+"料": [
+"りょう",
+"fee"
+],
+"費": [
+"ひ",
+"cost"
+],
+"部": [
+"ぶ",
+"department; copies"
+],
+"室": [
+"しつ",
+"room"
+]
+}
 }

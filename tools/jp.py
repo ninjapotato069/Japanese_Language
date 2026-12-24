@@ -205,8 +205,8 @@ def annotate(text, lv, look=True):
                 proper = f.pos2 == '固有名詞' or any(x.feature.pos2 == '固有名詞' for x in seg)
                 light = len(seg) == 1 and not KANJI.search(base) and (f.pos1 in ('接尾辞', '接頭辞', '感動詞', '連体詞') or f.pos2 in ('非自立可能', '数詞') or len(base) < 2)
                 if look and e and not proper and not light and f.pos2 != '数詞':
-                    g = OVER['gloss'].get(base) or [e[1], gloss(e[0])]
-                    if g[1]:
+                    g = OVER['gloss'][base] if base in OVER['gloss'] else [e[1], gloss(e[0])]
+                    if g and g[1]:
                         WORDS[base] = g
                         out.append('〔' + shown + ('' if base == surf else '¦' + base) + '〕'); continue
                 out.append(shown)

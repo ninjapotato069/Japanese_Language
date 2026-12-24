@@ -70,8 +70,13 @@ const vdecks = { v1: VOCAB.decks.filter(d => V2.indexOf(d.id) < 0), v2: V2.map(i
   vdecks[st].forEach(d => {
     const n = Math.ceil(d.words.length / 24);
     if (!n) return;
-    chunks(d.words, n).forEach((ws, i) => ls.push({ id: (LV === 'n5' ? 'v-' : LV + 'v-') + d.id + '-' + i, kind: 'vocab', deck: d.id, stream: st, title: d.title + (n > 1 ? ' ' + (i + 1) + '/' + n : ''),
-      sub: plural(ws.length, 'word'), mark: d.mark, items: ws.map(w => 'v:' + w.id), min: Math.round(4 + ws.length * 0.55) }));
+    let at = d.from || 0;
+    chunks(d.words, n).forEach((ws, i) => {
+      const title = d.from != null ? 'Nouns ' + (at + 1) + ' to ' + (at + ws.length) : d.title + (n > 1 ? ', part ' + (i + 1) : '');
+      at += ws.length;
+      ls.push({ id: (LV === 'n5' ? 'v-' : LV + 'v-') + d.id + '-' + i, kind: 'vocab', deck: d.id, stream: st, title,
+        sub: plural(ws.length, 'word'), mark: d.mark, items: ws.map(w => 'v:' + w.id), min: Math.round(4 + ws.length * 0.55) });
+    });
   });
   ls.forEach((l, i) => { l.pos = st === 'v1' ? (i + 0.5) / ls.length : 0.02 + 0.93 * (i + 0.5) / ls.length; addL(l); });
 });

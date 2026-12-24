@@ -50,16 +50,17 @@ const PAPERPLAN = {
 if (PACK) {
   /* ---- vocabulary: decks by word class, most frequent words first ---- */
   const CLS = { verb: 'verbs', iadj: 'iadj', naadj: 'naadj', adv: 'adverbs', exp: 'exp' };
-  const words = PACK.vocab.map(w => ({ id: LV + '_' + (w.k || w.r), kana: w.r, kanji: w.k || '', en: w.m, g: w.g || 0, c: w.c, x: w.x || null, hy: w.h || null, sy: w.s || '' }));
+  const words = PACK.vocab.map(w => ({ id: LV + '_' + (w.k || w.r), kana: w.r, kanji: w.k || '', en: w.m, g: w.g || 0, c: w.c, x: w.x || null }));
   const decks = [], byId = {};
   const deck = (id, title, mark) => byId[id] || (byId[id] = (decks.push({ id, title, mark, words: [] }), decks[decks.length - 1]));
   let nounN = 0;
   words.forEach(w => {
     let d;
     if (CLS[w.c]) d = deck(CLS[w.c], { verbs: 'Verbs', iadj: 'い-adjectives', naadj: 'な-adjectives', adverbs: 'Adverbs', exp: 'Expressions' }[CLS[w.c]], { verbs: '動', iadj: '形', naadj: 'な', adverbs: '副', exp: '句' }[CLS[w.c]]);
-    else { const n = Math.floor(nounN++ / 120) + 1; d = deck('nouns' + n, 'Nouns ' + n, '名'); }
+    else { const n = Math.floor(nounN++ / 120) + 1; d = deck('nouns' + n, 'Nouns', '名'); d.from = (n - 1) * 120; }
     w.deck = d.id; d.words.push(w);
   });
+  decks.forEach(d => { if (d.from != null) d.title = 'Nouns ' + (d.from + 1) + ' to ' + (d.from + d.words.length); });
   ['iadj', 'naadj', 'verbs'].forEach(id => deck(id, id, '語'));      // the adjective and verb drills expect these decks to exist
   window.VOCAB = { decks: decks.filter(d => d.words.length), all: words };
   ['iadj', 'naadj', 'verbs'].forEach(id => { if (!byId[id].words.length) window.VOCAB.decks.push(byId[id]); });
@@ -68,108 +69,27 @@ if (PACK) {
   /* ---- grammar ---- */
   window.GRAMMAR = PACK.grammar || [];
   /* ---- papers ---- */
-  window.PAPERS = makePapers(words);
+  window.PAPERS = makePapers();
 }
 
-function makePapers(words) {
-  const C = PAPERPLAN[LV], N = C.n, EX = PACK.exam || {}, sent = PACK.sent;
-  const base = seeded(1000 + LVN * 77);
-  const ul = t => '<span class="ul">' + esc(t) + '</span>';
+function makePapers() {
+  const C = PAPERPLAN[LV], N = C.n, EX = PACK.exam || {}, base = seeded(1000 + LVN * 77);
   const BLANK = '<span class="blank">（　　　）</span>';
-  const form = w => w.kanji || w.kana;
-  // the sentence a word appears in, with the word swapped for something else
-  const inSent = (w, i, fn) => { const x = w.x[i % w.x.length], s = sent[x[0]][0], f = form(w); return esc(s.slice(0, x[1])) + fn(f) + esc(s.slice(x[1] + f.length)); };
-  // keep only examples where the word stands on its own: not inside a verb (通りました, 流れて) or a longer word (研究者)
-  const NEXT = { noun: /^(?:[をがはにのでとへやかもだじ、。！？]|し|す|さ[れせ]|まで|より|など|なら|くらい|ぐらい|ばかり|だけ)/, naadj: /^[なにだでじのをがはもと、。さ]/ };
-  // usage-question distractors only use slots that pick their word (～を見る, ～に慣れる). Slots that take almost any word are left out:
-  // ～の, ～です, ～について, ～をする, and a する-verb with no object (［昇進］したのですか)
-  const TIGHT = { noun: /^(?!を[しすさ])(?:[をがは]|に(?!つい|対し|関し|よ[っり]|とっ|は|も)|で(?!す|しょ)|し|す|さ[れせ])/ };
-  const SURU = /^(?:し|す|さ[れせ])/;      // する-nouns: 開催する, 採用される
-  const KAN = /[一-鿿々]/;
-  // mode: undefined = any slot where the word stands alone, 'tight' = distractor slots, 'suru' = the word used with する,
-  // 'object' = with する and an object before it (警察は彼女を［参照］した), so the object shows the word does not fit
-  const plain = (w, mode) => {
-    if (!w.x) return null;
-    const rule = mode === 'suru' || mode === 'object' ? SURU : (mode === 'tight' ? TIGHT : NEXT)[w.c];
-    const x = w.x.filter(e => { const s = sent[e[0]][0], f = form(w), nx = s.slice(e[1] + f.length);
-      if (KAN.test(s[e[1] - 1] || '')) return false;      // the end of a longer word: 立候補, 大学生
-      if ((mode === 'object' || (mode === 'tight' && SURU.test(nx))) && (s.slice(0, e[1]).indexOf('を') < 0 || /(?:これ|それ|あれ|何)を$/.test(s.slice(0, e[1])))) return false;
-      return w.c === 'adv' ? !/^[ったてまるれらりろ]/.test(nx) : rule ? rule.test(nx) : true; });
-    return x.length ? Object.assign({}, w, { x }) : null;
-  };
-  const suru = w => w.c === 'noun' && w.kanji.length >= 2 ? plain(w, 'suru') : null;
-  const SURUOBJ = words.map(w => w.c === 'noun' && w.kanji.length >= 2 ? plain(w, 'object') : null).filter(Boolean);
-  const rank = (w, e) => { const nx = sent[e[0]][0].slice(e[1] + form(w).length); return /^を/.test(nx) ? 0 : /^[にで]/.test(nx) ? 1 : 2; };
-  // words too close in meaning to serve as each other's wrong answers: a shared kanji (都市, 都会) or a shared English word
-  const STOPW = new Set(['thing', 'things', 'something', 'someone', 'person', 'people', 'with', 'from', 'that', 'this', 'into', 'oneself', 'used', 'also', 'very', 'make', 'have', 'take', 'being']);
-  const gl = w => (w.en || '').toLowerCase().split(/[^a-z]+/).filter(t => t.length > 3 && !STOPW.has(t));
-  const related = (a, b) => { const fb = form(b); if ([...form(a)].some(ch => KAN.test(ch) && fb.indexOf(ch) >= 0)) return true; const ga = new Set(gl(a)); return gl(b).some(t => ga.has(t)); };
-  const withX = words.map(w => plain(w)).filter(Boolean);
-  const pools = {
-    kanji: base.shuffle(words.filter(w => w.kanji && w.kana.length >= 2)),
-    hyoki: base.shuffle(words.filter(w => w.hy && w.hy.length >= 3)),
-    bun: base.shuffle(withX),
-    iikae: base.shuffle(words.filter(w => w.sy).map(w => plain(w) || Object.assign({}, w, { x: null }))),
-    // する-nouns, whose use depends on the sentence (not names of things). Adverbs and な-adjectives are left out: they too often
-    // read naturally in another word's sentence (更に明日雨が降る, 危険な機械), which would make a wrong answer right
-    yoho: base.shuffle(withX.filter(w => suru(w))),
-    bunpo: base.shuffle((PACK.grammar || []).reduce((a, u) => a.concat(u.points.reduce((b, p) => b.concat(p.q.map(q => ({ q, p }))), [])), []))
-  };
-  const byClass = {};
-  words.forEach(w => (byClass[w.c] = byClass[w.c] || []).push(w));
+  const ul = t => esc(t).replace(/\{(.+?)\}/g, '<span class="ul">$1</span>');      // {the word asked about}
+  const grammar = base.shuffle((PACK.grammar || []).reduce((a, u) => a.concat(u.points.reduce((b, p) => b.concat(p.q.map(q => ({ q, p }))), [])), []));
   const take = (pool, P, n) => { const out = []; if (!pool.length) return out; for (let i = 0; i < n; i++) out.push(pool[((P - 1) * n + i) % pool.length]); return out; };
-  // the bank is shuffled once, so neighbouring lines of the file do not land in the same paper
+  // each bank is shuffled once, so neighbouring lines of a content file do not land in the same paper
   const bank = {}; Object.keys(EX).forEach(k => { bank[k] = base.shuffle(EX[k] || []); });
   // four options in a seeded order; returns { o, a } with a counted from 1
   const opts = (r, right, wrong) => { const o = r.shuffle([right].concat(wrong.slice(0, 3))); return { o, a: o.indexOf(right) + 1 }; };
-  const others = (r, w, n, show) => { const seen = new Set([show(w)]), out = []; const pool = r.shuffle(byClass[w.c].length > 8 ? byClass[w.c] : words);
-    for (const x of pool) { const t = show(x); if (!seen.has(t) && x.en !== w.en && !related(w, x)) { seen.add(t); out.push(x); if (out.length >= n) break; } } return out; };
-  function readingWrong(r, w) {
-    const out = [], seen = new Set([w.kana]);
-    const add = t => { if (t && !seen.has(t) && out.length < 3) { seen.add(t); out.push(t); } };
-    perturb(w.kana).forEach(add);
-    r.shuffle(words.filter(x => x.kanji && x.kana.length === w.kana.length && x.kana[0] === w.kana[0])).forEach(x => add(x.kana));
-    r.shuffle(words.filter(x => x.kanji && Math.abs(x.kana.length - w.kana.length) <= 1)).forEach(x => add(x.kana));
-    return out;
-  }
   function build(P) {
     const r = seeded(P * 7919 + LVN * 104729), s1 = [];
-    take(pools.kanji, P, C.kanji).forEach((w, i) => {
-      const o = opts(r, w.kana, readingWrong(r, w));
-      s1.push({ t: 'kanji', s: w.x ? inSent(w, i, ul) : ul(w.kanji), o: o.o, a: o.a, w: w.kanji + ' = ' + w.kana + ' (' + w.en + ')' });
-    });
-    take(pools.hyoki, P, C.hyoki).forEach((w, i) => {
-      const o = opts(r, w.kanji, r.shuffle(w.hy));
-      s1.push({ t: 'hyoki', s: w.x ? inSent(w, i, () => ul(w.kana)) : ul(w.kana), o: o.o, a: o.a, w: w.kana + ' = ' + w.kanji + ' (' + w.en + ')' });
-    });
-    take(pools.bun, P, C.bun).forEach((w, i) => {
-      const o = opts(r, form(w), others(r, w, 3, form).map(form));
-      s1.push({ t: 'bunmyaku', s: inSent(w, i, () => BLANK), o: o.o, a: o.a, w: form(w) + (w.kanji ? '（' + w.kana + '）' : '') + ' = ' + w.en + '. ' + sent[w.x[i % w.x.length][0]][1] });
-    });
-    take(pools.iikae, P, C.iikae).forEach((w, i) => {
-      const sy = { kanji: w.sy, kana: w.sy, en: '' };
-      const o = opts(r, w.sy, others(r, w, 6, form).filter(x => !related(sy, x)).map(form).filter(t => t !== w.sy));
-      s1.push({ t: 'iikae', s: w.x ? inSent(w, i, ul) : ul(form(w)), o: o.o, a: o.a, w: form(w) + ' ≈ ' + w.sy + ' (' + w.en + ')' });
-    });
-    // a word that cannot get three good wrong sentences is skipped, and the next word in the pool takes its place
-    for (let k = 0, i = 0; i < C.yoho && k < pools.yoho.length; k++) {
-      const w = pools.yoho[((P - 1) * C.yoho + k) % pools.yoho.length];
-      const f = form(w), right = inSent(w, i, ul);
-      // two wrong sentences from other する-nouns with an object (警察は彼女を［参照］した), the way the real distractors are built,
-      // and one from a noun slot, preferring ～を over ～に/～で over ～が/～は (the last two accept more words)
-      const sx = r.shuffle(SURUOBJ).filter(x => x.id !== w.id && x.en !== w.en && !related(w, x)).slice(0, 2);
-      const tight = others(r, w, 24, form).map(x => plain(x, 'tight')).filter(x => x && x.c === w.c && !sx.some(y => y.id === x.id))
-        .map(x => { const e = x.x.slice().sort((a, b) => rank(x, a) - rank(x, b))[0]; return Object.assign({}, x, { x: [e], rk: rank(x, e) }); })
-        .sort((a, b) => a.rk - b.rk);
-      const wrong = sx.concat(tight).slice(0, 3).map(x => inSent(x, i, () => ul(f)));
-      if (wrong.length < 3) continue;
-      const o = opts(r, right, wrong);
-      s1.push({ t: 'yoho', s: '<b>' + esc(f) + '</b>', o: o.o, a: o.a, w: f + (w.kanji ? '（' + w.kana + '）' : '') + ' = ' + w.en + '. Only one sentence uses it naturally.' });
-      i++;
-    }
-    take(bank.goi || [], P, C.goi).forEach(x => { const o = opts(r, x.o[0], x.o.slice(1)); s1.push({ t: 'goi', s: esc(x.s).replace('（　）', '<span class="blank">（　　）</span>'), o: o.o, a: o.a, w: bare(x.w) }); });
+    [['kanji', 'kanji'], ['hyoki', 'hyoki'], ['goi', 'goi'], ['bun', 'bunmyaku'], ['iikae', 'iikae'], ['yoho', 'yoho']].forEach(([b, t]) => take(bank[b] || [], P, C[b]).forEach(x => {
+      const o = opts(r, x.o[0], x.o.slice(1));
+      s1.push({ t, s: t === 'yoho' ? '<b>' + esc(x.s) + '</b>' : ul(x.s).replace('（　）', BLANK), o: t === 'yoho' ? o.o.map(ul) : o.o, a: o.a, w: x.w });
+    }));
     const s2 = { bunpo: [], kumitate: [], tanbun: [], chubun: [] }, ask = q => { const o = opts(r, q.o[0], q.o.slice(1)); return { q: q.q, o: o.o, a: o.a, w: q.w }; };
-    take(pools.bunpo, P, C.bunpo).forEach(x => {
+    take(grammar, P, C.bunpo).forEach(x => {
       const o = opts(r, x.q[1][0], x.q[1].slice(1));
       s2.bunpo.push({ s: esc(x.q[0]).replace('（　）', BLANK), o: o.o, a: o.a, w: x.p.t + ': ' + x.p.m });
     });

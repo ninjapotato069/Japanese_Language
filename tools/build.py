@@ -5,7 +5,10 @@
   android/apkdir/assets/www/      full page with fonts embedded, for the Android app
   dist/test.html, dist/app.js     test builds
 Run tools/build_levels.py and tools/build_content.py first if the data or content changed."""
-import json, os, pathlib, re
+import json, os, pathlib, re, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from gloss import tidy_gloss
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = ROOT / 'app'
@@ -15,6 +18,13 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=LINE+Seed+JP:wght@400;700;800'
          '&family=Shippori+Mincho:wght@500;700&display=swap">')
+# words and example sentences from the open lists that do not belong in a study app
+DROP = {'自殺', 'セックス'}
+GRIM = re.compile('自殺|セックス|死刑|死ぬ覚悟|死んでいた|悲惨な死|死に始め|暴力|殺人|銃|裸|出血|刑務所')
+# examples where the open list matched the letters inside another word (すると in ひょっとすると): '' drops them all
+MISFIT = {'うん': '', 'あ': '', 'それに': '', 'すると': '', 'なお': '', 'そこで': '', '何で': '', 'マイク': '', 'それと': '', 'ばね': '', 'いかに': '', 'ヤング': '',
+          'グレー': '', 'さも': '', 'はまる': '', 'もてる': '', 'とって': '', 'だと': '', 'こう': '行こう', '様': '本当に様', 'ビル': 'トムもビル', 'ベル': 'ベル氏',
+          'それで': 'それで(?:した|は)', 'と': 'とる', 'ほっと': 'ほっとき', 'うんと': 'うんと言', 'まして': '(?:あり|会い)まして'}
 SEARCH = ('A Japanese study app for the JLPT and NAT-TEST, levels N5 to N1. It plans every day until the exam, teaches kana, kanji with stroke order, words '
           'and grammar, reviews them with spaced repetition, and has mock papers, listening drills, cheat sheets with a red sheet and speaking practice. '
           'White paper with a yellow highlighter by day, a green blackboard by night.')
@@ -51,9 +61,24 @@ def build():
     data = ''.join((DATA / f).read_text() + '\n' for f in ['kana.js', 'kanji.js', 'vocab.js', 'grammar.js', 'core.js'])
     pj = jdump(json.loads((DATA / 'papers.json').read_text()))
     content = json.loads((DATA / 'levels' / 'content.json').read_text())
+    fixes = json.loads((ROOT / 'content' / 'vocab_fixes.json').read_text(encoding='utf-8'))
     levels = {}
     for lv in ('n4', 'n3', 'n2', 'n1'):
         pack = json.loads((DATA / 'levels' / f'{lv}.json').read_text())
+        pack['vocab'] = [w for w in pack['vocab'] if (w['k'] or w['r']) not in DROP]
+        for w in pack['vocab']:
+            if w.get('x'):
+                bad = MISFIT.get(w['k'] or w['r'])
+                w['x'] = [x for x in w['x'] if not GRIM.search(pack['sent'][x[0]][0]) and (bad is None or not re.search(bad, pack['sent'][x[0]][0]))]
+            fix = fixes.get(lv, {}).get(w['k'] or w['r'])
+            w['m'] = fix or tidy_gloss(w['m'])
+            w.pop('h', None); w.pop('s', None)      # look-alike kanji and synonyms: the papers are hand-written now
+        used = sorted({x[0] for w in pack['vocab'] for x in w.get('x') or []})      # ship only the sentences still in use
+        at = {n: i for i, n in enumerate(used)}
+        pack['sent'] = [pack['sent'][n] for n in used]
+        for w in pack['vocab']:
+            if w.get('x'):
+                w['x'] = [[at[x[0]]] + x[1:] for x in w['x']]
         pack['grammar'] = content['grammar'][lv]
         pack['exam'] = content['exam'][lv]
         levels[lv] = pack

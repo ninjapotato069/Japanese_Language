@@ -38,6 +38,7 @@ if (PACK) {
     sokuji: ['まず文を聞いてください。それから、それに対する返事を聞いて、１から３の中から、最もよいものを一つ選んでください。', 'Hear one line, then pick the best reply. Options are spoken only.']
   });
 }
+if (LV === 'n4') INSTR.iikae = ['＿＿＿の文とだいたい同じ意味の文があります。１・２・３・４から一番いいものを一つ選びなさい。', 'Which sentence means about the same as the underlined one?'];
 INSTR.yoho = ['次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。', 'Which sentence uses the word correctly?'];
 const MODELS = {};
 function model(P, sec) {

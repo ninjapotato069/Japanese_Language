@@ -4,6 +4,7 @@ import json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import jp      # furigana and look-up marks
+from gloss import tidy_gloss
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = ROOT / 'content'
@@ -74,15 +75,123 @@ def grammar(lv):
 
 
 SECTIONS = ('kumi', 'bunsho', 'tanbun', 'chubun', 'joho', 'kadai', 'point', 'gaiyou', 'hatsuwa', 'sokuji', 'goi')
+VOCAB = ('kanji', 'hyoki', 'bun', 'iikae', 'yoho')
+GLOSSED = []                            # (word, meaning) printed by --glosses, for proofreading
+
+
+def deck_words():
+    """word or reading -> meaning, from the corrected decks (easier levels win)"""
+    fixes = json.loads((C / 'vocab_fixes.json').read_text(encoding='utf-8'))
+    out = {}
+    for lv in ('n1', 'n2', 'n3', 'n4'):
+        for w in json.loads((ROOT / 'app' / 'data' / 'levels' / f'{lv}.json').read_text(encoding='utf-8'))['vocab']:
+            k = w['k'] or w['r']
+            out[k] = fixes.get(lv, {}).get(k) or tidy_gloss(w['m'])
+    return out
+
+
+DECK = deck_words()
+EXTRA = {}                              # entries found only while reading vocabulary questions: not shipped as look-ups
+
+
+def bases(text, start, end, lv):
+    """dictionary forms of the words that overlap start..end of a plain sentence"""
+    size = len(jp.WORDS)
+    a, out, k, i = jp.annotate(text, lv), [], 0, 0
+    for w in list(jp.WORDS)[size:]:
+        EXTRA[w] = jp.WORDS.pop(w)
+    while i < len(a):
+        if a[i] == '〔':
+            j = a.index('〕', i)
+            inner, _, base = a[i + 1:j].partition('¦')
+            n = len(jp.plain(inner))
+            if k < end and k + n > start:
+                out.append(base or jp.plain(inner))
+            k += n; i = j + 1
+        elif a[i] == '《':
+            i = a.index('》', i) + 1
+        else:
+            k += 1; i += 1
+    return out
+
+
+def meaning(words):
+    """first two senses of a word, or '' when it is not one known word"""
+    if len(words) != 1:
+        return ''
+    m = DECK.get(words[0]) or (jp.WORDS.get(words[0]) or EXTRA.get(words[0]) or ['', ''])[1]
+    m = '; '.join(x.strip() for x in m.split(';')[:2])
+    GLOSSED.append((words[0], m))
+    return m
+
+
+def target(t, lv, where, shown=None):
+    """furigana for a sentence with one {marked} part; the marked part itself gets none"""
+    m = re.search(r'\{(.+?)\}', t)
+    if not m or t.count('{') != 1:
+        errors.append(where + ': needs exactly one {marked} word'); return t, []
+    real = shown[0] if shown else m.group(1)
+    full = t[:m.start()] + real + t[m.end():]
+    a, z = len(jp.plain(t[:m.start()])), 0
+    z = a + len(jp.plain(real))
+    out = cut(jp.annotate(full, lv, False), a, z)
+    if jp.plain(out) != jp.plain(t[:m.start()]) + '（　）' + jp.plain(t[m.end():]):
+        errors.append(where + ': mark landed inside a reading: ' + out)
+    return out.replace('（　）', '{' + (shown[1] if shown else jp.plain(real)) + '}'), bases(jp.plain(full), a, z, lv)
+
+
+def vocab(sec, s, lv, where, options):
+    """one hand-written vocabulary question"""
+    c = cells(s)
+    need = {'kanji': (5, 6), 'hyoki': (5, 6), 'bun': (5, 5), 'iikae': (6, 6), 'yoho': (5, 5)}[sec]
+    if len(c) not in need:
+        errors.append(where + f': {sec} needs {need[0]} fields, has {len(c)}'); return None
+    if sec == 'kanji':
+        m = re.search(r'\{(.+?)\}', c[0])
+        q, b = target(c[0], lv, where)
+        return {'s': q, 'o': options(c[1:5]), 'w': m.group(1) + ' is read ' + c[1] + ': ' + (c[5] if len(c) > 5 else meaning(b))}
+    if sec == 'hyoki':
+        m = re.search(r'\{(.+?)\}', c[0])
+        q, b = target(c[0], lv, where, (c[1], m.group(1)))
+        if len(set(c[1:5])) != 4:
+            errors.append(where + ': duplicate options')
+        return {'s': q, 'o': c[1:5], 'w': m.group(1) + ' is written ' + c[1] + ': ' + (c[5] if len(c) > 5 else meaning(b))}
+    if sec == 'bun':
+        m = re.search(r'\{(.+?)\}', c[0])
+        right, _, g = m.group(1).partition('=')
+        q, b = target(c[0].replace(m.group(0), '{' + right + '}'), lv, where)
+        opts = [right] + [x.partition('=')[0] for x in c[1:4]]
+        gl = [g or meaning(b)] + [x.partition('=')[2] or meaning(bases(x, 0, len(x), lv)) for x in c[1:4]]
+        rest = [f'{jp.annotate(o, lv, False)} {x}' for o, x in zip(opts[1:], gl[1:]) if x]
+        return {'s': re.sub(r'\{.+?\}', '（　）', q), 'o': options(opts), 'w': c[4] + ' ' + jp.annotate(right, lv, False) + ': ' + gl[0] + '.' + (' The others: ' + ', '.join(rest) + '.' if rest else '')}
+    if sec == 'iikae':
+        if lv == 4:      # N4 asks about whole sentences
+            return {'s': '{' + jp.annotate(c[0], lv, False) + '}', 'o': options(c[1:5]), 'w': c[5]}
+        q, b = target(c[0], lv, where)
+        return {'s': q, 'o': options(c[1:5]), 'w': c[5]}
+    word = c[0]
+    if '{' not in c[1]:
+        errors.append(where + ': the sentences need a {marked} word'); return None
+    opts, fix = [target(c[1], lv, where)], []
+    for x in c[2:]:
+        t, _, f = x.partition('>')
+        if not f.strip():
+            errors.append(where + ': wrong sentences need "> the word that belongs there"')
+        opts.append(target(t.strip(), lv, where)); fix.append(jp.annotate(f.strip(), lv, False))
+    plain_opts = [o[0] for o in opts]
+    if len(set(plain_opts)) != 4:
+        errors.append(where + ': duplicate sentences')
+    g = word.partition('=')[2] or meaning(opts[0][1]); word = word.partition('=')[0]
+    return {'s': jp.annotate(word, lv, False), 'o': plain_opts, 'w': word + ': ' + g + '. The other sentences need ' + fix[0] + ', ' + fix[1] + ' and ' + fix[2] + '.'}
 
 
 def exam(lv):
     path = C / 'exam' / f'n{lv}.txt'
-    out = {k: [] for k in SECTIONS}
+    out = {k: [] for k in SECTIONS + VOCAB}
     sec, seen = None, set()
     R = lambda t: jp.annotate(t, lv, False)      # furigana only
     W = lambda t: jp.annotate(t, lv)             # furigana and look-up marks
-    for n, s in lines(path):
+    for path, n, s in [(p, n, s) for p in (path, C / 'vocab' / f'n{lv}.txt') if p.exists() for n, s in lines(p)]:
         if s.startswith('[') and s.endswith(']'):
             sec = s.strip('[]')
             if sec not in out:
@@ -99,7 +208,11 @@ def exam(lv):
             if len(o) != k or len(set(o)) != k or not all(o):
                 errors.append(where + f': needs {k} different options: {o}')
             return [R(x) for x in o]
-        if sec == 'kumi':
+        if sec in VOCAB:
+            q = vocab(sec, s, lv, where, options)
+            if q:
+                out[sec].append(q)
+        elif sec == 'kumi':
             c = cells(s)
             if len(c) != 7:
                 errors.append(where + f': kumi needs 7 fields, has {len(c)}'); continue
@@ -235,5 +348,7 @@ for lv in ('n4', 'n3', 'n2', 'n1'):
     print(lv, 'grammar', sum(len(u['points']) for u in g), 'patterns,', sum(len(p['q']) for u in g for p in u['points']), 'questions; exam', {k: len(v) for k, v in e.items() if v})
 t = out['talk']
 print('talk', {k: len(v) for k, v in t.items()}, 'look-up words', len(jp.WORDS))
+if '--glosses' in sys.argv:
+    print(' | '.join(f'{w}={m or "??"}' for w, m in sorted(set(GLOSSED))))
 if '--pairs' in sys.argv:      # every printed reading, for proofreading
     print(' '.join(f'{k}={r}' for (k, r), n in sorted(jp.PAIRS.items())))
