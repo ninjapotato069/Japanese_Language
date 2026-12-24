@@ -672,7 +672,7 @@ body.herotop::before { background: var(--hero); }
 /* ---------- look-up card and readings above kanji ---------- */
 rt { font: 400 .5em/1.1 var(--f-ui); color: var(--mute); user-select: none; }
 .pbox p:has(ruby), .stem:has(ruby), .gex .jp:has(ruby), .script div:has(ruby) { line-height: 2.05; }
-body.nofuri rt { display: none; }
+body.nofuri rt { display: none; } body.nofuri .nolook rt { display: ruby-text; }      /* the real exam prints them too */
 .w { border-radius: 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .nolook .w { cursor: inherit; }
 .w.on { background: var(--mark); color: var(--markink); box-shadow: 0 0 0 2px var(--mark); }
@@ -2636,6 +2636,7 @@ function applyTheme() {
   if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
   else if (HOST_THEME) root.setAttribute('data-theme', HOST_THEME);
   else root.removeAttribute('data-theme');
+  if (document.body) document.body.classList.toggle('nofuri', S.set.furi === false);
   paintBars();
 }
 /* the phone's status bar takes the colour of whatever is at the top of the screen */
@@ -3049,13 +3050,16 @@ function examScript() {
 
 /* version history, newest first (also in CHANGELOG.md) */
 const CHANGES = [
-  ['3.0.0', ['A new look: white exam paper by day, a green blackboard by night, one yellow highlighter.',
+  ['3.0.0', ['Mocks like the real exam: choose whether answers show after each question or only at the end. At the end you get your score, your marked answer sheet and a report on every question.',
+    'Save a report as a PDF, with every question or only your mistakes. History keeps every attempt with all its answers.',
+    'The listening section runs like the recording in the exam room: once, no pause, a few seconds to answer.',
+    'Exam day: a whole paper in one sitting, in JLPT or NAT-TEST order, with real breaks. Exam dates for 2027 are in.',
+    'N4 to N1 papers written from scratch: 28 papers, over 2,000 questions, none repeated. Grammar grew from 132 to 306 patterns.',
+    'Readings above kanji you have not met yet. Tap any word in a text to look it up.',
     'Writing pad: trace every kana and kanji in stroke order, then write it from memory and have it checked.',
     'Smarter reviews: each card gets its own timing (FSRS), so you see it just before you would forget it.',
-    'Exam day: a whole paper in one sitting, in JLPT or NAT-TEST order, with real breaks. Exam dates for 2027 are in.',
-    'N4 to N1 papers rebuilt with five more question types and far more questions.',
     'Say it out loud and have it checked by the microphone, and talk freely with Claude in the web version.',
-    'Red sheet for the cheat sheets, swipe cards, and a forecast of your exam score.']],
+    'A new look: white exam paper by day, a green blackboard by night, one yellow highlighter.']],
   ['2.0.0', ['All five levels: switch between N5, N4, N3, N2 and N1 at any time; each keeps its own plan, reviews and scores.',
     'N4 to N1 packs: about 6,900 words and 2,000 kanji, sorted by how often they are used, with example sentences.',
     'Mock papers for N4 to N1, generated from the real question types, plus a new “usage” question type.',
@@ -3483,7 +3487,7 @@ function weakestSection() {
 function mockQueue(skip) {
   const used = new Set(skip || []);
   const done = (p, s) => used.has(p + ':' + s) || mockDone(p, s);
-  const order = [3, 1, 2];
+  const order = [1, 2, 3];      // the order of the real exam
   let rot = S.hist.length % 3;
   return {
     next() {
@@ -4182,28 +4186,28 @@ document.addEventListener('click', e => {
 const EDITION = 'neutral';
 const dayNick = () => '';
 const nameCard = () => null;
-function tpl(t) { return String(t).replace(/,?\s*\{[ns]\}/g, ''); }
+/* {lv} level name, {pass} pass mark, {papers} number of mock papers */
+function tpl(t) { return String(t).replace(/\{lv\}/g, LVNAME).replace(/\{pass\}/g, String(PASSMARK)).replace(/\{papers\}/g, () => String(PAPERS.length)).replace(/,?\s*\{[ns]\}/g, ''); }
 const PEP = {
   daily: [
     'がんばって！ (ganbatte: you can do it)',
     'すこしずつ (sukoshi zutsu): little by little. Fifteen minutes still counts.',
-    'You don’t need perfect. You need 80 out of 180, and you can get way more.',
-    'Every kana you learn today is yours forever.',
+    'You don’t need perfect. You need {pass} out of 180, and you can get way more.',
+    'Every word you learn today is yours for good.',
     'できる！ (dekiru: you can). One session at a time.',
     'Tiny goal for today: one session. That’s it.',
     'ゆっくりで いいよ (yukkuri de ii yo): slow is fine. Just don’t stop.',
     '30 minutes a day = 合格. That’s the whole formula.',
-    'One more word today than yesterday. That’s how N5 is won.',
-    'Three alphabets, and you’re learning all of them. That’s seriously impressive.',
+    'One more word today than yesterday. That’s how {lv} is won.',
     'Tired day? Just do the review deck. Five minutes keeps the streak alive.',
     'きょうも がんばろう (kyou mo ganbarou): let’s give it our best today too.',
-    'Future-you holding an N5 certificate says ありがとう (arigatou: thank you).',
+    'Future-you holding an {lv} certificate says ありがとう (arigatou: thank you).',
     'You’re not behind. You’re one session away from being ahead.',
     'だいじょうぶ (daijoubu: it’s okay). Mistakes are just your brain taking notes.',
     'The mock papers should be scared of you.',
     'Coffee ready? Notebook open? Let’s do this.',
     'Five minutes of reviews counts. Promise.'
-  ],
+  ].concat(LV === 'n5' ? ['Three alphabets, and you’re learning all of them. That’s seriously impressive.', 'Every kana you learn today is yours forever.'] : []),
   right: ['Yes!', 'That’s it!', 'すごい！', 'Correct!', 'Nice one!', 'そうそう！'],
   wrong: ['Not quite.', 'Almost.', 'Close one.'],
   pass: [
@@ -4250,7 +4254,7 @@ const PEP = {
   mockMid: ['Solid work. Fix the misses below and this turns into a pass-level score.', 'Good going. The review list below is where the next ten marks are hiding.'],
   mockLow: ['Early days. Every miss below is one you won’t make on exam day.', 'This is what practice is for. Read the explanations, then retake it next week.'],
   listenLow: 'Listening needs some work. A daily listening drill fixes this fast.',
-  paperPass: 'You just passed a full N5 mock. That’s exactly what exam day looks like.',
+  paperPass: 'You just passed a full {lv} mock. That’s exactly what exam day looks like.',
   record: ['New record!', 'Personal best!', 'Record smashed!'],
   review: ['Deck cleared! Brain 1, forgetting 0.', 'All caught up. Your memory thanks you.'],
   lab: ['Your ears are getting sharper!', '聞こえた？ (kikoeta: did you catch that?) Nice work.', 'Reading like a pro!'],
@@ -4262,13 +4266,13 @@ const PEP = {
     'がんばって！ One small step every day.',
     'You don’t have to feel ready. You just have to start.',
     'If it feels hard, that means you’re learning.',
-    'One kanji at a time. 一 (ichi) is a great place to start.',
+    'One kanji at a time.',
     'Sip of water, roll your shoulders, one more card. You’ve got this.',
     'Whatever the score, showing up is the win.',
     'Smile. Japanese is fun.',
     'Drink some water first. Then one quick quiz. Deal?',
     'Study now, then say one new word out loud.',
-    'You + 40 mock papers = 合格.'
+    'You + {papers} mock papers = 合格.'
   ],
   countdown: {
     100: '100 days to go. Plenty of time if you start today.',
@@ -5252,7 +5256,7 @@ view('settings', 'me', () => {
     h('button', { class: 'btn small', type: 'button', style: 'justify-self:start', onclick: () => TTS.say('こんにちは。わたしの なまえは たなかです。どうぞ よろしく おねがいします。') }, ico('speak'), 'Test the voice'),
     Hear.ok() ? sw('mic', 'Check my speaking with the microphone', S.set.mic === true, v => { S.set.mic = v; }) : null));
   root.append(notifyCard() || '');
-  root.append(h('div', { class: 'card stack', style: 'gap:6px' }, h('h2', {}, 'App'), sw('sfx', 'Sound effects', S.set.sfx, v => { S.set.sfx = v; }), navigator.vibrate ? sw('hap', 'Vibration', S.set.hap !== false, v => { S.set.hap = v; buzz(12); }) : null, sw('love', ED.loveLabel, S.set.love !== false, v => { S.set.love = v; updateChips(); }),
+  root.append(h('div', { class: 'card stack', style: 'gap:6px' }, h('h2', {}, 'App'), sw('sfx', 'Sound effects', S.set.sfx, v => { S.set.sfx = v; }), PACK ? sw('furi', 'Readings above difficult kanji', S.set.furi !== false, v => { S.set.furi = v; applyTheme(); }) : null, navigator.vibrate ? sw('hap', 'Vibration', S.set.hap !== false, v => { S.set.hap = v; buzz(12); }) : null, sw('love', ED.loveLabel, S.set.love !== false, v => { S.set.love = v; updateChips(); }),
     h('h3', { style: 'margin-top:8px' }, 'Look'), chipset([['auto', 'Match phone'], ['light', 'Paper'], ['dark', 'Blackboard']], S.set.theme, v => { S.set.theme = v; save(); applyTheme(); })));
   const box = h('textarea', { class: 'field', id: 'progress-code', 'aria-label': 'Progress code', hidden: true });
   root.append(h('div', { class: 'card stack' }, h('h2', {}, 'Your progress'), h('p', { class: 'small mute', id: 'sync-state', style: 'margin:0' }, ''), h('p', { class: 'small', style: 'margin:0' }, 'To move to another phone or between the app and the web, copy the code here and paste it there.'),
@@ -5561,11 +5565,11 @@ view('exam', 'mocks', p => {
       }
       for (const q of todo) {
         if (!alive()) return;
-        const c = cards[q.k]; c.classList.add('hl'); c.scrollIntoView({ block: 'center', behavior: calm() }); note('Question ' + q.no + ' of ' + m.flat.length + ', listen');
+        const c = cards[q.k]; c.classList.add('hl'); c.scrollIntoView({ block: 'center', behavior: calm() }); note('Question ' + q.no + ', listen');
         const ok = await TTS.play(audioSeq(q));
         if (!ok || !alive()) { c.classList.remove('hl'); held(); return; }
         st.played[q.k] = 1; saveDraft();
-        for (let i = ANSWER_TIME[q.type]; i > 0; i--) { note('Question ' + q.no + ' of ' + m.flat.length + ', mark your answer: ' + i); await sleep(1000); if (!alive()) return; }
+        for (let i = ANSWER_TIME[q.type]; i > 0; i--) { note('Question ' + q.no + ', answer: ' + i); await sleep(1000); if (!alive()) return; }
         c.classList.remove('hl');
       }
     }
@@ -5680,7 +5684,7 @@ view('result', 'mocks', p => {
   const A = PAPERS[+p.p - 1] && attemptOf(p), root = h('div', { class: 'stack' });
   if (!A) return h('div', { class: 'stack' }, head('No report'), h('div', { class: 'empty' }, 'The answers of this attempt were not kept. From version 3 on, every attempt keeps all its answers.'));
   const { P, sec, ans } = A, m = model(P, sec), sc = scoreOf(m, ans), miss = sc.n - sc.right, blank = m.flat.filter(q => !ans[q.k]).length, pct = Math.round(sc.right / sc.n * 100);
-  root.append(head('Paper ' + P + ', ' + SECSHORT[sec].toLowerCase()));
+  root.append(head('Paper ' + P + ', ' + ['', 'vocabulary', 'grammar', 'listening'][sec]));
   root.append(h('div', { class: 'row', style: 'flex-wrap:nowrap;align-items:center' }, tokuten(sc.right, sc.n), h('div', { class: 'grow small' }, h('b', { style: 'font-size:19px;display:block' }, pct + '% right'), (A.el ? mmss(A.el) + ' used. ' : '') + fmtDate(A.d) + (blank ? '. ' + plural(blank, 'question') + ' left blank' : '')), miss === 0 ? Mark('hana') : ''));
   if (sec === 3) root.append(h('p', { style: 'margin:0' }, 'That is about ' + Math.round(sc.score) + ' of 60 points. ' + (sc.score >= 19 ? 'You need at least 19, so listening passes.' : 'Under 19, listening alone fails the whole exam.')));
   if (loveOn() && !p.t) root.append(h('p', { class: 'pep', style: 'font-size:17px' }, tpl(sec === 3 && sc.score < 19 ? PEP.listenLow : pick(sc.pct >= 0.75 ? PEP.mockHigh : sc.pct >= 0.5 ? PEP.mockMid : PEP.mockLow))));

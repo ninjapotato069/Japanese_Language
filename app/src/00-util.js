@@ -348,6 +348,7 @@ function applyTheme() {
   if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
   else if (HOST_THEME) root.setAttribute('data-theme', HOST_THEME);
   else root.removeAttribute('data-theme');
+  if (document.body) document.body.classList.toggle('nofuri', S.set.furi === false);
   paintBars();
 }
 /* the phone's status bar takes the colour of whatever is at the top of the screen */

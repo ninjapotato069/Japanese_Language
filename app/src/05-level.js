@@ -174,13 +174,16 @@ function examScript() {
 
 /* version history, newest first (also in CHANGELOG.md) */
 const CHANGES = [
-  ['3.0.0', ['A new look: white exam paper by day, a green blackboard by night, one yellow highlighter.',
+  ['3.0.0', ['Mocks like the real exam: choose whether answers show after each question or only at the end. At the end you get your score, your marked answer sheet and a report on every question.',
+    'Save a report as a PDF, with every question or only your mistakes. History keeps every attempt with all its answers.',
+    'The listening section runs like the recording in the exam room: once, no pause, a few seconds to answer.',
+    'Exam day: a whole paper in one sitting, in JLPT or NAT-TEST order, with real breaks. Exam dates for 2027 are in.',
+    'N4 to N1 papers written from scratch: 28 papers, over 2,000 questions, none repeated. Grammar grew from 132 to 306 patterns.',
+    'Readings above kanji you have not met yet. Tap any word in a text to look it up.',
     'Writing pad: trace every kana and kanji in stroke order, then write it from memory and have it checked.',
     'Smarter reviews: each card gets its own timing (FSRS), so you see it just before you would forget it.',
-    'Exam day: a whole paper in one sitting, in JLPT or NAT-TEST order, with real breaks. Exam dates for 2027 are in.',
-    'N4 to N1 papers rebuilt with five more question types and far more questions.',
     'Say it out loud and have it checked by the microphone, and talk freely with Claude in the web version.',
-    'Red sheet for the cheat sheets, swipe cards, and a forecast of your exam score.']],
+    'A new look: white exam paper by day, a green blackboard by night, one yellow highlighter.']],
   ['2.0.0', ['All five levels: switch between N5, N4, N3, N2 and N1 at any time; each keeps its own plan, reviews and scores.',
     'N4 to N1 packs: about 6,900 words and 2,000 kanji, sorted by how often they are used, with example sentences.',
     'Mock papers for N4 to N1, generated from the real question types, plus a new “usage” question type.',

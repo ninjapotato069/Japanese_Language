@@ -415,7 +415,7 @@ function weakestSection() {
 function mockQueue(skip) {
   const used = new Set(skip || []);
   const done = (p, s) => used.has(p + ':' + s) || mockDone(p, s);
-  const order = [3, 1, 2];
+  const order = [1, 2, 3];      // the order of the real exam
   let rot = S.hist.length % 3;
   return {
     next() {

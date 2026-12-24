@@ -415,7 +415,7 @@ view('result', 'mocks', p => {
   const A = PAPERS[+p.p - 1] && attemptOf(p), root = h('div', { class: 'stack' });
   if (!A) return h('div', { class: 'stack' }, head('No report'), h('div', { class: 'empty' }, 'The answers of this attempt were not kept. From version 3 on, every attempt keeps all its answers.'));
   const { P, sec, ans } = A, m = model(P, sec), sc = scoreOf(m, ans), miss = sc.n - sc.right, blank = m.flat.filter(q => !ans[q.k]).length, pct = Math.round(sc.right / sc.n * 100);
-  root.append(head('Paper ' + P + ', ' + SECSHORT[sec].toLowerCase()));
+  root.append(head('Paper ' + P + ', ' + ['', 'vocabulary', 'grammar', 'listening'][sec]));
   root.append(h('div', { class: 'row', style: 'flex-wrap:nowrap;align-items:center' }, tokuten(sc.right, sc.n), h('div', { class: 'grow small' }, h('b', { style: 'font-size:19px;display:block' }, pct + '% right'), (A.el ? mmss(A.el) + ' used. ' : '') + fmtDate(A.d) + (blank ? '. ' + plural(blank, 'question') + ' left blank' : '')), miss === 0 ? Mark('hana') : ''));
   if (sec === 3) root.append(h('p', { style: 'margin:0' }, 'That is about ' + Math.round(sc.score) + ' of 60 points. ' + (sc.score >= 19 ? 'You need at least 19, so listening passes.' : 'Under 19, listening alone fails the whole exam.')));
   if (loveOn() && !p.t) root.append(h('p', { class: 'pep', style: 'font-size:17px' }, tpl(sec === 3 && sc.score < 19 ? PEP.listenLow : pick(sc.pct >= 0.75 ? PEP.mockHigh : sc.pct >= 0.5 ? PEP.mockMid : PEP.mockLow))));

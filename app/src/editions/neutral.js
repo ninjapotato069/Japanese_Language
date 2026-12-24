@@ -2,28 +2,28 @@
 const EDITION = 'neutral';
 const dayNick = () => '';
 const nameCard = () => null;
-function tpl(t) { return String(t).replace(/,?\s*\{[ns]\}/g, ''); }
+/* {lv} level name, {pass} pass mark, {papers} number of mock papers */
+function tpl(t) { return String(t).replace(/\{lv\}/g, LVNAME).replace(/\{pass\}/g, String(PASSMARK)).replace(/\{papers\}/g, () => String(PAPERS.length)).replace(/,?\s*\{[ns]\}/g, ''); }
 const PEP = {
   daily: [
     'がんばって！ (ganbatte: you can do it)',
     'すこしずつ (sukoshi zutsu): little by little. Fifteen minutes still counts.',
-    'You don’t need perfect. You need 80 out of 180, and you can get way more.',
-    'Every kana you learn today is yours forever.',
+    'You don’t need perfect. You need {pass} out of 180, and you can get way more.',
+    'Every word you learn today is yours for good.',
     'できる！ (dekiru: you can). One session at a time.',
     'Tiny goal for today: one session. That’s it.',
     'ゆっくりで いいよ (yukkuri de ii yo): slow is fine. Just don’t stop.',
     '30 minutes a day = 合格. That’s the whole formula.',
-    'One more word today than yesterday. That’s how N5 is won.',
-    'Three alphabets, and you’re learning all of them. That’s seriously impressive.',
+    'One more word today than yesterday. That’s how {lv} is won.',
     'Tired day? Just do the review deck. Five minutes keeps the streak alive.',
     'きょうも がんばろう (kyou mo ganbarou): let’s give it our best today too.',
-    'Future-you holding an N5 certificate says ありがとう (arigatou: thank you).',
+    'Future-you holding an {lv} certificate says ありがとう (arigatou: thank you).',
     'You’re not behind. You’re one session away from being ahead.',
     'だいじょうぶ (daijoubu: it’s okay). Mistakes are just your brain taking notes.',
     'The mock papers should be scared of you.',
     'Coffee ready? Notebook open? Let’s do this.',
     'Five minutes of reviews counts. Promise.'
-  ],
+  ].concat(LV === 'n5' ? ['Three alphabets, and you’re learning all of them. That’s seriously impressive.', 'Every kana you learn today is yours forever.'] : []),
   right: ['Yes!', 'That’s it!', 'すごい！', 'Correct!', 'Nice one!', 'そうそう！'],
   wrong: ['Not quite.', 'Almost.', 'Close one.'],
   pass: [
@@ -70,7 +70,7 @@ const PEP = {
   mockMid: ['Solid work. Fix the misses below and this turns into a pass-level score.', 'Good going. The review list below is where the next ten marks are hiding.'],
   mockLow: ['Early days. Every miss below is one you won’t make on exam day.', 'This is what practice is for. Read the explanations, then retake it next week.'],
   listenLow: 'Listening needs some work. A daily listening drill fixes this fast.',
-  paperPass: 'You just passed a full N5 mock. That’s exactly what exam day looks like.',
+  paperPass: 'You just passed a full {lv} mock. That’s exactly what exam day looks like.',
   record: ['New record!', 'Personal best!', 'Record smashed!'],
   review: ['Deck cleared! Brain 1, forgetting 0.', 'All caught up. Your memory thanks you.'],
   lab: ['Your ears are getting sharper!', '聞こえた？ (kikoeta: did you catch that?) Nice work.', 'Reading like a pro!'],
@@ -82,13 +82,13 @@ const PEP = {
     'がんばって！ One small step every day.',
     'You don’t have to feel ready. You just have to start.',
     'If it feels hard, that means you’re learning.',
-    'One kanji at a time. 一 (ichi) is a great place to start.',
+    'One kanji at a time.',
     'Sip of water, roll your shoulders, one more card. You’ve got this.',
     'Whatever the score, showing up is the win.',
     'Smile. Japanese is fun.',
     'Drink some water first. Then one quick quiz. Deal?',
     'Study now, then say one new word out loud.',
-    'You + 40 mock papers = 合格.'
+    'You + {papers} mock papers = 合格.'
   ],
   countdown: {
     100: '100 days to go. Plenty of time if you start today.',

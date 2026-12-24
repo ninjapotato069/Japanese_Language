@@ -668,7 +668,7 @@ body.herotop::before { background: var(--hero); }
 /* ---------- look-up card and readings above kanji ---------- */
 rt { font: 400 .5em/1.1 var(--f-ui); color: var(--mute); user-select: none; }
 .pbox p:has(ruby), .stem:has(ruby), .gex .jp:has(ruby), .script div:has(ruby) { line-height: 2.05; }
-body.nofuri rt { display: none; }
+body.nofuri rt { display: none; } body.nofuri .nolook rt { display: ruby-text; }      /* the real exam prints them too */
 .w { border-radius: 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .nolook .w { cursor: inherit; }
 .w.on { background: var(--mark); color: var(--markink); box-shadow: 0 0 0 2px var(--mark); }
